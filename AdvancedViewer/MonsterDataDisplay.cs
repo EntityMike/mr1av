@@ -153,8 +153,8 @@ namespace AdvancedViewer
         {
             // Get all releases from GitHub
             // Source: https://octokitnet.readthedocs.io/en/latest/getting-started/
-            GitHubClient client = new GitHubClient(new ProductHeaderValue("mr1av-repo"));
-            IReadOnlyList<Release> releases = await client.Repository.Release.GetAll("EntityMike", "mr1av-repo");
+            GitHubClient client = new GitHubClient(new ProductHeaderValue("mr1av"));
+            IReadOnlyList<Release> releases = await client.Repository.Release.GetAll("EntityMike", "mr1av");
 
             // Setup the versions
             Version latestGitHubVersion = new Version(releases[0].TagName);
@@ -397,7 +397,7 @@ namespace AdvancedViewer
         private void pbWarningIcon_Click(object sender, EventArgs e)
         {
             MessageBox.Show(@"You are currently on an outdated build of MR1AV.
-                              Please visit https://github.com/EntityMike/mr1av-repo/releases/",
+                              Please visit https://github.com/EntityMike/mr1av/releases/",
                              "MR1AV Version Notice", 
                               MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
@@ -407,7 +407,7 @@ namespace AdvancedViewer
 
         private void butAbout_Click(object sender, EventArgs e)
         {
-            string displayText = "Author:  Soken (https://github.com/EntityMike/mr1av-repo)" + "\n\n" +
+            string displayText = "Author:  Soken (https://github.com/EntityMike/mr1av)" + "\n\n" +
                                   "Game:    Monster Rancher 1 DX" + "\n\n" +
                                   "Support: https://discord.gg/dfdvXxFHBz (MR discord)" + "\n\n" +
                                   "Thanks:  Koei Tecmo for releasing MR1+2 DX!" + "\n" +
