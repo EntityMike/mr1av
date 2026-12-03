@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using System.Drawing; // for Color
-
 using Octokit; // for GitHub version checking
 
 namespace AdvancedViewer
@@ -76,14 +73,14 @@ namespace AdvancedViewer
         System.Windows.Forms.Timer updateTimer;
         System.Windows.Forms.Timer versionWarningBlinkTimer;
         ToolTip tips;
-        List<Control> moveTheseControls;
+        List<Control> moveTheseControls = new List<Control>();
 
         // a counter used to limit CPU of embedded training calculations.
         // setting this to 3 allows an immediate data update on tick #1.
         int tickCounter = 3;
 
         // our classes
-        static MRProcessWrapper _mrpw;
+        static MRProcessWrapper _mrpw = new MRProcessWrapper();
         // pulled from memory
         public static MonsterStats _monStats;
         public static GameStats _gameStats;
@@ -108,7 +105,6 @@ namespace AdvancedViewer
             tips = new ToolTip();
             SetAllToolTips();
 
-            _mrpw = new MRProcessWrapper();
             _monStats = new MonsterStats();
             _gameStats = new GameStats();
 
@@ -131,7 +127,6 @@ namespace AdvancedViewer
         private void InitializeMyControlCollection()
         {
             // this list helps us move around these controls a lot easier
-            moveTheseControls = new List<Control>();
             moveTheseControls.Add(this.label7);
             moveTheseControls.Add(this.tbMonSpoil);
             moveTheseControls.Add(this.label8);
@@ -262,7 +257,7 @@ namespace AdvancedViewer
             }
         }
 
-        private void processScanTimer_Tick(object sender, EventArgs e)
+        private void processScanTimer_Tick(object? sender, EventArgs e)
         {
             if (!_mrpw.CheckForMonsterRancherProcess())
             {
@@ -286,7 +281,7 @@ namespace AdvancedViewer
             }
         }
 
-        private void updateTimer_Tick(object sender, EventArgs e)
+        private void updateTimer_Tick(object? sender, EventArgs e)
         {
             // ------ Update all data variables ------
 
@@ -382,7 +377,7 @@ namespace AdvancedViewer
             }
         }
 
-        private void versionWarningBlinkTimer_Tick(object sender, EventArgs e)
+        private void versionWarningBlinkTimer_Tick(object? sender, EventArgs e)
         {
             if (pbWarningIcon.BackColor == SystemColors.Control)
             {
@@ -431,7 +426,7 @@ namespace AdvancedViewer
         }
 
         // form close callbacks
-        public void trainingCalcFormClose(object sender, FormClosingEventArgs e)
+        public void trainingCalcFormClose(object? sender, FormClosingEventArgs e)
         {
             _tCalc = null;
         }

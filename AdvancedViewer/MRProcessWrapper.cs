@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-// app-specific
-using Microsoft.Win32;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 
 namespace AdvancedViewer
@@ -94,8 +87,12 @@ namespace AdvancedViewer
                     {
                         // default to the first process in the list, in the event that multiple are running
                         _gameProcess = possibleMfProcesses[0];
+                        // MainModule can be null while the game is still starting up. Throwing
+                        // lets the catch below report it as not running, so the next scan retries.
+                        ProcessModule mainModule = _gameProcess.MainModule
+                            ?? throw new InvalidOperationException("The game's main module isn't loaded yet.");
                         _gameMemPtr = OpenProcess(PROCESS_ALLACCESS, false, _gameProcess.Id);
-                        _gameMemBase = (int)_gameProcess.MainModule.BaseAddress;
+                        _gameMemBase = (int)mainModule.BaseAddress;
                     }
                 }
                 else

@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace AdvancedViewer
+﻿namespace AdvancedViewer
 {
     public partial class TrainingCalculator : Form
     {
@@ -123,7 +113,7 @@ namespace AdvancedViewer
             label30.Text = MRUtilities.GetWither2TechName(_localMonMainBreed);
         }
 
-        private void updateTimer_Tick(object sender, EventArgs e)
+        private void updateTimer_Tick(object? sender, EventArgs e)
         {
             CalculateTrainingTechPercentages();
         }

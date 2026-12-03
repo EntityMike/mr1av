@@ -13,7 +13,7 @@ Run from the repo root in Git Bash.
 dotnet build MonsterRancher1-AdvancedViewer.slnx
 
 # Run the viewer (start the game first, or it shows "Not Detected")
-AdvancedViewer/bin/Debug/net6.0-windows/MR1AdvancedViewer.exe
+AdvancedViewer/bin/Debug/net10.0-windows/MR1AdvancedViewer.exe
 ```
 
 - There are no tests yet.
