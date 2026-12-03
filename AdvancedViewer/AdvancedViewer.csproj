@@ -8,6 +8,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>Resources\HollyIcon.ico</ApplicationIcon>
     <AssemblyName>MR1AdvancedViewer</AssemblyName>
+    <!-- A release is `dotnet publish -c Release`, which makes one self-contained exe.
+         PublishSelfContained (not SelfContained) bundles the runtime only on publish,
+         so Debug builds stay small. Setting RuntimeIdentifier adds win-x64 to the
+         output path. Without IncludeNativeLibrariesForSelfExtract, some native DLLs
+         land beside the exe. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishSelfContained>true</PublishSelfContained>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
   <ItemGroup>

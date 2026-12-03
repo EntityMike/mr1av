@@ -13,7 +13,11 @@ Run from the repo root in Git Bash.
 dotnet build MonsterRancher1-AdvancedViewer.slnx
 
 # Run the viewer (start the game first, or it shows "Not Detected")
-AdvancedViewer/bin/Debug/net10.0-windows/MR1AdvancedViewer.exe
+AdvancedViewer/bin/Debug/net10.0-windows/win-x64/MR1AdvancedViewer.exe
+
+# Publish the release exe: one self-contained file, nothing else needed beside it
+dotnet publish -c Release
+# It lands at AdvancedViewer/bin/Release/net10.0-windows/win-x64/publish/MR1AdvancedViewer.exe
 ```
 
 - There are no tests yet.

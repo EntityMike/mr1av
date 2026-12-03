@@ -1,6 +1,6 @@
 # 02: Publish one self-contained exe with one command
 
-Status: ready-for-agent
+Status: resolved
 
 Blocked by: 01
 
@@ -19,13 +19,24 @@ Put the publish settings in the csproj, so `dotnet publish -c Release` builds th
 
 ## Acceptance criteria
 
-- [ ] `dotnet publish -c Release` makes a single `MR1AdvancedViewer.exe` that needs no other file beside it.
-- [ ] A Debug build doesn't copy the .NET runtime into `bin/`.
-- [ ] The published exe's size is recorded here, and it's under 138 MB.
-- [ ] By hand, with the game running: the published exe, copied alone into an empty folder, starts and shows the monster's values.
+- [x] `dotnet publish -c Release` makes a single `MR1AdvancedViewer.exe` that needs no other file beside it.
+- [x] A Debug build doesn't copy the .NET runtime into `bin/`.
+- [x] The published exe's size is recorded here, and it's under 138 MB.
+- [x] By hand, with the game running: the published exe, copied alone into an empty folder, starts and shows the monster's values.
 
 ## User stories covered
 
 2, 5
 
 ## Comments
+
+2026-12-03, implementation checks:
+
+- `dotnet publish -c Release`, run from the repo root, makes `AdvancedViewer/bin/Release/net10.0-windows/win-x64/publish/MR1AdvancedViewer.exe`. Beside it is only `MR1AdvancedViewer.pdb`, the debug symbols, which the exe doesn't need.
+- The published exe is 53,414,936 bytes (about 51 MB), against 1.3.0's 138 MB.
+- After deleting `bin/` and `obj/`, a Debug build has 0 warnings and puts its exe in `bin/Debug/net10.0-windows/win-x64/`. That folder is 2.6 MB and holds only the app's own files and `Octokit.dll`, with no .NET runtime.
+- The published exe, copied alone into an empty folder, starts and shows the window titled "MR1 Advanced Viewer 1.3.0". The game wasn't running, so the check with the monster's values is still to do.
+
+2026-12-03, by-hand check:
+
+- With the game running, the published exe, run alone from a folder, shows the monster's values (checked by the repo owner).
