@@ -4,6 +4,14 @@ A Windows tool that shows a Monster Rancher 1 DX player their monster's hidden s
 
 ## The game
 
+**Active monster**:
+The monster currently on the player's ranch. Everything the viewer shows about a monster is about this one.
+_Avoid_: Current monster, main monster
+
+**Frozen monster**:
+A monster the player has put in the freezer. The viewer doesn't show frozen monsters yet.
+_Avoid_: Stored monster, saved monster
+
 **Monster name**:
 The name the player gave their monster.
 _Avoid_: Name alone, when the breed is meant
