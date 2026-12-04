@@ -2,69 +2,7 @@ using Octokit; // for GitHub version checking
 
 namespace AdvancedViewer
 {
-    public struct MonsterStats
-    {
-        public int monLife;
-        public int monPower;
-        public int monDefense;
-        public int monSkill;
-        public int monSpeed;
-        public int monIntelligence;
-
-        public int monLifeSpan;
-        public int monAge;
-        public int monFatigue;
-        public int monStress;
-        public int monSpoil;
-        public int monFear;
-        public int monSeriousness;
-        public int monPotential;
-        public int monGutsRate;
-        public int monMainBreed;
-        public int monSubBreed;
-
-        public MonsterStats()
-        {
-            monLife = -1;
-            monPower = -1;
-            monDefense = -1;
-            monSkill = -1;
-            monSpeed = -1;
-            monIntelligence = -1;
-
-            monLifeSpan = -1;
-            monAge = -1;
-            monFatigue = -1;
-            monStress = -1;
-            monSpoil = -1;
-            monFear = -1;
-            monSeriousness = -1;
-            monPotential = -1;
-            monGutsRate = -1;
-            monMainBreed = -1;
-            monSubBreed = -1;
-        }
-    }
-
-    public struct GameStats
-    {
-        public int plaMoney;
-        public int gameWeek;
-        public int gameMonth;
-        public int gameYear12;
-        public int gameYear34;
-
-        public GameStats()
-        {
-            plaMoney = -1;
-            gameWeek = -1;
-            gameMonth = -1;
-            gameYear12 = -1;
-            gameYear34 = -1;
-        }
-    }
-
-    public partial class MonsterDataDisplay : Form
+    internal partial class MonsterDataDisplay : Form
     {
         // -------------------------------------------------------------------------------
 
@@ -80,10 +18,8 @@ namespace AdvancedViewer
         int tickCounter = 3;
 
         // our classes
-        static MRProcessWrapper _mrpw = new MRProcessWrapper();
-        // pulled from memory
-        public static MonsterStats _monStats;
-        public static GameStats _gameStats;
+        readonly IGameMemory _gameMemory;
+        readonly GameReader _gameReader;
 
         public TrainingCalculator? _tCalc;
 
@@ -92,8 +28,11 @@ namespace AdvancedViewer
 
         // -------------------------------------------------------------------------------
 
-        public MonsterDataDisplay()
+        public MonsterDataDisplay(IGameMemory gameMemory)
         {
+            _gameMemory = gameMemory;
+            _gameReader = new GameReader(gameMemory);
+
             InitializeComponent();
 
             // this prevents the tbMonLif control from being selected on startup
@@ -104,9 +43,6 @@ namespace AdvancedViewer
 
             tips = new ToolTip();
             SetAllToolTips();
-
-            _monStats = new MonsterStats();
-            _gameStats = new GameStats();
 
             processScanTimer = new System.Windows.Forms.Timer();
             processScanTimer.Interval = 50; ; // 50ms ; lets do this really often
@@ -259,7 +195,7 @@ namespace AdvancedViewer
 
         private void processScanTimer_Tick(object? sender, EventArgs e)
         {
-            if (!_mrpw.CheckForMonsterRancherProcess())
+            if (!_gameMemory.FindGame())
             {
                 // nothing running yet, blank out the data
                 updateTimer.Stop();
@@ -285,82 +221,57 @@ namespace AdvancedViewer
         {
             // ------ Update all data variables ------
 
-            _monStats.monLife = _mrpw.GetMonLife();
-            _monStats.monPower = _mrpw.GetMonPower();
-            _monStats.monDefense = _mrpw.GetMonDefense();
-            _monStats.monSkill = _mrpw.GetMonSkill();
-            _monStats.monSpeed = _mrpw.GetMonSpeed();
-            _monStats.monIntelligence = _mrpw.GetMonIntelligence();
-
-            // NOTE: Fenrick says the LifeSpan # is remaining LifeSpan
-            _monStats.monLifeSpan = _mrpw.GetMonLifeSpan();
-            _monStats.monAge = _mrpw.GetMonAge();
-            _monStats.monFatigue = _mrpw.GetMonFatigue();
-            _monStats.monStress = _mrpw.GetMonStress();
-            _monStats.monSpoil = _mrpw.GetMonSpoil();
-            _monStats.monFear = _mrpw.GetMonFear();
-            _monStats.monSeriousness = _mrpw.GetMonSeriousness();
-            _monStats.monPotential = _mrpw.GetMonPotential();
-            _monStats.monGutsRate = _mrpw.GetMonGutsRate();
-            _monStats.monMainBreed = _mrpw.GetMonMainBreed();
-            _monStats.monSubBreed = _mrpw.GetMonSubBreed();
-
-            _gameStats.plaMoney = _mrpw.GetPlayerMoney();
-            _gameStats.gameWeek = _mrpw.GetGameWeek();
-            _gameStats.gameMonth = _mrpw.GetGameMonth();
-            _gameStats.gameYear12 = _mrpw.GetGameYear12();
-            _gameStats.gameYear34 = _mrpw.GetGameYear34();
+            ActiveMonsterData monster = _gameReader.ReadActiveMonster();
+            GameData game = _gameReader.ReadGame();
 
             // ------ Update all text displays ------
 
-            tbMonLif.Text = _monStats.monLife.ToString();
-            tbMonPow.Text = _monStats.monPower.ToString();
-            tbMonDef.Text = _monStats.monDefense.ToString();
-            tbMonSki.Text = _monStats.monSkill.ToString();
-            tbMonSpd.Text = _monStats.monSpeed.ToString();
-            tbMonInt.Text = _monStats.monIntelligence.ToString();
-            labMonStatTotal.Text = (_monStats.monLife + _monStats.monPower + _monStats.monDefense + 
-                                    _monStats.monSkill + _monStats.monSpeed + _monStats.monIntelligence).ToString();
+            tbMonLif.Text = monster.Life.ToString();
+            tbMonPow.Text = monster.Power.ToString();
+            tbMonDef.Text = monster.Defense.ToString();
+            tbMonSki.Text = monster.Skill.ToString();
+            tbMonSpd.Text = monster.Speed.ToString();
+            tbMonInt.Text = monster.Intelligence.ToString();
+            labMonStatTotal.Text = (monster.Life + monster.Power + monster.Defense +
+                                    monster.Skill + monster.Speed + monster.Intelligence).ToString();
 
-            tbMonLifeSpan.Text = MRUtilities.FormatLifeSpan(_monStats.monLifeSpan);
-            tbMonAge.Text = MRUtilities.FormatAge(_monStats.monAge);
-            tbMonStress.Text = _monStats.monStress.ToString();
-            tbMonFatig.Text = _monStats.monFatigue.ToString();
-            tbMonLifeInd.Text = MRUtilities.CalculateLifeIndex(_monStats.monStress, _monStats.monFatigue, out Color lifeIndexColorCode);
+            tbMonLifeSpan.Text = MRUtilities.FormatLifeSpan(monster.LifeSpan);
+            tbMonAge.Text = MRUtilities.FormatAge(monster.Age);
+            tbMonStress.Text = monster.Stress.ToString();
+            tbMonFatig.Text = monster.Fatigue.ToString();
+            tbMonLifeInd.Text = MRUtilities.CalculateLifeIndex(monster.Stress, monster.Fatigue, out Color lifeIndexColorCode);
             tbMonLifeInd.BackColor = lifeIndexColorCode;
-            tbMonSpoil.Text = _monStats.monSpoil.ToString();
-            tbMonFear.Text = _monStats.monFear.ToString();
-            tbMonLoyal.Text = MRUtilities.CalculateLoyalty(_monStats.monSpoil, _monStats.monFear);
-            tbMonSrs.Text = _monStats.monSeriousness.ToString();
-            tbMonPot.Text = _monStats.monPotential.ToString();
-            tbMonGutsRate.Text = _monStats.monGutsRate.ToString();
-            tbMonBreed.Text = MRUtilities.FormatBreed(_monStats.monMainBreed, _monStats.monSubBreed);
-            tbBreedName.Text = MRUtilities.FormatBreedName(_monStats.monMainBreed, _monStats.monSubBreed);
+            tbMonSpoil.Text = monster.Spoil.ToString();
+            tbMonFear.Text = monster.Fear.ToString();
+            tbMonLoyal.Text = MRUtilities.CalculateLoyalty(monster.Spoil, monster.Fear);
+            tbMonSrs.Text = monster.Seriousness.ToString();
+            tbMonPot.Text = monster.Potential.ToString();
+            tbMonGutsRate.Text = monster.GutsRate.ToString();
+            tbMonBreed.Text = MRUtilities.FormatBreed(monster.MainBreed, monster.SubBreed);
+            tbBreedName.Text = MRUtilities.FormatBreedName(monster.MainBreed, monster.SubBreed);
 
-            tbPlaMoney.Text = MRUtilities.FormatPlayerMoney(_gameStats.plaMoney);
-            tbGameDate.Text = MRUtilities.FormatGameDate(_gameStats.gameWeek, _gameStats.gameMonth, _gameStats.gameYear12, _gameStats.gameYear34);
+            tbPlaMoney.Text = MRUtilities.FormatPlayerMoney(game.Money);
+            tbGameDate.Text = MRUtilities.FormatGameDate(game.Week, game.Month, game.Year12, game.Year34);
 
             if (_tCalc != null)
             {
-                _tCalc.UpdateMonsterStats(new int[] { _monStats.monLife, _monStats.monPower, _monStats.monDefense, _monStats.monSkill, 
-                                                      _monStats.monSpeed, _monStats.monIntelligence, _monStats.monSpoil, _monStats.monFear,
-                                                      _monStats.monMainBreed});
+                _tCalc.UpdateActiveMonster(monster);
             }
 
             // attempt to lower CPU load to 1Hz for these calculations, like the _tCalc form does
             tickCounter++;
             if (gbEmbeddedTraining.Visible && tickCounter == 4)
             {
-                tbAltaVista1.Text = MRUtilities.CalculateLevel1Percentage(_monStats.monSpoil, _monStats.monFear, _monStats.monLife) + " %";
-                tbAltaVista2.Text = MRUtilities.CalculateLevel2Percentage(_monStats.monSpoil, _monStats.monFear, _monStats.monLife) + " %";
-                tbSalem.Text = MRUtilities.CalculateSpecialPercentage(_monStats.monSpoil, _monStats.monFear, _monStats.monPower) + " %";
-                tbReno.Text = MRUtilities.CalculateSpecialPercentage(_monStats.monSpoil, _monStats.monFear, _monStats.monDefense) + " %";
-                tbTonga1.Text = MRUtilities.CalculateLevel1Percentage(_monStats.monSpoil, _monStats.monFear, _monStats.monSkill) + " %";
-                tbTonga2.Text = MRUtilities.CalculateLevel2Percentage(_monStats.monSpoil, _monStats.monFear, _monStats.monSkill) + " %";
-                tbHartville1.Text = MRUtilities.CalculateLevel1Percentage(_monStats.monSpoil, _monStats.monFear, _monStats.monSpeed) + " %";
-                tbHartville2.Text = MRUtilities.CalculateLevel2Percentage(_monStats.monSpoil, _monStats.monFear, _monStats.monSpeed) + " %";
-                tbBarees1.Text = MRUtilities.CalculateLevel1Percentage(_monStats.monSpoil, _monStats.monFear, _monStats.monIntelligence) + " %";
-                tbBarees2.Text = MRUtilities.CalculateLevel2Percentage(_monStats.monSpoil, _monStats.monFear, _monStats.monIntelligence) + " %";
+                tbAltaVista1.Text = MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Life) + " %";
+                tbAltaVista2.Text = MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Life) + " %";
+                tbSalem.Text = MRUtilities.CalculateSpecialPercentage(monster.Spoil, monster.Fear, monster.Power) + " %";
+                tbReno.Text = MRUtilities.CalculateSpecialPercentage(monster.Spoil, monster.Fear, monster.Defense) + " %";
+                tbTonga1.Text = MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Skill) + " %";
+                tbTonga2.Text = MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Skill) + " %";
+                tbHartville1.Text = MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Speed) + " %";
+                tbHartville2.Text = MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Speed) + " %";
+                tbBarees1.Text = MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Intelligence) + " %";
+                tbBarees2.Text = MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Intelligence) + " %";
                 tickCounter = 0;
             }
         }

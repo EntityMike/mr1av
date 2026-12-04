@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests for the viewer. Run `dotnet test` from the repo root.
+       The root global.json opts `dotnet test` into MSTest's own runner (Microsoft.Testing.Platform). -->
+
+  <PropertyGroup>
+    <!-- -windows, with WinForms, to match the viewer: some of what it tests returns WinForms types. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Builds the tests as an exe on MSTest's runner, which global.json's runner setting needs. -->
+    <OutputType>Exe</OutputType>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <!-- `dotnet publish` from the repo root publishes only the viewer. Publishing the tests
+         too would fail, since they can't reference the viewer's self-contained publish. -->
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AdvancedViewer\AdvancedViewer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Fixtures\*.bin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

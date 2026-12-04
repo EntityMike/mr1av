@@ -5,6 +5,8 @@
 # line-ending noise.
 * text=auto eol=crlf
 
-# Never convert or diff these: images and icons must stay byte for byte as they were written.
+# Never convert or diff these: images, icons, and the tests' memory slices must stay
+# byte for byte as they were written.
 *.png binary
 *.ico binary
+*.bin binary

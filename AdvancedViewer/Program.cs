@@ -9,7 +9,7 @@ namespace AdvancedViewer
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-            Application.Run(new MonsterDataDisplay());
+            Application.Run(new MonsterDataDisplay(new Win32GameMemory()));
         }
     }
 }
