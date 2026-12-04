@@ -8,6 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>Resources\HollyIcon.ico</ApplicationIcon>
     <AssemblyName>MR1AdvancedViewer</AssemblyName>
+    <!-- PerMonitorV2 keeps the viewer sharp on every monitor and lays it out again
+         when it's dragged to a monitor with different scaling. -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <!-- A release is `dotnet publish -c Release`, which makes one self-contained exe.
          PublishSelfContained (not SelfContained) bundles the runtime only on publish,
          so Debug builds stay small. Setting RuntimeIdentifier adds win-x64 to the

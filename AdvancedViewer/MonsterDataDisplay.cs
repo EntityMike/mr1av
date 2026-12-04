@@ -433,8 +433,15 @@ namespace AdvancedViewer
 
         private void cbEmbedTraining_CheckedChanged(object sender, EventArgs e)
         {
-            // This value was determined by experimentation
-            int offset = 170;
+            // 170 px was determined by experimentation at 100% display scaling, where
+            // the form's font is 7 px wide (AutoScaleDimensions in the Designer file).
+            // With AutoScaleMode.Font, WinForms scales every control by how much wider
+            // the font is now, including after a move to a monitor with different
+            // scaling. Scale the shift by that same factor so the controls beside the
+            // embedded training panel line up. The plain DPI ratio doesn't match it:
+            // at 150% the font is 10 px wide, a factor of 1.43, not 1.5.
+            const float designFontWidth = 7f;
+            int offset = (int)Math.Round(170 * CurrentAutoScaleDimensions.Width / designFontWidth);
 
             // logic based on the state of the check box
             if (!cbEmbedTraining.Checked)
