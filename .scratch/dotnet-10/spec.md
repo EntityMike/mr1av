@@ -1,6 +1,6 @@
 # .NET 10: retarget, single-file publish, display scaling, and the art folder
 
-Status: ready-for-agent
+Status: resolved
 
 ## Problem Statement
 

@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <ApplicationIcon>Resources\HollyIcon.ico</ApplicationIcon>
+    <ApplicationIcon>..\art\icon\HollyIcon.ico</ApplicationIcon>
     <AssemblyName>MR1AdvancedViewer</AssemblyName>
     <!-- PerMonitorV2 keeps the viewer sharp on every monitor and lays it out again
          when it's dragged to a monitor with different scaling. -->
