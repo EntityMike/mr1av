@@ -31,6 +31,7 @@
 
   <ItemGroup>
     <None Include="Fixtures\*.bin" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Golden\*.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
