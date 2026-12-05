@@ -212,14 +212,13 @@
 
         ///////////// Tech Acquisition Requirements /////////////
         // For Level 1:
-        // Location Stat + Spoil + Fear + Random(1,99) >= 250
+        // Location Stat + Spoil + Fear + Random(0,99) >= 250
         // For Level 2 / Special:
-        // Location Stat + Spoil + Fear + Random(1,99) >= 500
+        // Location Stat + Spoil + Fear + Random(0,99) >= 500
         //
         // The "minimum" values help us mathmatically get a percentage for the techs.
-        // However, because the "base" numbers are supposed to also be adding in
-        // a random number between 1 and 99 that means we need to subtract the 
-        // minimum there, which is 1.
+        // The random number has 100 equally likely values, 0 to 99, so a base that's
+        // n above the minimum succeeds on n of them: an n% chance, capped at 100.
         //
         // We can see use the below numeric logic to help us determine if our math
         // formula output is correct
@@ -230,7 +229,7 @@
         // 
         public static string CalculateLevel1Percentage(int spoil, int fear, int stat)
         {
-            const int level1Minimum = 150 - 1;
+            const int level1Minimum = 150;
 
             int statBase = spoil + fear + stat;
 
@@ -239,7 +238,7 @@
 
         public static string CalculateLevel2Percentage(int spoil, int fear, int stat)
         {
-            const int level2Minimum = 400 - 1;
+            const int level2Minimum = 400;
 
             int statBase = spoil + fear + stat;
 

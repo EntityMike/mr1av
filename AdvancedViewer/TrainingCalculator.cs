@@ -43,34 +43,6 @@
         // Use this function for the 1 second update tick function
         private void CalculateTrainingTechPercentages()
         {
-            // old calculation code for posterity
-            /*const int level1Minimum = 150 - 1;
-            const int level2Minimum = 400 - 1;
-            const int specialMinimum = 400 - 1;
-
-            int lifBase = _localMonSpoil + _localMonFear + _localMonLife;
-            int powBase = _localMonSpoil + _localMonFear + _localMonPower;
-            int defBase = _localMonSpoil + _localMonFear + _localMonDefense;
-            int skiBase = _localMonSpoil + _localMonFear + _localMonSkill;
-            int spdBase = _localMonSpoil + _localMonFear + _localMonSpeed;
-            int intBase = _localMonSpoil + _localMonFear + _localMonIntelligence;
-
-            _altaVistaLevel1Percent = Math.Clamp((lifBase - level1Minimum), 0, 100);
-            _altaVistaLevel2Percent = Math.Clamp((lifBase - level2Minimum), 0, 100);
-
-            _salemSpecialPercent = Math.Clamp((powBase - specialMinimum), 0, 100);
-
-            _renoSpecialPercent = Math.Clamp((defBase - specialMinimum), 0, 100);
-
-            _tongaLevel1Percent = Math.Clamp((skiBase - level1Minimum), 0, 100);
-            _tongaLevel2Percent = Math.Clamp((skiBase - level2Minimum), 0, 100);
-
-            _hartvilleLevel1Percent = Math.Clamp((spdBase - level1Minimum), 0, 100);
-            _hartvilleLevel2Percent = Math.Clamp((spdBase - level2Minimum), 0, 100);
-
-            _bareesLevel1Percent = Math.Clamp((intBase - level1Minimum), 0, 100);
-            _bareesLevel2Percent = Math.Clamp((intBase - level2Minimum), 0, 100);*/
-            
             tbAltaVista1.Text = MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Life) + " %";
             tbAltaVista2.Text = MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Life) + " %";
             tbSalem.Text = MRUtilities.CalculateSpecialPercentage(_monster.Spoil, _monster.Fear, _monster.Power) + " %";
