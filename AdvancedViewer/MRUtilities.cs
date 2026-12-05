@@ -2684,22 +2684,24 @@
                     {
                         case Breed.Dino:
                         {
-                            breedName = "";
+                            breedName = "Omega";
                         }
                         break;
                         case Breed.Golem:
                         {
-                            breedName = "";
+                            // Should be "Gaia", but the game's own English text mistranslates
+                            // it as "Gia". The viewer matches what the game shows.
+                            breedName = "Gia";
                         }
                         break;
                         case Breed.Gali:
                         {
-                            breedName = "";
+                            breedName = "Proto";
                         }
                         break;
                         case Breed.Monol:
                         {
-                            breedName = "";
+                            breedName = "Reformer";
                         }
                         break;
                         case Breed.Henger:
@@ -2784,22 +2786,22 @@
                     {
                         case Breed.Golem:
                         {
-                            breedName = "";
+                            breedName = "Stone Ape";
                         }
                         break;
                         case Breed.Hare:
                         {
-                            breedName = "";
+                            breedName = "George";
                         }
                         break;
                         case Breed.Gali:
                         {
-                            breedName = "";
+                            breedName = "Great Ape";
                         }
                         break;
                         case Breed.Plant:
                         {
-                            breedName = "";
+                            breedName = "Pepe";
                         }
                         break;
                         case Breed.Ape:
