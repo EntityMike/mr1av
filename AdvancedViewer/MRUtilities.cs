@@ -181,31 +181,26 @@
             // Notice that for month we are skipping decimal 10 - 15 since we see it as hex.
             string monthFormatted;
 
-            if      (month == 0x01)  monthFormatted = "Jan ";
-            else if (month == 0x02)  monthFormatted = "Feb ";
-            else if (month == 0x03)  monthFormatted = "Mar ";
-            else if (month == 0x04)  monthFormatted = "Apr ";
-            else if (month == 0x05)  monthFormatted = "May ";
-            else if (month == 0x06)  monthFormatted = "Jun ";
-            else if (month == 0x07)  monthFormatted = "Jul ";
-            else if (month == 0x08)  monthFormatted = "Aug ";
-            else if (month == 0x09)  monthFormatted = "Sep ";
-            else if (month == 0x10)  monthFormatted = "Oct ";
-            else if (month == 0x11)  monthFormatted = "Nov ";
-            else if (month == 0x12)  monthFormatted = "Dec ";
-            else return "???";
+            switch (month)
+            {
+                case 0x01: monthFormatted = "Jan "; break;
+                case 0x02: monthFormatted = "Feb "; break;
+                case 0x03: monthFormatted = "Mar "; break;
+                case 0x04: monthFormatted = "Apr "; break;
+                case 0x05: monthFormatted = "May "; break;
+                case 0x06: monthFormatted = "Jun "; break;
+                case 0x07: monthFormatted = "Jul "; break;
+                case 0x08: monthFormatted = "Aug "; break;
+                case 0x09: monthFormatted = "Sep "; break;
+                case 0x10: monthFormatted = "Oct "; break;
+                case 0x11: monthFormatted = "Nov "; break;
+                case 0x12: monthFormatted = "Dec "; break;
+                default: return "???";
+            }
 
-            string yearFormatted;
-            string digit12;
-            string digit34;
-
-            // if the user is able to go past the year 9999, this will break;
-            // but it's not expected.
+            // if the user is able to go past the year 9999 (is that possible?), this will break;
             // until then, we expect each of these to be 2 hex digits for display purposes
-            digit12 = year12.ToString("X2");
-            digit34 = year34.ToString("X2");
-
-            yearFormatted = digit12 + digit34;
+            string yearFormatted = year12.ToString("X2") + year34.ToString("X2");
 
             return weekFormatted + monthFormatted + yearFormatted;
         }
