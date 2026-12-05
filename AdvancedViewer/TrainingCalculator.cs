@@ -4,7 +4,7 @@
     {
         // -------------------------------------------------------------------------------
 
-        // monster data: all zeros until the main window's first update
+        // monster data: all null, so all "---", until the main window's first update
         private ActiveMonsterData _monster = new();
 
         // controls
@@ -43,16 +43,16 @@
         // Use this function for the 1 second update tick function
         private void CalculateTrainingTechPercentages()
         {
-            tbAltaVista1.Text = MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Life) + " %";
-            tbAltaVista2.Text = MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Life) + " %";
-            tbSalem.Text = MRUtilities.CalculateSpecialPercentage(_monster.Spoil, _monster.Fear, _monster.Power) + " %";
-            tbReno.Text = MRUtilities.CalculateSpecialPercentage(_monster.Spoil, _monster.Fear, _monster.Defense) + " %";
-            tbTonga1.Text = MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Skill) + " %";
-            tbTonga2.Text = MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Skill) + " %";
-            tbHartville1.Text = MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Speed) + " %";
-            tbHartville2.Text = MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Speed) + " %";
-            tbBarees1.Text = MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Intelligence) + " %";
-            tbBarees2.Text = MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Intelligence) + " %";
+            tbAltaVista1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Life));
+            tbAltaVista2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Life));
+            tbSalem.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateSpecialPercentage(_monster.Spoil, _monster.Fear, _monster.Power));
+            tbReno.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateSpecialPercentage(_monster.Spoil, _monster.Fear, _monster.Defense));
+            tbTonga1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Skill));
+            tbTonga2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Skill));
+            tbHartville1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Speed));
+            tbHartville2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Speed));
+            tbBarees1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Intelligence));
+            tbBarees2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Intelligence));
 
             label18.Text = MRUtilities.GetHeavy1TechName(_monster.MainBreed);
             label21.Text = MRUtilities.GetHit1TechName(_monster.MainBreed);

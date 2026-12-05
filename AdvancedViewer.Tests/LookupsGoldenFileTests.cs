@@ -17,7 +17,7 @@ namespace AdvancedViewer.Tests
         // as sub breeds, but the lookups take them as a main breed too, so both are covered.
         private const int BreedValueCount = 23;
 
-        private static readonly (string Name, Func<int, string> Lookup)[] TechLookups =
+        private static readonly (string Name, Func<int?, string> Lookup)[] TechLookups =
         [
             (nameof(MRUtilities.GetHit1TechName), MRUtilities.GetHit1TechName),
             (nameof(MRUtilities.GetHit2TechName), MRUtilities.GetHit2TechName),
@@ -65,7 +65,7 @@ namespace AdvancedViewer.Tests
                 }
             }
 
-            foreach ((string name, Func<int, string> lookup) in TechLookups)
+            foreach ((string name, Func<int?, string> lookup) in TechLookups)
             {
                 for (int main = 0; main < BreedValueCount; main++)
                 {

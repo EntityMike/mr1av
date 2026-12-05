@@ -2,8 +2,12 @@
 // taken with a Henger/Gali as the active monster.
 //
 // Each slice is a file in Fixtures/ named by the hex offset it starts at, such as
-// 32A1D0.bin. A read that doesn't fall wholly inside one slice fails the test, so a
-// reader can't pass by reading bytes no one checked.
+// 32A1D0.bin. A read that doesn't fall wholly inside one slice fails, as a failed read
+// of the game's memory does: it returns null. So a reader that reads bytes no one
+// checked gets null, not a value, and its test fails.
+//
+// leaveOut names slices to leave out by their start offset, so a test can make the
+// reads in them fail.
 
 namespace AdvancedViewer.Tests
 {
@@ -11,19 +15,22 @@ namespace AdvancedViewer.Tests
     {
         private readonly List<(int Start, byte[] Bytes)> _slices = [];
 
-        public FakeGameMemory()
+        public FakeGameMemory(params int[] leaveOut)
         {
             string fixtureDir = Path.Combine(AppContext.BaseDirectory, "Fixtures");
             foreach (string path in Directory.GetFiles(fixtureDir, "*.bin"))
             {
                 int start = Convert.ToInt32(Path.GetFileNameWithoutExtension(path), 16);
-                _slices.Add((start, File.ReadAllBytes(path)));
+                if (!leaveOut.Contains(start))
+                {
+                    _slices.Add((start, File.ReadAllBytes(path)));
+                }
             }
         }
 
         public bool FindGame() => true;
 
-        public byte[] Read(int offset, int count)
+        public byte[]? Read(int offset, int count)
         {
             foreach ((int start, byte[] bytes) in _slices)
             {
@@ -33,7 +40,7 @@ namespace AdvancedViewer.Tests
                 }
             }
 
-            throw new InvalidOperationException($"No fixture slice holds {count} bytes at 0x{offset:X}.");
+            return null;
         }
     }
 }

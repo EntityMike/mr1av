@@ -10,7 +10,8 @@ namespace AdvancedViewer
         // Returns whether it's attached.
         bool FindGame();
 
-        // Reads count bytes at offset from the game's module base.
-        byte[] Read(int offset, int count);
+        // Reads count bytes at offset from the game's module base. Returns null if the
+        // read failed or got fewer bytes than asked.
+        byte[]? Read(int offset, int count);
     }
 }

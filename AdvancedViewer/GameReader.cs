@@ -4,40 +4,43 @@
 // This class owns the address map: each field's offset from the game's module base
 // and its size. One-byte fields are unsigned; two-byte fields are signed, as they
 // always were in the viewer.
+//
+// A field is null when its read failed, so the viewer can show "---" for it rather
+// than a wrong value.
 
 namespace AdvancedViewer
 {
     internal record class ActiveMonsterData
     {
         // the six stats
-        public int Life { get; init; }
-        public int Power { get; init; }
-        public int Defense { get; init; }
-        public int Skill { get; init; }
-        public int Speed { get; init; }
-        public int Intelligence { get; init; }
+        public int? Life { get; init; }
+        public int? Power { get; init; }
+        public int? Defense { get; init; }
+        public int? Skill { get; init; }
+        public int? Speed { get; init; }
+        public int? Intelligence { get; init; }
 
         // NOTE: Fenrick says the LifeSpan # is remaining LifeSpan
-        public int LifeSpan { get; init; }
-        public int Age { get; init; }
-        public int Fatigue { get; init; }
-        public int Stress { get; init; }
-        public int Spoil { get; init; }
-        public int Fear { get; init; }
-        public int Seriousness { get; init; }
-        public int Potential { get; init; }
-        public int GutsRate { get; init; }
-        public int MainBreed { get; init; }
-        public int SubBreed { get; init; }
+        public int? LifeSpan { get; init; }
+        public int? Age { get; init; }
+        public int? Fatigue { get; init; }
+        public int? Stress { get; init; }
+        public int? Spoil { get; init; }
+        public int? Fear { get; init; }
+        public int? Seriousness { get; init; }
+        public int? Potential { get; init; }
+        public int? GutsRate { get; init; }
+        public int? MainBreed { get; init; }
+        public int? SubBreed { get; init; }
     }
 
     internal record class GameData
     {
-        public int Money { get; init; }
-        public int Week { get; init; }
-        public int Month { get; init; }
-        public int Year12 { get; init; }    // year: first 2 digits
-        public int Year34 { get; init; }    // year: last 2 digits
+        public int? Money { get; init; }
+        public int? Week { get; init; }
+        public int? Month { get; init; }
+        public int? Year12 { get; init; }    // year: first 2 digits
+        public int? Year34 { get; init; }    // year: last 2 digits
     }
 
     internal class GameReader(IGameMemory memory)
@@ -115,19 +118,23 @@ namespace AdvancedViewer
             };
         }
 
-        private int ReadByte(int offset)
+        // Each returns null if its read failed.
+
+        private int? ReadByte(int offset)
         {
-            return memory.Read(offset, 1)[0];
+            return memory.Read(offset, 1)?[0];
         }
 
-        private int ReadInt16(int offset)
+        private int? ReadInt16(int offset)
         {
-            return BitConverter.ToInt16(memory.Read(offset, 2));
+            byte[]? bytes = memory.Read(offset, 2);
+            return bytes == null ? null : BitConverter.ToInt16(bytes);
         }
 
-        private int ReadInt32(int offset)
+        private int? ReadInt32(int offset)
         {
-            return BitConverter.ToInt32(memory.Read(offset, 4));
+            byte[]? bytes = memory.Read(offset, 4);
+            return bytes == null ? null : BitConverter.ToInt32(bytes);
         }
     }
 }

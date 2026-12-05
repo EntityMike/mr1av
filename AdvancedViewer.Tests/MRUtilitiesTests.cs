@@ -1,5 +1,7 @@
-// Characterization tests for MRUtilities: they pin what its functions return today, so a
-// later change (such as rewriting the lookups as tables) can show it changed nothing.
+// Tests for MRUtilities. Most are characterization tests: they pin what its functions
+// returned before any change, so a later change (such as rewriting the lookups as tables)
+// can show it changed nothing. The last two sections specify newer behavior: the plain
+// value and percentage helpers, and "---" for a read that failed.
 //
 // Expected values are worked by hand from the notes in MRUtilities and the game's rules,
 // not computed the way the code does. The breed-name and tech-name lookups are pinned by LookupsGoldenFileTests instead.
@@ -200,6 +202,115 @@ namespace AdvancedViewer.Tests
         public void Breed_is_main_slash_sub(int main, int sub, string expected)
         {
             Assert.AreEqual(expected, MRUtilities.FormatBreed(main, sub));
+        }
+
+        // ---------- plain values and percentages ----------
+
+        [TestMethod]
+        [DataRow(0, "0")]
+        [DataRow(999, "999")]
+        [DataRow(-1, "-1")]
+        [DataRow(null, "---")]   // a read that failed
+        public void Value_is_its_number_or_dashes(int? value, string expected)
+        {
+            Assert.AreEqual(expected, MRUtilities.FormatValue(value));
+        }
+
+        [TestMethod]
+        [DataRow("0", "0 %")]
+        [DataRow("100", "100 %")]
+        [DataRow("---", "---")]   // no "%" after a chance computed from a failed read
+        public void Percentage_adds_a_percent_sign_unless_it_is_dashes(string chance, string expected)
+        {
+            Assert.AreEqual(expected, MRUtilities.FormatPercentage(chance));
+        }
+
+        // ---------- failed reads ----------
+
+        // A null input is a read that failed. Each function shows "---" for it, and a
+        // function with several inputs shows "---" if any of them failed.
+
+        [TestMethod]
+        [DataRow(null, 40)]
+        [DataRow(30, null)]
+        public void Loyalty_is_dashes_when_a_read_failed(int? spoil, int? fear)
+        {
+            Assert.AreEqual("---", MRUtilities.CalculateLoyalty(spoil, fear));
+        }
+
+        [TestMethod]
+        [DataRow(null, 84)]
+        [DataRow(19, null)]
+        public void LifeIndex_is_dashes_on_the_blank_background_when_a_read_failed(int? stress, int? fatigue)
+        {
+            string text = MRUtilities.CalculateLifeIndex(stress, fatigue, out Color color);
+
+            // The same background as when the game isn't found.
+            Assert.AreEqual("---", text);
+            Assert.AreEqual(SystemColors.Control, color);
+        }
+
+        [TestMethod]
+        [DataRow(null, 50, 350)]
+        [DataRow(50, null, 350)]
+        [DataRow(50, 50, null)]
+        public void Tech_chances_are_dashes_when_a_read_failed(int? spoil, int? fear, int? stat)
+        {
+            Assert.AreEqual("---", MRUtilities.CalculateLevel1Percentage(spoil, fear, stat));
+            Assert.AreEqual("---", MRUtilities.CalculateLevel2Percentage(spoil, fear, stat));
+            Assert.AreEqual("---", MRUtilities.CalculateSpecialPercentage(spoil, fear, stat));
+        }
+
+        [TestMethod]
+        [DataRow(null, 0x01, 0x10, 0x17)]
+        [DataRow(1, null, 0x10, 0x17)]
+        [DataRow(1, 0x01, null, 0x17)]
+        [DataRow(1, 0x01, 0x10, null)]
+        public void GameDate_is_dashes_when_a_read_failed(int? week, int? month, int? year12, int? year34)
+        {
+            Assert.AreEqual("---", MRUtilities.FormatGameDate(week, month, year12, year34));
+        }
+
+        [TestMethod]
+        public void Age_is_dashes_when_its_read_failed()
+        {
+            Assert.AreEqual("---", MRUtilities.FormatAge(null));
+        }
+
+        [TestMethod]
+        public void LifeSpan_is_dashes_when_its_read_failed()
+        {
+            Assert.AreEqual("---", MRUtilities.FormatLifeSpan(null));
+        }
+
+        [TestMethod]
+        public void PlayerMoney_is_dashes_when_its_read_failed()
+        {
+            Assert.AreEqual("---", MRUtilities.FormatPlayerMoney(null));
+        }
+
+        [TestMethod]
+        [DataRow(null, 8)]
+        [DataRow(14, null)]
+        public void Breed_and_breed_name_are_dashes_when_a_read_failed(int? main, int? sub)
+        {
+            Assert.AreEqual("---", MRUtilities.FormatBreed(main, sub));
+            Assert.AreEqual("---", MRUtilities.FormatBreedName(main, sub));
+        }
+
+        [TestMethod]
+        public void Tech_names_are_dashes_when_the_main_breed_read_failed()
+        {
+            Assert.AreEqual("---", MRUtilities.GetHit1TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetHit2TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetHeavy1TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetHeavy2TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetWither1TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetWither2TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetRanged1TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetRanged2TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetSpecial1TechName(null));
+            Assert.AreEqual("---", MRUtilities.GetSpecial2TechName(null));
         }
     }
 }

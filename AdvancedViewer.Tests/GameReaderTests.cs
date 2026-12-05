@@ -172,5 +172,36 @@ namespace AdvancedViewer.Tests
             // 10
             Assert.AreEqual(16, _reader.ReadGame().Year12);
         }
+
+        // ---------- failed reads ----------
+
+        [TestMethod]
+        public void A_failed_read_gives_null_and_the_other_fields_keep_their_values()
+        {
+            // Potential is the only field in its slice, so leaving that slice out fails
+            // just its read. The fields read before and after it keep their values.
+            GameReader reader = new(new FakeGameMemory(leaveOut: 0x32C46A));
+
+            ActiveMonsterData monster = reader.ReadActiveMonster();
+
+            Assert.IsNull(monster.Potential);
+            Assert.AreEqual(55, monster.Seriousness);
+            Assert.AreEqual(16, monster.GutsRate);
+        }
+
+        [TestMethod]
+        public void Game_fields_are_null_when_their_reads_fail()
+        {
+            // The date and money share one slice.
+            GameReader reader = new(new FakeGameMemory(leaveOut: 0x32C508));
+
+            GameData game = reader.ReadGame();
+
+            Assert.IsNull(game.Money);
+            Assert.IsNull(game.Week);
+            Assert.IsNull(game.Month);
+            Assert.IsNull(game.Year12);
+            Assert.IsNull(game.Year34);
+        }
     }
 }

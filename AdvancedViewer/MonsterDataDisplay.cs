@@ -17,6 +17,9 @@ namespace AdvancedViewer
         // setting this to 3 allows an immediate data update on tick #1.
         int tickCounter = 3;
 
+        // true once BlankAllData has blanked every field, until the next update shows data
+        bool dataBlanked = false;
+
         // our classes
         readonly IGameMemory _gameMemory;
         readonly GameReader _gameReader;
@@ -110,10 +113,12 @@ namespace AdvancedViewer
 
         private void BlankAllData()
         {
-            // just using tbMonLife as an indicator of if we've already blanked out the data.
-            // this way we avoid running the loop every time we call this.
-            if (tbMonLif.Text != "---")
+            // skip the loop if nothing has been shown since the last blanking. A field
+            // showing "---" can't tell us that, since a failed read shows "---" too.
+            if (!dataBlanked)
             {
+                dataBlanked = true;
+
                 // deal with all the text boxes
                 foreach (Control c in this.Controls)
                 {
@@ -223,30 +228,32 @@ namespace AdvancedViewer
 
             ActiveMonsterData monster = _gameReader.ReadActiveMonster();
             GameData game = _gameReader.ReadGame();
+            dataBlanked = false;
 
             // ------ Update all text displays ------
 
-            tbMonLif.Text = monster.Life.ToString();
-            tbMonPow.Text = monster.Power.ToString();
-            tbMonDef.Text = monster.Defense.ToString();
-            tbMonSki.Text = monster.Skill.ToString();
-            tbMonSpd.Text = monster.Speed.ToString();
-            tbMonInt.Text = monster.Intelligence.ToString();
-            labMonStatTotal.Text = (monster.Life + monster.Power + monster.Defense +
-                                    monster.Skill + monster.Speed + monster.Intelligence).ToString();
+            tbMonLif.Text = MRUtilities.FormatValue(monster.Life);
+            tbMonPow.Text = MRUtilities.FormatValue(monster.Power);
+            tbMonDef.Text = MRUtilities.FormatValue(monster.Defense);
+            tbMonSki.Text = MRUtilities.FormatValue(monster.Skill);
+            tbMonSpd.Text = MRUtilities.FormatValue(monster.Speed);
+            tbMonInt.Text = MRUtilities.FormatValue(monster.Intelligence);
+            // the sum of int?s is null if any stat's read failed
+            labMonStatTotal.Text = MRUtilities.FormatValue(monster.Life + monster.Power + monster.Defense +
+                                                           monster.Skill + monster.Speed + monster.Intelligence);
 
             tbMonLifeSpan.Text = MRUtilities.FormatLifeSpan(monster.LifeSpan);
             tbMonAge.Text = MRUtilities.FormatAge(monster.Age);
-            tbMonStress.Text = monster.Stress.ToString();
-            tbMonFatig.Text = monster.Fatigue.ToString();
+            tbMonStress.Text = MRUtilities.FormatValue(monster.Stress);
+            tbMonFatig.Text = MRUtilities.FormatValue(monster.Fatigue);
             tbMonLifeInd.Text = MRUtilities.CalculateLifeIndex(monster.Stress, monster.Fatigue, out Color lifeIndexColorCode);
             tbMonLifeInd.BackColor = lifeIndexColorCode;
-            tbMonSpoil.Text = monster.Spoil.ToString();
-            tbMonFear.Text = monster.Fear.ToString();
+            tbMonSpoil.Text = MRUtilities.FormatValue(monster.Spoil);
+            tbMonFear.Text = MRUtilities.FormatValue(monster.Fear);
             tbMonLoyal.Text = MRUtilities.CalculateLoyalty(monster.Spoil, monster.Fear);
-            tbMonSrs.Text = monster.Seriousness.ToString();
-            tbMonPot.Text = monster.Potential.ToString();
-            tbMonGutsRate.Text = monster.GutsRate.ToString();
+            tbMonSrs.Text = MRUtilities.FormatValue(monster.Seriousness);
+            tbMonPot.Text = MRUtilities.FormatValue(monster.Potential);
+            tbMonGutsRate.Text = MRUtilities.FormatValue(monster.GutsRate);
             tbMonBreed.Text = MRUtilities.FormatBreed(monster.MainBreed, monster.SubBreed);
             tbBreedName.Text = MRUtilities.FormatBreedName(monster.MainBreed, monster.SubBreed);
 
@@ -262,16 +269,16 @@ namespace AdvancedViewer
             tickCounter++;
             if (gbEmbeddedTraining.Visible && tickCounter == 4)
             {
-                tbAltaVista1.Text = MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Life) + " %";
-                tbAltaVista2.Text = MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Life) + " %";
-                tbSalem.Text = MRUtilities.CalculateSpecialPercentage(monster.Spoil, monster.Fear, monster.Power) + " %";
-                tbReno.Text = MRUtilities.CalculateSpecialPercentage(monster.Spoil, monster.Fear, monster.Defense) + " %";
-                tbTonga1.Text = MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Skill) + " %";
-                tbTonga2.Text = MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Skill) + " %";
-                tbHartville1.Text = MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Speed) + " %";
-                tbHartville2.Text = MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Speed) + " %";
-                tbBarees1.Text = MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Intelligence) + " %";
-                tbBarees2.Text = MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Intelligence) + " %";
+                tbAltaVista1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Life));
+                tbAltaVista2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Life));
+                tbSalem.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateSpecialPercentage(monster.Spoil, monster.Fear, monster.Power));
+                tbReno.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateSpecialPercentage(monster.Spoil, monster.Fear, monster.Defense));
+                tbTonga1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Skill));
+                tbTonga2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Skill));
+                tbHartville1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Speed));
+                tbHartville2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Speed));
+                tbBarees1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Intelligence));
+                tbBarees2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Intelligence));
                 tickCounter = 0;
             }
         }

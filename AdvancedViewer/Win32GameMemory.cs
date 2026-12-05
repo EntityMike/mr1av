@@ -1,6 +1,6 @@
 // Reads the running game's memory through the Win32 API. This is the code that was
-// MRProcessWrapper, moved here unchanged apart from the address map, which is now
-// GameReader's.
+// MRProcessWrapper, moved here. The address map is now GameReader's, and a read that
+// fails returns null rather than a shared buffer's old bytes.
 
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -22,8 +22,6 @@ namespace AdvancedViewer
         IntPtr _gameMemPtr;                // psxPTR
         int _gameMemBase;                  // PSXBase
         string _gameProcessName;           // EmuFileName
-        byte[] _scratchData;               // ScratchData
-        int _hasRead;                      // so ReadProcessMemory stops complaining
 
         #region PROCESS DEFINES
         const string MONSTER_RANCHER_PROCESS_NAME = "MF";
@@ -36,8 +34,6 @@ namespace AdvancedViewer
             //_gameMemPtr;
             _gameMemBase = 0x00000000;
             _gameProcessName = MONSTER_RANCHER_PROCESS_NAME; // only doing MR1DX (Steam)
-            _scratchData = new byte[4];
-            _hasRead = 0;
         }
 
         public bool FindGame()
@@ -80,12 +76,16 @@ namespace AdvancedViewer
             return running;
         }
 
-        // Reads into the one shared 4-byte buffer, so count can be at most 4, and the
-        // result isn't checked: a failed read returns whatever the last read left there.
-        public byte[] Read(int offset, int count)
+        // Each read gets its own buffer, so a failed read can't hand back bytes that an
+        // earlier read left behind.
+        public byte[]? Read(int offset, int count)
         {
-            ReadProcessMemory(_gameMemPtr, _gameMemBase + offset, _scratchData, count, ref _hasRead);
-            return _scratchData[..count];
+            var buffer = new byte[count];
+            int bytesRead = 0;
+
+            bool succeeded = ReadProcessMemory(_gameMemPtr, _gameMemBase + offset, buffer, count, ref bytesRead);
+
+            return succeeded && bytesRead == count ? buffer : null;
         }
     }
 }

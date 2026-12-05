@@ -29,21 +29,50 @@
             Unk2   = 0x15, // 21
             Unk3   = 0x16, // 22
         }
+
+        // What the viewer shows for a value it doesn't have. The functions below take
+        // their inputs as int?, where null is a read that failed, and return this when
+        // any input is null, so nothing is ever computed from a wrong value.
+        public const string NoValue = "---";
         #endregion // DATA MASKS / ENUMS / CONSTANTS
 
-        public static string CalculateLoyalty(int spoil, int fear)
+        // For a field the viewer shows as a plain number, such as a stat or stress.
+        public static string FormatValue(int? value)
         {
+            return value?.ToString() ?? NoValue;
+        }
+
+        // For a tech chance from one of the Calculate...Percentage functions below.
+        public static string FormatPercentage(string chance)
+        {
+            return chance == NoValue ? NoValue : chance + " %";
+        }
+
+        public static string CalculateLoyalty(int? spoil, int? fear)
+        {
+            if (spoil is not int spoilValue || fear is not int fearValue)
+            {
+                return NoValue;
+            }
+
             // Notes from Fenrick:
             // They’re just added together. But each value can still go up
             // to 100 while loyalty caps at 100.
-            if (spoil >= 100 || fear >= 100 || (spoil + fear >= 100))
+            if (spoilValue >= 100 || fearValue >= 100 || (spoilValue + fearValue >= 100))
                 return (100).ToString();
             else
-                return (spoil + fear).ToString(); 
+                return (spoilValue + fearValue).ToString();
         }
         
-        public static string CalculateLifeIndex(int stress, int fatigue, out Color code)
+        public static string CalculateLifeIndex(int? stress, int? fatigue, out Color code)
         {
+            if (stress is not int stressValue || fatigue is not int fatigueValue)
+            {
+                // the blank background, as when the game isn't found
+                code = SystemColors.Control;
+                return NoValue;
+            }
+
             // Notes from Fenrick:
             //---
             // You can base this off the Stress and Fatigue values.
@@ -70,7 +99,7 @@
             //---
 
             // ints always cut off the decimal; automatically rounds down
-            int LI_num = ((stress / 10) + (fatigue / 20));
+            int LI_num = ((stressValue / 10) + (fatigueValue / 20));
             string LI_weeksLost;
             switch(LI_num)
             {
@@ -136,31 +165,51 @@
             return LI_num.ToString() + LI_weeksLost;
         }
 
-        public static string FormatLifeSpan(int lifespan)
+        public static string FormatLifeSpan(int? lifespan)
         {
-            return lifespan.ToString() + "w";
+            if (lifespan is not int lifespanValue)
+            {
+                return NoValue;
+            }
+
+            return lifespanValue.ToString() + "w";
         }
 
-        public static string FormatPlayerMoney(int money)
+        public static string FormatPlayerMoney(int? money)
         {
-            return money.ToString() + " G";
+            if (money is not int moneyValue)
+            {
+                return NoValue;
+            }
+
+            return moneyValue.ToString() + " G";
         }
 
-        public static string FormatAge(int age)
+        public static string FormatAge(int? age)
         {
-            int weeks = age % 4;
-            int months = (age % 48) / 4;
-            int years = age / 48;
+            if (age is not int ageValue)
+            {
+                return NoValue;
+            }
+
+            int weeks = ageValue % 4;
+            int months = (ageValue % 48) / 4;
+            int years = ageValue / 48;
 
             string formattedAge = years + "y " + months + "m " + weeks + "w";
 
             return formattedAge;
         }
 
-        public static string FormatBreed(int main, int sub)
+        public static string FormatBreed(int? main, int? sub)
         {
-            string mostlyFormatted = (Breed)main + " / ";
-            string theRest = (Breed)sub + "";
+            if (main is not int mainValue || sub is not int subValue)
+            {
+                return NoValue;
+            }
+
+            string mostlyFormatted = (Breed)mainValue + " / ";
+            string theRest = (Breed)subValue + "";
 
             // special breeds
             theRest = theRest.Replace("Unk1", "???").Replace("Unk2", "???").Replace("Unk3", "???");
@@ -168,9 +217,15 @@
             return (mostlyFormatted + theRest);
         }
 
-        public static string FormatGameDate(int week, int month, int year12, int year34)
+        public static string FormatGameDate(int? week, int? month, int? year12, int? year34)
         {
-            string weekFormatted = week.ToString() + "w ";
+            if (week is not int weekValue || month is not int monthValue ||
+                year12 is not int year12Value || year34 is not int year34Value)
+            {
+                return NoValue;
+            }
+
+            string weekFormatted = weekValue.ToString() + "w ";
 
             // Notes from Soken:
             // All input parameters come in as Decimal values. However, for some weird reason
@@ -181,7 +236,7 @@
             // Notice that for month we are skipping decimal 10 - 15 since we see it as hex.
             string monthFormatted;
 
-            switch (month)
+            switch (monthValue)
             {
                 case 0x01: monthFormatted = "Jan "; break;
                 case 0x02: monthFormatted = "Feb "; break;
@@ -200,7 +255,7 @@
 
             // if the user is able to go past the year 9999 (is that possible?), this will break;
             // until then, we expect each of these to be 2 hex digits for display purposes
-            string yearFormatted = year12.ToString("X2") + year34.ToString("X2");
+            string yearFormatted = year12Value.ToString("X2") + year34Value.ToString("X2");
 
             return weekFormatted + monthFormatted + yearFormatted;
         }
@@ -222,38 +277,53 @@
         // For Level 2 / Special:
         // 401 (1%) to 500 (100%) ; below 401 (0%) ; above 500 (100%)
         // 
-        public static string CalculateLevel1Percentage(int spoil, int fear, int stat)
+        public static string CalculateLevel1Percentage(int? spoil, int? fear, int? stat)
         {
             const int level1Minimum = 150;
 
-            int statBase = spoil + fear + stat;
+            if (spoil is not int spoilValue || fear is not int fearValue || stat is not int statValue)
+            {
+                return NoValue;
+            }
+
+            int statBase = spoilValue + fearValue + statValue;
 
             return Math.Clamp((statBase - level1Minimum), 0, 100).ToString();
         }
 
-        public static string CalculateLevel2Percentage(int spoil, int fear, int stat)
+        public static string CalculateLevel2Percentage(int? spoil, int? fear, int? stat)
         {
             const int level2Minimum = 400;
 
-            int statBase = spoil + fear + stat;
+            if (spoil is not int spoilValue || fear is not int fearValue || stat is not int statValue)
+            {
+                return NoValue;
+            }
+
+            int statBase = spoilValue + fearValue + statValue;
 
             return Math.Clamp((statBase - level2Minimum), 0, 100).ToString();
         }
 
-        public static string CalculateSpecialPercentage(int spoil, int fear, int stat)
+        public static string CalculateSpecialPercentage(int? spoil, int? fear, int? stat)
         {
             return CalculateLevel2Percentage(spoil, fear, stat);
         }
         ////////////////////////////////////////////////////////////
 
-        public static string GetHit1TechName(int main)
+        public static string GetHit1TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -376,14 +446,19 @@
             
             return name;
         }
-        public static string GetHit2TechName(int main)
+        public static string GetHit2TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -506,14 +581,19 @@
 
             return name;
         }
-        public static string GetHeavy1TechName(int main)
+        public static string GetHeavy1TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -636,14 +716,19 @@
 
             return name;
         }
-        public static string GetHeavy2TechName(int main)
+        public static string GetHeavy2TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -766,14 +851,19 @@
 
             return name;
         }
-        public static string GetWither1TechName(int main)
+        public static string GetWither1TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -896,14 +986,19 @@
 
             return name;
         }
-        public static string GetWither2TechName(int main)
+        public static string GetWither2TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -1026,14 +1121,19 @@
 
             return name;
         }
-        public static string GetRanged1TechName(int main)
+        public static string GetRanged1TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -1156,14 +1256,19 @@
 
             return name;
         }
-        public static string GetRanged2TechName(int main)
+        public static string GetRanged2TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -1286,14 +1391,19 @@
 
             return name;
         }
-        public static string GetSpecial1TechName(int main)
+        public static string GetSpecial1TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -1416,14 +1526,19 @@
 
             return name;
         }
-        public static string GetSpecial2TechName(int main)
+        public static string GetSpecial2TechName(int? main)
         {
             string name = "N / A";
 
-            if (main == -1)
+            if (main is not int mainValue)
+            {
+                return NoValue;
+            }
+
+            if (mainValue == -1)
                 return name;
 
-            Breed mainBreed = (Breed)main;
+            Breed mainBreed = (Breed)mainValue;
 
             switch (mainBreed)
             {
@@ -1547,10 +1662,15 @@
             return name;
         }
 
-        public static string FormatBreedName(int main, int sub)
+        public static string FormatBreedName(int? main, int? sub)
         {
-            Breed mainBreed = (Breed)main;
-            Breed subBreed = (Breed)sub;
+            if (main is not int mainValue || sub is not int subValue)
+            {
+                return NoValue;
+            }
+
+            Breed mainBreed = (Breed)mainValue;
+            Breed subBreed = (Breed)subValue;
 
             string breedName = "?";
 
