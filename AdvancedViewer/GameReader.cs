@@ -45,7 +45,7 @@ namespace AdvancedViewer
 
     internal class GameReader(IGameMemory memory)
     {
-        #region MEMORY ADDRESS OFFSETS
+    #region MEMORY ADDRESS OFFSETS
         // monster stat address offsets
         const int MON_LIF_ADDR_OFFSET         = 0x0032A1E6;
         const int MON_POW_ADDR_OFFSET         = 0x0032A1EA;
@@ -79,7 +79,7 @@ namespace AdvancedViewer
         const int GAME_MONTH_ADDR_OFFSET      = 0x0032C50C;
         const int GAME_YEAR34_ADDR_OFFSET     = 0x0032C510;  // year: last 2 digits
         const int GAME_YEAR12_ADDR_OFFSET     = 0x0032C514;  // year: first 2 digits
-        #endregion // MEMORY ADDRESS OFFSETS
+    #endregion // MEMORY ADDRESS OFFSETS
 
         public ActiveMonsterData ReadActiveMonster()
         {

@@ -9,29 +9,36 @@ namespace AdvancedViewer
 {
     internal class Win32GameMemory : IGameMemory
     {
-        const int PROCESS_ALLACCESS = 0x1F0FFF;
-        [DllImport("kernel32.dll")]
-        private static extern IntPtr OpenProcess(int dwDesiredAccess, bool bInheritHandle, int dwProcessId);
-        [DllImport("kernel32.dll")]
-        private static extern bool ReadProcessMemory(IntPtr hProcess, int lpBaseAddress, byte[] lpBuffer, int dwSize, ref int lpNumberOfBytesRead);
-        [DllImport("kernel32.dll")]
-        // Not writing anything just yet
-        private static extern bool WriteProcessMemory(IntPtr hProcess, int lpBaseAddress, byte[] lpBuffer, int dwSize, ref int lpNumberOfBytesWritten);
+        // Nothing writes to the game yet. PROCESS_ALL_ACCESS and WriteProcessMemory are kept
+        // on purpose for later features that will, so don't remove them as unused or narrow
+        // the access to reading.
+        const int PROCESS_ALL_ACCESS = 0x1F0FFF;
 
-        Process? _gameProcess;             // PSXProcess
-        IntPtr _gameMemPtr;                // psxPTR
-        int _gameMemBase;                  // PSXBase
-        string _gameProcessName;           // EmuFileName
+        // In a 64-bit exe, handles, addresses, and SIZE_T are 8 bytes, so they're nint and
+        // nuint here. DWORD and BOOL stay 4 bytes, which int and bool match.
+        [DllImport("kernel32.dll")]
+        private static extern nint OpenProcess(int dwDesiredAccess, bool bInheritHandle, int dwProcessId);
+        [DllImport("kernel32.dll")]
+        private static extern bool CloseHandle(nint hObject);
+        [DllImport("kernel32.dll")]
+        private static extern bool ReadProcessMemory(nint hProcess, nint lpBaseAddress, byte[] lpBuffer, nuint nSize, out nuint lpNumberOfBytesRead);
+        [DllImport("kernel32.dll")]
+        private static extern bool WriteProcessMemory(nint hProcess, nint lpBaseAddress, byte[] lpBuffer, nuint nSize, out nuint lpNumberOfBytesWritten);
 
-        #region PROCESS DEFINES
+        Process? _gameProcess;
+        nint _gameMemPtr;
+        nint _gameMemBase;
+        string _gameProcessName;
+
+    #region PROCESS CONSTANTS
         const string MONSTER_RANCHER_PROCESS_NAME = "MF";
-        #endregion
+    #endregion
 
 
         public Win32GameMemory()
         {
             _gameProcess = null;
-            //_gameMemPtr;
+            _gameMemPtr = 0;
             _gameMemBase = 0x00000000;
             _gameProcessName = MONSTER_RANCHER_PROCESS_NAME; // only doing MR1DX (Steam)
         }
@@ -55,22 +62,20 @@ namespace AdvancedViewer
                         // lets the catch below report it as not running, so the next scan retries.
                         ProcessModule mainModule = _gameProcess.MainModule
                             ?? throw new InvalidOperationException("The game's main module isn't loaded yet.");
-                        _gameMemPtr = OpenProcess(PROCESS_ALLACCESS, false, _gameProcess.Id);
-                        _gameMemBase = (int)mainModule.BaseAddress;
+                        _gameMemPtr = OpenProcess(PROCESS_ALL_ACCESS, false, _gameProcess.Id);
+                        _gameMemBase = mainModule.BaseAddress;
                     }
                 }
                 else
                 {
                     running = false;
-                    _gameProcess = null;
-                    _gameMemBase = 0;
+                    ReleaseGame();
                 }
             }
             catch // catch everything within here in case we stop abruptly
             {
                 running = false;
-                _gameProcess = null;
-                _gameMemBase = 0;
+                ReleaseGame();
             }
 
             return running;
@@ -81,11 +86,30 @@ namespace AdvancedViewer
         public byte[]? Read(int offset, int count)
         {
             var buffer = new byte[count];
-            int bytesRead = 0;
 
-            bool succeeded = ReadProcessMemory(_gameMemPtr, _gameMemBase + offset, buffer, count, ref bytesRead);
+            bool succeeded = ReadProcessMemory(_gameMemPtr, _gameMemBase + offset, buffer, (nuint)count, out nuint bytesRead);
 
-            return succeeded && bytesRead == count ? buffer : null;
+            return succeeded && bytesRead == (nuint)count ? buffer : null;
+        }
+
+        public void Dispose()
+        {
+            ReleaseGame();
+        }
+
+        // Closes the handle that attaching opened. FindGame calls this on every scan that
+        // doesn't find the game, so the handle is zeroed to be closed only once: by the next
+        // scan, Windows may have given its number to another of the viewer's handles.
+        private void ReleaseGame()
+        {
+            if (_gameMemPtr != 0)
+            {
+                CloseHandle(_gameMemPtr);
+                _gameMemPtr = 0;
+            }
+
+            _gameProcess = null;
+            _gameMemBase = 0;
         }
     }
 }

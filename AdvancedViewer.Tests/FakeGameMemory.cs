@@ -42,5 +42,8 @@ namespace AdvancedViewer.Tests
 
             return null;
         }
+
+        // nothing to release
+        public void Dispose() { }
     }
 }

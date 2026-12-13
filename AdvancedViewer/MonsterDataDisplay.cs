@@ -343,6 +343,15 @@ namespace AdvancedViewer
             MessageBox.Show(displayText, "About/Help", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+        // The timers stop first, so no later tick can attach to the game again.
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            processScanTimer.Stop();
+            updateTimer.Stop();
+            _gameMemory.Dispose();
+            base.OnFormClosed(e);
+        }
+
         // form close callbacks
         public void trainingCalcFormClose(object? sender, FormClosingEventArgs e)
         {

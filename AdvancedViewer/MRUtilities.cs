@@ -2,7 +2,7 @@
 {
     internal static class MRUtilities
     {
-        #region DATA MASKS / ENUMS / CONSTANTS
+    #region DATA MASKS / ENUMS / CONSTANTS
         public enum Breed
         {
             Dino   = 0x00, // 0
@@ -34,7 +34,7 @@
         // their inputs as int?, where null is a read that failed, and return this when
         // any input is null, so nothing is ever computed from a wrong value.
         public const string NoValue = "---";
-        #endregion // DATA MASKS / ENUMS / CONSTANTS
+    #endregion // DATA MASKS / ENUMS / CONSTANTS
 
         // For a field the viewer shows as a plain number, such as a stat or stress.
         public static string FormatValue(int? value)

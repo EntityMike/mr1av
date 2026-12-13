@@ -4,7 +4,8 @@
 
 namespace AdvancedViewer
 {
-    internal interface IGameMemory
+    // Disposing it releases the game, if it's attached.
+    internal interface IGameMemory : IDisposable
     {
         // Looks for the game and attaches to it if it isn't attached already.
         // Returns whether it's attached.
