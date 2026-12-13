@@ -1,6 +1,6 @@
 # Memory reader: a testable seam, failed reads, the process handle, and the game scan
 
-Status: ready-for-agent
+Status: resolved
 
 ## Problem Statement
 

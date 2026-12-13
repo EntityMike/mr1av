@@ -2,6 +2,7 @@
 // MRProcessWrapper, moved here. The address map is now GameReader's, and a read that
 // fails returns null rather than a shared buffer's old bytes.
 
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
@@ -43,42 +44,73 @@ namespace AdvancedViewer
             _gameProcessName = MONSTER_RANCHER_PROCESS_NAME; // only doing MR1DX (Steam)
         }
 
+        // Scans for the game only while it isn't attached, since a scan walks every process on
+        // the PC. Once attached, it only checks whether the game has exited.
         public bool FindGame()
         {
-            bool running = false;
+            if (_gameProcess != null)
+            {
+                if (!_gameProcess.HasExited)
+                {
+                    return true;
+                }
 
+                ReleaseGame();
+                return false;
+            }
+
+            Process[] possibleMfProcesses = Process.GetProcessesByName(_gameProcessName);
             try
             {
-                Process[] possibleMfProcesses = Process.GetProcessesByName(_gameProcessName);
-                if (possibleMfProcesses.Length > 0) // Monster Rancher process is running
+                if (possibleMfProcesses.Length > 0)
                 {
-                    running = true;
-                    // only attach to the process if we haven't already
-                    if (_gameMemBase == 0)
+                    // default to the first process in the list, in the event that multiple are running
+                    AttachTo(possibleMfProcesses[0]);
+                }
+            }
+            // MainModule throws both of these. Either way the game isn't found, and the next
+            // scan tries again.
+            // - InvalidOperationException: the game exited after the scan listed it.
+            // - Win32Exception: Windows couldn't read the game's module list, because its main
+            //   module isn't loaded yet or it's partway through exiting. A game run as
+            //   administrator lands here too, as access denied, unless the viewer is as well.
+            catch (Exception e) when (e is InvalidOperationException or Win32Exception)
+            {
+            }
+            finally
+            {
+                foreach (Process process in possibleMfProcesses)
+                {
+                    if (process != _gameProcess)
                     {
-                        // default to the first process in the list, in the event that multiple are running
-                        _gameProcess = possibleMfProcesses[0];
-                        // MainModule can be null while the game is still starting up. Throwing
-                        // lets the catch below report it as not running, so the next scan retries.
-                        ProcessModule mainModule = _gameProcess.MainModule
-                            ?? throw new InvalidOperationException("The game's main module isn't loaded yet.");
-                        _gameMemPtr = OpenProcess(PROCESS_ALL_ACCESS, false, _gameProcess.Id);
-                        _gameMemBase = mainModule.BaseAddress;
+                        process.Dispose();
                     }
                 }
-                else
-                {
-                    running = false;
-                    ReleaseGame();
-                }
-            }
-            catch // catch everything within here in case we stop abruptly
-            {
-                running = false;
-                ReleaseGame();
             }
 
-            return running;
+            return _gameProcess != null;
+        }
+
+        // Sets _gameProcess last, so the game only counts as attached once every step has worked.
+        private void AttachTo(Process process)
+        {
+            ProcessModule? mainModule = process.MainModule;
+            if (mainModule == null)
+            {
+                // the game's module list is still empty, so leave it for the next scan
+                return;
+            }
+
+            // Without the handle nothing can be read. Holding it also keeps Windows from giving
+            // the game's process ID to another process, which HasExited would take for the game.
+            _gameMemPtr = OpenProcess(PROCESS_ALL_ACCESS, false, process.Id);
+            if (_gameMemPtr == 0)
+            {
+                return;
+            }
+
+            _gameMemBase = mainModule.BaseAddress;
+            _gameProcess = process;
         }
 
         // Each read gets its own buffer, so a failed read can't hand back bytes that an
@@ -97,9 +129,9 @@ namespace AdvancedViewer
             ReleaseGame();
         }
 
-        // Closes the handle that attaching opened. FindGame calls this on every scan that
-        // doesn't find the game, so the handle is zeroed to be closed only once: by the next
-        // scan, Windows may have given its number to another of the viewer's handles.
+        // Closes the handle that attaching opened and disposes the kept Process. The handle is
+        // zeroed to be closed only once: the viewer calls this again when it closes, and by
+        // then Windows may have given its number to another of the viewer's handles.
         private void ReleaseGame()
         {
             if (_gameMemPtr != 0)
@@ -108,6 +140,7 @@ namespace AdvancedViewer
                 _gameMemPtr = 0;
             }
 
+            _gameProcess?.Dispose();
             _gameProcess = null;
             _gameMemBase = 0;
         }

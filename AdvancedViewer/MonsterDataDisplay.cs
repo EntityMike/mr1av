@@ -48,7 +48,7 @@ namespace AdvancedViewer
             SetAllToolTips();
 
             processScanTimer = new System.Windows.Forms.Timer();
-            processScanTimer.Interval = 50; ; // 50ms ; lets do this really often
+            processScanTimer.Interval = 1000; // 1s ; how long "Detected" can take after the game starts
             processScanTimer.Tick += new EventHandler(processScanTimer_Tick);
 
             updateTimer = new System.Windows.Forms.Timer();
@@ -122,11 +122,17 @@ namespace AdvancedViewer
                 // deal with all the text boxes
                 foreach (Control c in this.Controls)
                 {
-                    // leave the process state text box alone
-                    if (c is TextBox && c.Name != "tbProcessState")
+                    // leave the game state text box alone
+                    if (c is TextBox && c != tbGameState)
                     {
                         c.Text = "---";
                     }
+                }
+
+                // this.Controls doesn't include the controls inside the embedded training panel
+                foreach (TextBox percentage in gbEmbeddedTraining.Controls.OfType<TextBox>())
+                {
+                    percentage.Text = "---";
                 }
 
                 // deal with other controls
@@ -182,6 +188,9 @@ namespace AdvancedViewer
         {
             // add version to the form title
             this.Text += ViewerVersionID.ToString();
+
+            // the timer's first tick is a second away, so look now in case the game is already running
+            processScanTimer_Tick(this, EventArgs.Empty);
 
             Task verisonCheck = CheckGitHubNewerVersion();
 
