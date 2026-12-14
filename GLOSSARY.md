@@ -33,3 +33,11 @@ _Avoid_: Embedded training (without "panel"), training box
 **Training Calculator**:
 The separate window that the Training button opens, just below the main window.
 _Avoid_: Popout, training popup, training window
+
+**Update notice**:
+The link in the main window that says a newer release is out and opens its download page. It shows only when there is one.
+_Avoid_: Warning icon, version warning, update popup
+
+**About box**:
+The small window the "?" button opens, saying what the viewer is and where to get help.
+_Avoid_: Help box, About/Help
