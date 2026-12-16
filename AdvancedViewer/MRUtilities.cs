@@ -64,6 +64,35 @@
                 return (spoilValue + fearValue).ToString();
         }
         
+        // Notes from Fenrick:
+        //---
+        // You can base this off the Stress and Fatigue values.
+        // LI = (Fatigue/20 (r↓) ) + (Stress/10 (r↓) )
+        // The value, no matter what the decimal, is always rounded down/floored
+        // so, for example:
+        //---
+        // Fatigue: 84  (84/20 = 4.2 (r↓) = 4
+        // Stress: 19  (19/10 = 1.9 (r↓) = 1
+        // 4+1 = 5
+        // LI = 5 (-2 weeks)
+        //---
+        // After testing, we decided to scale down the weeks lost by 1 to
+        // be more consistent with MR2AV to avoid confusion by users.
+        //---
+        //
+        // So each band's weeks lost below is one fewer than the game's. A life index
+        // outside every band shows "???" in blue.
+        private static readonly (int Low, int High, int WeeksLost, Color Color)[] LifeIndexBands =
+        [
+            (0,  3,   0, Color.LightGreen),
+            (4,  5,  -1, Color.LightYellow),
+            (6,  7,  -2, Color.LightYellow),
+            (8,  9,  -3, Color.Orange),
+            (10, 11, -4, Color.Orange),
+            (12, 13, -5, Color.OrangeRed),
+            (14, 15, -6, Color.Red),
+        ];
+
         public static string CalculateLifeIndex(int? stress, int? fatigue, out Color code)
         {
             if (stress is not int stressValue || fatigue is not int fatigueValue)
@@ -73,96 +102,39 @@
                 return NoValue;
             }
 
-            // Notes from Fenrick:
-            //---
-            // You can base this off the Stress and Fatigue values.
-            // LI = (Fatigue/20 (r↓) ) + (Stress/10 (r↓) )
-            // The value, no matter what the decimal, is always rounded down/floored
-            // so, for example:
-            //---
-            // Fatigue: 84  (84/20 = 4.2 (r↓) = 4
-            // Stress: 19  (19/10 = 1.9 (r↓) = 1
-            // 4+1 = 5
-            // LI = 5 (-2 weeks)
-            //---
-            // After testing, we decided to scale down the weeks lost by 1 to
-            // be more consistent with MR2AV to avoid confusion by users.
-            //---
-            // LI chart: 
-            // LI = 0 - 3:   -1 week  => (0 weeks)  => color: Light Green
-            // LI = 4 - 5:   -2 weeks => (-1 week)  => color: Light Yellow
-            // LI = 6 - 7:   -3 weeks => (-2 weeks) => color: Light Yellow
-            // LI = 8 - 9:   -4 weeks => (-3 weeks) => color: Orange
-            // LI = 10 - 11: -5 weeks => (-4 weeks) => color: Orange
-            // LI = 12 - 13: -6 weeks => (-5 weeks) => color: Orange-Red
-            // LI = 14 - 15: -7 weeks => (-6 weeks) => color: Red
-            //---
-
             // ints always cut off the decimal; automatically rounds down
-            int LI_num = ((stressValue / 10) + (fatigueValue / 20));
-            string LI_weeksLost;
-            switch(LI_num)
+            int lifeIndex = (stressValue / 10) + (fatigueValue / 20);
+
+            foreach ((int low, int high, int weeksLost, Color color) in LifeIndexBands)
             {
-                case 0:
-                case 1:
-                case 2:
-                case 3:
+                if (lifeIndex >= low && lifeIndex <= high)
                 {
-                    LI_weeksLost = " (0 weeks)";
-                    code = System.Drawing.Color.LightGreen;
+                    code = color;
+                    return $"{lifeIndex} ({weeksLost} {WeeksUnit(weeksLost)})";
                 }
-                break;
-                case 4:
-                case 5:
-                {
-                    LI_weeksLost = " (-1 week)";
-                    code = System.Drawing.Color.LightYellow;
-                }
-                break;
-                case 6:
-                case 7:
-                {
-                    LI_weeksLost = " (-2 weeks)";
-                    code = System.Drawing.Color.LightYellow;
-                }
-                break;
-                case 8:
-                case 9:
-                {
-                    LI_weeksLost = " (-3 weeks)";
-                    code = System.Drawing.Color.Orange;
-                }
-                break;
-                case 10:
-                case 11:
-                {
-                    LI_weeksLost = " (-4 weeks)";
-                    code = System.Drawing.Color.Orange;
-                }
-                break;
-                case 12:
-                case 13:
-                {
-                    LI_weeksLost = " (-5 weeks)";
-                    code = System.Drawing.Color.OrangeRed;
-                }
-                break;
-                case 14:
-                case 15:
-                {
-                    LI_weeksLost = " (-6 weeks)";
-                    code = System.Drawing.Color.Red;
-                }
-                break;
-                default:
-                {
-                    LI_weeksLost = " (???)";
-                    code = System.Drawing.Color.Blue;
-                }
-                break;
             }
 
-            return LI_num.ToString() + LI_weeksLost;
+            code = Color.Blue;
+            return $"{lifeIndex} (???)";
+        }
+
+        // The life index field's tooltip: one line per band, such as "LI = 4 - 5:   -1 week".
+        // Each range is padded to the width of the longest, "LI = 10 - 11:", and each
+        // weeks lost to two characters, so the numbers line up on their sign.
+        public static string LifeIndexTooltip()
+        {
+            IEnumerable<string> lines = LifeIndexBands.Select(band =>
+            {
+                string range = $"LI = {band.Low} - {band.High}:";
+                return $"{range,-13} {band.WeeksLost,2} {WeeksUnit(band.WeeksLost)}";
+            });
+
+            return "LI chart: \n" + string.Join("\n", lines);
+        }
+
+        private static string WeeksUnit(int weeks)
+        {
+            return Math.Abs(weeks) == 1 ? "week" : "weeks";
         }
 
         public static string FormatLifeSpan(int? lifespan)
@@ -311,1357 +283,276 @@
         }
         ////////////////////////////////////////////////////////////
 
-        public static string GetHit1TechName(int? main)
+        // The ten tech slots each main breed has, in the order of a row of TechNames.
+        private enum TechSlot
         {
-            string name = "N / A";
+            Hit1, Hit2, Heavy1, Heavy2, Wither1, Wither2, Ranged1, Ranged2, Special1, Special2,
+        }
 
+        // Each main breed's tech names, one row per main breed in Breed order, and in each
+        // row one name per TechSlot, five to a line:
+        //   Hit1     Hit2     Heavy1   Heavy2    Wither1
+        //   Wither2  Ranged1  Ranged2  Special1  Special2
+        // (P) marks a POW tech and (I) an INT one. The special breeds (Unk1–Unk3) have
+        // placeholder rows: the game uses them only as sub breeds.
+        private static readonly string[][] TechNames =
+        [
+            [   // Dino
+                "Whip (P)",          "Steady Whip (P)",  "Bite (P)",         "Throw (P)",        "Scuff (I)",
+                "Deep Scuff (I)",    "Flame (I)",        "Fire Bomb (I)",    "Flame Tackle (P)", "Knee Kick (P)",
+            ],
+            [   // Golem
+                "Belly Claw (P)",    "Claw Punch (P)",   "Chop (P)",         "Double Chop (P)",  "Punch (P)",
+                "Long Punch (P)",    "Quake (I)",        "Large Quake (I)",  "Cyclone (P)",      "Spin Assault (P)",
+            ],
+            [   // Tiger
+                "Tackle (P)",        "Splash (P)",       "One/Two (P)",      "Combination (P)",  "Shock (I)",
+                "Deep Shock (I)",    "Ice Bomb (I)",     "Blizzard (I)",     "Roar (I)",         "Stab (P)",
+            ],
+            [   // Pixie
+                "Lightning (I)",     "Shock (I)",        "Psychic Kick (I)", "Tackle (P)",       "Flame (I)",
+                "Fire Wall (I)",     "Sonic Blast (I)",  "Fire Ball (I)",    "Kiss (I)",         "HP Recovery (I)",
+            ],
+            [   // Worm
+                "Whip (P)",          "Double Whip (P)",  "Pierce (P)",       "Throw (P)",        "Razor Bite (P)",
+                "Back Drop (P)",     "Poison Spit (I)",  "Poison Smoke (I)", "Splash (P)",       "Kirimomi (P)",
+            ],
+            [   // Jell
+                "Slap (P)",          "Punch (P)",        "Cannon (I)",       "Beam Cannon (I)",  "Fly Swatter (P)",
+                "Insecticide (I)",   "Spit (I)",         "Spray (I)",        "Leg Stomp (P)",    "Suffocate (I)",
+            ],
+            [   // Suezo
+                "Teleport (P)",      "Telekinesis (I)",  "Bite (P)",         "Tongue Punch (P)", "Lick (I)",
+                "Kiss (I)",          "Telepathy (I)",    "Eye Beam (I)",     "Chow Down (P)",    "Yodel (I)",
+            ],
+            [   // Hare
+                "Head Jab (P)",      "Big Head Jab (P)", "Guru Guru (P)",    "Machine Gun (P)",  "Tomoe Throw (P)",
+                "Collar Flip (P)",   "Shriek (I)",       "Deep Shriek (I)",  "Poison Gas (I)",   "Tackle (P)",
+            ],
+            [   // Gali
+                "Flash Bomb (I)",    "Holy Flash (I)",   "Flame (I)",        "Fire Wall (I)",    "Lightning (I)",
+                "God Anger (I)",     "Demon Punch (I)",  "Demon Bash (I)",   "Blizzard (P)",     "Evil Tantrum (P)",
+            ],
+            [   // Monol
+                "Sound Wave (I)",    "Screech (I)",      "Probe Attack (P)", "Sting (P)",        "Scratch (P)",
+                "Warawara (P)",      "Beam (I)",         "Triple Beam (I)",  "Tackle EX (P)",    "Formation (I)",
+            ],
+            [   // Naga
+                "Stub (P)",          "Pierce (P)",       "Evil Bomb (I)",    "Wicked Bomb (I)",  "Tail Assault (P)",
+                "Drill Assault (P)", "Poison Cut (I)",   "Eye Beam (I)",     "Drain (I)",        "Turn Assault (P)",
+            ],
+            [   // Plant
+                "Hook (P)",          "Steady Hook (P)",  "Steady Jab (P)",   "Combination (P)",  "Toxic Nectar (I)",
+                "Toxic Pollen (I)",  "Seed Gun (I)",     "Machine Gun (I)",  "Face Drill (P)",   "Drain (I)",
+            ],
+            [   // Dragon
+                "Tail Assault (P)",  "Tail Hook (P)",    "Slam (I)",         "Body Slam (I)",    "Chomp (P)",
+                "Drop Assault (P)",  "Wing Slash (P)",   "Flutter (P)",      "Trample (P)",      "Combination (P)",
+            ],
+            [   // Magic
+                "Steady Kick (P)",   "Flip Kick (P)",    "Combination (P)",  "Psychic Blow (I)", "Tantrum (I)",
+                "Diversion (I)",     "Machine Gun (I)",  "Telekinesis (I)",  "Psychic Slam (I)", "Turn Kick (P)",
+            ],
+            [   // Henger
+                "Saber (I)",         "Double Saber (I)", "Kick (P)",         "Double Kick (P)",  "Rocket (P)",
+                "Dual Rocket (P)",   "Drill Attack (P)", "Numchuck (P)",     "Final Sword (I)",  "Missile Jab (P)",
+            ],
+            [   // Nya
+                "Flip Kick (P)",     "Jump Kick (P)",    "Claw (P)",         "Steady Claw (P)",  "Lariat (P)",
+                "Head Butt (P)",     "Rear Assault (P)", "Beam (I)",         "Wide Up (P)",      "Throw (P)",
+            ],
+            [   // Ape
+                "Sneeze (P)",        "Blast (P)",        "Grab-Throw (P)",   "Flip Assault (P)", "Boomerang (I)",
+                "Banana Bomb (I)",   "Missile (I)",      "Big Missile (I)",  "Flip Throw (P)",   "Magical Banana (I)",
+            ],
+            [   // Ghost
+                "Ambush (I)",        "Skull Ambush (I)", "Sky Gift (I)",     "Sky Gifts (I)",    "Soul Beam (I)",
+                "Skull Beam (I)",    "Magic Card (I)",   "Magic Cards (I)",  "Large Punch (P)",  "Combination (P)",
+            ],
+            [   // Doodle
+                "Rattle (I)",        "Large Rattle (I)", "Stomp (P)",        "Slam Stomp (P)",   "Cannon (I)",
+                "Big Cannon (I)",    "Stiletto (I)",     "Big Stiletto (I)", "Chicken (P)",      "Chicken Roll (P)",
+            ],
+            [   // Disk
+                "Sword (P)",         "Steady Sword (P)", "Saw (P)",          "Spring Saw (P)",   "Feeler (P)",
+                "Feeler Stun (I)",   "Beam (I)",         "Throw (P)",        "Lizard (P)",       "Discus Throw (P)",
+            ],
+            [   // Unk1
+                "??? UNK1 ???",      "??? UNK1 ???",     "??? UNK1 ???",     "??? UNK1 ???",     "??? UNK1 ???",
+                "??? UNK1 ???",      "??? UNK1 ???",     "??? UNK1 ???",     "??? UNK1 ???",     "??? UNK1 ???",
+            ],
+            [   // Unk2
+                "??? UNK2 ???",      "??? UNK2 ???",     "??? UNK2 ???",     "??? UNK2 ???",     "??? UNK2 ???",
+                "??? UNK2 ???",      "??? UNK2 ???",     "??? UNK2 ???",     "??? UNK2 ???",     "??? UNK2 ???",
+            ],
+            [   // Unk3
+                "??? UNK3 ???",      "??? UNK3 ???",     "??? UNK3 ???",     "??? UNK3 ???",     "??? UNK3 ???",
+                "??? UNK3 ???",      "??? UNK3 ???",     "??? UNK3 ???",     "??? UNK3 ???",     "??? UNK3 ???",
+            ],
+        ];
+
+        // A main breed with no row, such as -1, has no techs to name.
+        private static string TechName(int? main, TechSlot slot)
+        {
             if (main is not int mainValue)
             {
                 return NoValue;
             }
 
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
+            if (mainValue < 0 || mainValue >= TechNames.Length)
             {
-                case Breed.Dino:
-                {
-                    name = "Whip (P)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Belly Claw (P)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Tackle (P)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Lightning (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Whip (P)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Slap (P)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Teleport (P)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Head Jab (P)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Flash Bomb (I)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Sound Wave (I)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Stub (P)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Hook (P)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Tail Assault (P)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Steady Kick (P)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Saber (I)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Flip Kick (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Sneeze (P)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Ambush (I)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Rattle (I)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Sword (P)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-            
-            return name;
-        }
-        public static string GetHit2TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
+                return "N / A";
             }
 
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Steady Whip (P)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Claw Punch (P)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Splash (P)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Shock (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Double Whip (P)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Punch (P)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Telekinesis (I)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Big Head Jab (P)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Holy Flash (I)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Screech (I)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Pierce (P)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Steady Hook (P)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Tail Hook (P)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Flip Kick (P)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Double Saber (I)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Jump Kick (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Blast (P)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Skull Ambush (I)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Large Rattle (I)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Steady Sword (P)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
-        }
-        public static string GetHeavy1TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
-            }
-
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Bite (P)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Chop (P)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "One/Two (P)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Psychic Kick (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Pierce (P)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Cannon (I)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Bite (P)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Guru Guru (P)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Flame (I)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Probe Attack (P)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Evil Bomb (I)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Steady Jab (P)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Slam (I)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Combination (P)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Kick (P)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Claw (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Grab-Throw (P)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Sky Gift (I)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Stomp (P)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Saw (P)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
-        }
-        public static string GetHeavy2TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
-            }
-
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Throw (P)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Double Chop (P)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Combination (P)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Tackle (P)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Throw (P)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Beam Cannon (I)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Tongue Punch (P)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Machine Gun (P)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Fire Wall (I)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Sting (P)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Wicked Bomb (I)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Combination (P)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Body Slam (I)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Psychic Blow (I)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Double Kick (P)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Steady Claw (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Flip Assault (P)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Sky Gifts (I)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Slam Stomp (P)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Spring Saw (P)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
-        }
-        public static string GetWither1TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
-            }
-
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Scuff (I)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Punch (P)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Shock (I)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Flame (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Razor Bite (P)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Fly Swatter (P)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Lick (I)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Tomoe Throw (P)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Lightning (I)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Scratch (P)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Tail Assault (P)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Toxic Nectar (I)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Chomp (P)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Tantrum (I)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Rocket (P)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Lariat (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Boomerang (I)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Soul Beam (I)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Cannon (I)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Feeler (P)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
-        }
-        public static string GetWither2TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
-            }
-
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Deep Scuff (I)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Long Punch (P)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Deep Shock (I)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Fire Wall (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Back Drop (P)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Insecticide (I)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Kiss (I)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Collar Flip (P)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "God Anger (I)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Warawara (P)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Drill Assault (P)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Toxic Pollen (I)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Drop Assault (P)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Diversion (I)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Dual Rocket (P)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Head Butt (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Banana Bomb (I)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Skull Beam (I)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Big Cannon (I)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Feeler Stun (I)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
-        }
-        public static string GetRanged1TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
-            }
-
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Flame (I)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Quake (I)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Ice Bomb (I)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Sonic Blast (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Poison Spit (I)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Spit (I)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Telepathy (I)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Shriek (I)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Demon Punch (I)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Beam (I)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Poison Cut (I)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Seed Gun (I)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Wing Slash (P)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Machine Gun (I)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Drill Attack (P)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Rear Assault (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Missile (I)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Magic Card (I)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Stiletto (I)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Beam (I)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
-        }
-        public static string GetRanged2TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
-            }
-
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Fire Bomb (I)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Large Quake (I)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Blizzard (I)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Fire Ball (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Poison Smoke (I)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Spray (I)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Eye Beam (I)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Deep Shriek (I)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Demon Bash (I)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Triple Beam (I)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Eye Beam (I)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Machine Gun (I)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Flutter (P)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Telekinesis (I)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Numchuck (P)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Beam (I)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Big Missile (I)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Magic Cards (I)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Big Stiletto (I)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Throw (P)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
-        }
-        public static string GetSpecial1TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
-            }
-
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Flame Tackle (P)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Cyclone (P)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Roar (I)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "Kiss (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Splash (P)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Leg Stomp (P)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Chow Down (P)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Poison Gas (I)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Blizzard (P)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Tackle EX (P)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Drain (I)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Face Drill (P)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Trample (P)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Psychic Slam (I)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Final Sword (I)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Wide Up (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Flip Throw (P)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Large Punch (P)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Chicken (P)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Lizard (P)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
-        }
-        public static string GetSpecial2TechName(int? main)
-        {
-            string name = "N / A";
-
-            if (main is not int mainValue)
-            {
-                return NoValue;
-            }
-
-            if (mainValue == -1)
-                return name;
-
-            Breed mainBreed = (Breed)mainValue;
-
-            switch (mainBreed)
-            {
-                case Breed.Dino:
-                {
-                    name = "Knee Kick (P)";
-                }
-                break;
-                case Breed.Golem:
-                {
-                    name = "Spin Assault (P)";
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    name = "Stab (P)";
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    name = "HP Recovery (I)";
-                }
-                break;
-                case Breed.Worm:
-                {
-                    name = "Kirimomi (P)";
-                }
-                break;
-                case Breed.Jell:
-                {
-                    name = "Suffocate (I)";
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    name = "Yodel (I)";
-                }
-                break;
-                case Breed.Hare:
-                {
-                    name = "Tackle (P)";
-                }
-                break;
-                case Breed.Gali:
-                {
-                    name = "Evil Tantrum (P)";
-                }
-                break;
-                case Breed.Monol:
-                {
-                    name = "Formation (I)";
-                }
-                break;
-                case Breed.Naga:
-                {
-                    name = "Turn Assault (P)";
-                }
-                break;
-                case Breed.Plant:
-                {
-                    name = "Drain (I)";
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    name = "Combination (P)";
-                }
-                break;
-                case Breed.Magic:
-                {
-                    name = "Turn Kick (P)";
-                }
-                break;
-                case Breed.Henger:
-                {
-                    name = "Missile Jab (P)";
-                }
-                break;
-                case Breed.Nya:
-                {
-                    name = "Throw (P)";
-                }
-                break;
-                case Breed.Ape:
-                {
-                    name = "Magical Banana (I)";
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    name = "Combination (P)";
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    name = "Chicken Roll (P)";
-                }
-                break;
-                case Breed.Disk:
-                {
-                    name = "Discus Throw (P)";
-                }
-                break;
-                case Breed.Unk1:
-                {
-                    name = "??? UNK1 ???";
-                }
-                break;
-                case Breed.Unk2:
-                {
-                    name = "??? UNK2 ???";
-                }
-                break;
-                case Breed.Unk3:
-                {
-                    name = "??? UNK3 ???";
-                }
-                break;
-            }
-
-            return name;
+            return TechNames[mainValue][(int)slot];
         }
 
+        public static string GetHit1TechName(int? main) => TechName(main, TechSlot.Hit1);
+        public static string GetHit2TechName(int? main) => TechName(main, TechSlot.Hit2);
+        public static string GetHeavy1TechName(int? main) => TechName(main, TechSlot.Heavy1);
+        public static string GetHeavy2TechName(int? main) => TechName(main, TechSlot.Heavy2);
+        public static string GetWither1TechName(int? main) => TechName(main, TechSlot.Wither1);
+        public static string GetWither2TechName(int? main) => TechName(main, TechSlot.Wither2);
+        public static string GetRanged1TechName(int? main) => TechName(main, TechSlot.Ranged1);
+        public static string GetRanged2TechName(int? main) => TechName(main, TechSlot.Ranged2);
+        public static string GetSpecial1TechName(int? main) => TechName(main, TechSlot.Special1);
+        public static string GetSpecial2TechName(int? main) => TechName(main, TechSlot.Special2);
+
+        // Each breed's name, one row per main breed in Breed order, and in each row one
+        // name per sub breed, also in Breed order, six to a line:
+        //   Dino    Golem   Tiger   Pixie   Worm    Jell
+        //   Suezo   Hare    Gali    Monol   Naga    Plant
+        //   Dragon  Magic   Henger  Nya     Ape     Ghost
+        //   Doodle  Disk    Unk1    Unk2    Unk3
+        // "??" marks a main and sub breed pair the game doesn't have. The special breeds
+        // (Unk1–Unk3) have no rows, since the game uses them only as sub breeds.
+        private static readonly string[][] BreedNames =
+        [
+            [   // Dino
+                "Dino",      "Anki",      "Lidee",         "Valentino",    "Shel",               "Slash",
+                "Mustard",   "Spot",      "Goldy",         "Black Rex",    "Grape",              "Aloha",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Geisha",        "Gallop",       "Smiley",
+            ],
+            [   // Golem
+                "Verde",     "Golem",     "Ice Man",       "Dean",         "Magma",              "Poseidon",
+                "Titan",     "Maigon",    "Amenho",        "Shadow",       "Marble",             "Echo",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Bikini",        "Mt. Tecmo",    "Bikini (Red)",
+            ],
+            [   // Tiger
+                "Dento",     "Toto",      "Tiger",         "Deton",        "Yakuto",             "Frost",
+                "Mono Eye",  "Rover",     "Ballon",        "Velvet",       "Cabalos",            "Leafy",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Gray Wolf",     "White Hound",  "Gold Wolf",
+            ],
+            [   // Pixie
+                "Dixie",     "Vixen",     "Mint",          "Pixie",        "Radar",              "Nymph",
+                "Vanity",    "Mopsy",     "Angel",         "Prism",        "Allure",             "Serene",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Bunny",         "Platinum",     "Eve",
+            ],
+            [   // Worm
+                "Gecko",     "Rock Worm", "Drill",         "Red Worm",     "Worm",               "Tubby",
+                "Eye Guy",   "Karone",    "Mask Worm",     "Pull Worm",    "Wing Worm",          "Rainbow",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Tank",          "Express Worm", "Express Worm (Red)",
+            ],
+            [   // Jell
+                "Scales",    "Fencer",    "Icy",           "Pink Jam",     "Jello",              "Jell",
+                "Jupiter",   "Clay",      "Gil",           "Lava",         "Papad",              "Kelp",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Stripe",        "Sam",          "Stripe (Red)",
+            ],
+            [   // Suezo
+                "Melon",     "Rocky",     "Horn",          "Pink Eye",     "Fly Eye",            "Toothy",
+                "Suezo",     "Gamba",     "Orion",         "Bloodshot",    "Noro",               "Ray",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Looker",        "Planet",       "Beamer",
+            ],
+            [   // Hare
+                "Scaler",    "Stoner",    "Pulsar",        "Buster",       "Groucho",            "Blue Fur",
+                "Cross Eye", "Hare",      "Prince",        "Evil Hare",    "Amethyst",           "Good Guy",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Sleeves",       "Santa",        "Sleeves (Black)",
+            ],
+            [   // Gali
+                "Lexus",     "Warrior",   "Sapphire",      "Pixel",        "Style",              "Aqua",
+                "Omen",      "Galion",    "Gali",          "Gara",         "Shon Mask",          "Color",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Gamer",         "Kuma",         "Milky Way",
+            ],
+            [   // Monol
+                "Jura Wall", "Obelisk",   "Sponge",        "Ropa",         "Sobo",               "Ice Candy",
+                "Sandy",     "Groomy",    "Messiah",       "Monolith",     "Asfar",              "New Leaf",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Two-Tone",      "Sky",          "??",
+            ],
+            [   // Naga
+                "Stinger",   "Trident",   "Strike Lipper", "Diana Lipper", "Terror Scissors",    "Aqua Scissors",
+                "Cyclops",   "Edge Hog",  "Bazra",         "Red Eye",      "Naga",               "Jungle",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Cari",          "Anguish",      "Anguish (Gold)",
+            ],
+            [   // Plant
+                "Shrub",     "Rock Bush", "Iris",          "Allergan",     "Usaba",              "Obor",
+                "Hince",     "Spinner",   "Regal",         "Ash",          "Bad Seed",           "Plant",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "Neon",          "Bonsai",       "Neon (White)",
+            ],
+            [   // Dragon
+                "??",        "Jihad",     "??",            "??",           "??",                 "??",
+                "??",        "??",        "Gariel",        "Laguna",       "??",                 "??",
+                "Dragon",    "??",        "Robo",          "??",           "??",                 "??",
+                "??",        "??",        "Apocolis",      "Moo",          "Apocolis (White)",
+            ],
+            [   // Magic
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "Eye Fan",   "??",        "??",            "??",           "Kaduka",             "Kuro",
+                "??",        "Magic",     "Gangster",      "??",           "??",                 "??",
+                "??",        "??",        "Ardebaren",     "Zombie",       "Jerod",
+            ],
+            // Henger / Golem should be "Gaia", but the game's own English text mistranslates
+            // it as "Gia". The viewer matches what the game shows.
+            [   // Henger
+                "Omega",     "Gia",       "??",            "??",           "??",                 "??",
+                "??",        "??",        "Proto",         "Reformer",     "??",                 "??",
+                "??",        "??",        "Henger",        "??",           "??",                 "??",
+                "??",        "??",        "Magnet",        "Skeleton",     "Magnet (Red)",
+            ],
+            [   // Nya
+                "??",        "??",        "Lovey",         "Mamma Nya",    "??",                 "Nyamix",
+                "??",        "Mimi",      "??",            "??",           "??",                 "??",
+                "??",        "??",        "??",            "Nya",          "??",                 "??",
+                "??",        "??",        "Player",        "Teddy",        "Karaoke",
+            ],
+            [   // Ape
+                "??",        "Stone Ape", "??",            "??",           "??",                 "??",
+                "??",        "George",    "Great Ape",     "??",           "??",                 "Pepe",
+                "??",        "??",        "??",            "??",           "Ape",                "??",
+                "??",        "??",        "Shades",        "Cutey",        "Hot Foot",
+            ],
+            [   // Ghost
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "??",            "??",           "??",                 "Ghost",
+                "??",        "??",        "Mage",          "Komi",         "Mage (White)",
+            ],
+            [   // Doodle
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "Doodle",    "??",        "Jaques",        "Sketch",       "Disrupt",
+            ],
+            [   // Disk
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "??",        "??",            "??",           "??",                 "??",
+                "??",        "Disk",      "Gooaall!",      "Radial",       "Diskarma",
+            ],
+        ];
+
+        // A main breed with no row shows "???", and a sub breed past the end of its row "??".
         public static string FormatBreedName(int? main, int? sub)
         {
             if (main is not int mainValue || sub is not int subValue)
@@ -1669,1382 +560,19 @@
                 return NoValue;
             }
 
-            Breed mainBreed = (Breed)mainValue;
-            Breed subBreed = (Breed)subValue;
-
-            string breedName = "?";
-
-            switch(mainBreed)
+            if (mainValue < 0 || mainValue >= BreedNames.Length)
             {
-                case Breed.Dino:
-                {
-                    switch(subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Dino";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Anki";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Lidee";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Valentino";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Shel";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Slash";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Mustard";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Spot";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Goldy";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Black Rex";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Grape";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Aloha";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Geisha";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Gallop";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Smiley";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Golem:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Verde";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Golem";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Ice Man";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Dean";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Magma";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Poseidon";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Titan";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Maigon";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Amenho";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Shadow";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Marble";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Echo";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Bikini";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Mt. Tecmo";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Bikini (Red)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Tiger:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Dento";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Toto";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Tiger";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Deton";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Yakuto";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Frost";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Mono Eye";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Rover";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Ballon";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Velvet";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Cabalos";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Leafy";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Gray Wolf";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "White Hound";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Gold Wolf";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                            break;
-                    }
-                }
-                break;
-                case Breed.Pixie:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Dixie";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Vixen";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Mint";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Pixie";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Radar";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Nymph";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Vanity";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Mopsy";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Angel";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Prism";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Allure";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Serene";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Bunny";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Platinum";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Eve";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Worm:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Gecko";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Rock Worm";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Drill";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Red Worm";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Worm";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Tubby";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Eye Guy";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Karone";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Mask Worm";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Pull Worm";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Wing Worm";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Rainbow";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Tank";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Express Worm";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Express Worm (Red)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Jell:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Scales";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Fencer";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Icy";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Pink Jam";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Jello";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Jell";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Jupiter";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Clay";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Gil";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Lava";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Papad";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Kelp";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Stripe";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Sam";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Stripe (Red)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Suezo:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Melon";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Rocky";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Horn";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Pink Eye";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Fly Eye";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Toothy";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Suezo";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Gamba";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Orion";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Bloodshot";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Noro";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Ray";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Looker";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Planet";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Beamer";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Hare:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Scaler";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Stoner";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Pulsar";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Buster";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Groucho";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Blue Fur";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Cross Eye";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Hare";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Prince";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Evil Hare";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Amethyst";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Good Guy";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Sleeves";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Santa";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Sleeves (Black)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Gali:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Lexus";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Warrior";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Sapphire";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Pixel";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Style";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Aqua";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Omen";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Galion";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Gali";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Gara";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Shon Mask";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Color";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Gamer";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Kuma";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Milky Way";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Monol:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Jura Wall";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Obelisk";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Sponge";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Ropa";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Sobo";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Ice Candy";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Sandy";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Groomy";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Messiah";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Monolith";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Asfar";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "New Leaf";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Two-Tone";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Sky";
-                        }
-                        break;
-                        // no Unk3
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Naga:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Stinger";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Trident";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Strike Lipper";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Diana Lipper";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Terror Scissors";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Aqua Scissors";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Cyclops";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Edge Hog";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Bazra";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Red Eye";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Naga";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Jungle";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Cari";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Anguish";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Anguish (Gold)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Plant:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Shrub";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            breedName = "Rock Bush";
-                        }
-                        break;
-                        case Breed.Tiger:
-                        {
-                            breedName = "Iris";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Allergan";
-                        }
-                        break;
-                        case Breed.Worm:
-                        {
-                            breedName = "Usaba";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Obor";
-                        }
-                        break;
-                        case Breed.Suezo:
-                        {
-                            breedName = "Hince";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Spinner";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Regal";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Ash";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Bad Seed";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Plant";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Neon";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Bonsai";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Neon (White)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Dragon:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Golem:
-                        {
-                            breedName = "Jihad";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Gariel";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Laguna";
-                        }
-                        break;
-                        case Breed.Dragon:
-                        {
-                            breedName = "Dragon";
-                        }
-                        break;
-                        case Breed.Henger:
-                        {
-                            breedName = "Robo";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Apocolis"; // apocolypse? lol
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Moo"; // localization??? KEKW
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Apocolis (White)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Magic:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Suezo:
-                        {
-                            breedName = "Eye Fan";
-                        }
-                        break;
-                        case Breed.Naga:
-                        {
-                            breedName = "Kaduka";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Kuro";
-                        }
-                        break;
-                        case Breed.Magic:
-                        {
-                            breedName = "Magic";
-                        }
-                        break;
-                        case Breed.Henger:
-                        {
-                            breedName = "Gangster";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Ardebaren";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Zombie";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Jerod";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Henger:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Dino:
-                        {
-                            breedName = "Omega";
-                        }
-                        break;
-                        case Breed.Golem:
-                        {
-                            // Should be "Gaia", but the game's own English text mistranslates
-                            // it as "Gia". The viewer matches what the game shows.
-                            breedName = "Gia";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Proto";
-                        }
-                        break;
-                        case Breed.Monol:
-                        {
-                            breedName = "Reformer";
-                        }
-                        break;
-                        case Breed.Henger:
-                        {
-                            breedName = "Henger";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Magnet";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Skeleton";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Magnet (Red)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Nya:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Tiger:
-                        {
-                            breedName = "Lovey";
-                        }
-                        break;
-                        case Breed.Pixie:
-                        {
-                            breedName = "Mamma Nya";
-                        }
-                        break;
-                        case Breed.Jell:
-                        {
-                            breedName = "Nyamix";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "Mimi";
-                        }
-                        break;
-                        case Breed.Nya:
-                        {
-                            breedName = "Nya";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Player";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Teddy";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Karaoke";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Ape:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Golem:
-                        {
-                            breedName = "Stone Ape";
-                        }
-                        break;
-                        case Breed.Hare:
-                        {
-                            breedName = "George";
-                        }
-                        break;
-                        case Breed.Gali:
-                        {
-                            breedName = "Great Ape";
-                        }
-                        break;
-                        case Breed.Plant:
-                        {
-                            breedName = "Pepe";
-                        }
-                        break;
-                        case Breed.Ape:
-                        {
-                            breedName = "Ape";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Shades";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Cutey";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Hot Foot";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Ghost:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Ghost:
-                        {
-                            breedName = "Ghost";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Mage";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Komi";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Mage (White)";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Doodle:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Doodle:
-                        {
-                            breedName = "Doodle";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Jaques";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Sketch";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Disrupt";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Disk:
-                {
-                    switch (subBreed)
-                    {
-                        case Breed.Disk:
-                        {
-                            breedName = "Disk";
-                        }
-                        break;
-                        case Breed.Unk1:
-                        {
-                            breedName = "Gooaall!";
-                        }
-                        break;
-                        case Breed.Unk2:
-                        {
-                            breedName = "Radial";
-                        }
-                        break;
-                        case Breed.Unk3:
-                        {
-                            breedName = "Diskarma";
-                        }
-                        break;
-                        default:
-                            breedName = "??";
-                        break;
-                    }
-                }
-                break;
-                case Breed.Unk1: // There are no special main breeds...
-                case Breed.Unk2:
-                case Breed.Unk3:
-                default:
-                {
-                    breedName = "???";
-                }
-                break;
+                return "???";
             }
 
-            return breedName;
+            string[] row = BreedNames[mainValue];
+
+            if (subValue < 0 || subValue >= row.Length)
+            {
+                return "??";
+            }
+
+            return row[subValue];
         }
     }
 }

@@ -12,6 +12,8 @@
     <!-- Builds the tests as an exe on MSTest's runner, which global.json's runner setting needs. -->
     <OutputType>Exe</OutputType>
     <EnableMSTestRunner>true</EnableMSTestRunner>
+    <!-- The viewer's setting too, so the tests format numbers as it does on any machine. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
     <!-- `dotnet publish` from the repo root publishes only the viewer. Publishing the tests
          too would fail, since they can't reference the viewer's self-contained publish. -->
     <IsPublishable>false</IsPublishable>

@@ -4,7 +4,8 @@
 // value and percentage helpers, and "---" for a read that failed.
 //
 // Expected values are worked by hand from the notes in MRUtilities and the game's rules,
-// not computed the way the code does. The breed-name and tech-name lookups are pinned by LookupsGoldenFileTests instead.
+// not computed the way the code does. LookupsGoldenFileTests pins the breed-name and tech-name
+// lookups for the game's breed values, and this file pins them for values outside those.
 
 namespace AdvancedViewer.Tests
 {
@@ -56,6 +57,23 @@ namespace AdvancedViewer.Tests
 
             Assert.AreEqual(expectedText, text);
             Assert.AreEqual(expectedColor, color.Name);
+        }
+
+        // The life index field's tooltip, character for character.
+        [TestMethod]
+        public void LifeIndex_tooltip_charts_each_band_and_its_weeks_lost()
+        {
+            string expected =
+                "LI chart: \n" +
+                "LI = 0 - 3:    0 weeks\n" +
+                "LI = 4 - 5:   -1 week\n" +
+                "LI = 6 - 7:   -2 weeks\n" +
+                "LI = 8 - 9:   -3 weeks\n" +
+                "LI = 10 - 11: -4 weeks\n" +
+                "LI = 12 - 13: -5 weeks\n" +
+                "LI = 14 - 15: -6 weeks";
+
+            Assert.AreEqual(expected, MRUtilities.LifeIndexTooltip());
         }
 
         // ---------- tech chances ----------
@@ -202,6 +220,50 @@ namespace AdvancedViewer.Tests
         public void Breed_is_main_slash_sub(int main, int sub, string expected)
         {
             Assert.AreEqual(expected, MRUtilities.FormatBreed(main, sub));
+        }
+
+        // ---------- breed and tech names outside 0–22 ----------
+
+        // A breed value with no entry in the lookups' tables gives a placeholder, never an
+        // exception.
+
+        [TestMethod]
+        [DataRow(-1)]
+        [DataRow(23)]
+        [DataRow(255)]
+        public void Breed_name_is_three_question_marks_for_a_main_breed_outside_0_to_22(int main)
+        {
+            Assert.AreEqual("???", MRUtilities.FormatBreedName(main, 0));
+        }
+
+        [TestMethod]
+        [DataRow(-1)]
+        [DataRow(23)]
+        [DataRow(255)]
+        public void Breed_name_is_two_question_marks_for_a_sub_breed_outside_0_to_22(int sub)
+        {
+            Assert.AreEqual("??", MRUtilities.FormatBreedName(0, sub));
+        }
+
+        [TestMethod]
+        [DataRow(-1)]
+        [DataRow(23)]
+        [DataRow(255)]
+        public void Tech_names_are_not_applicable_for_a_main_breed_outside_0_to_22(int main)
+        {
+            Func<int?, string>[] techLookups =
+            [
+                MRUtilities.GetHit1TechName, MRUtilities.GetHit2TechName,
+                MRUtilities.GetHeavy1TechName, MRUtilities.GetHeavy2TechName,
+                MRUtilities.GetWither1TechName, MRUtilities.GetWither2TechName,
+                MRUtilities.GetRanged1TechName, MRUtilities.GetRanged2TechName,
+                MRUtilities.GetSpecial1TechName, MRUtilities.GetSpecial2TechName,
+            ];
+
+            foreach (Func<int?, string> lookup in techLookups)
+            {
+                Assert.AreEqual("N / A", lookup(main));
+            }
         }
 
         // ---------- plain values and percentages ----------

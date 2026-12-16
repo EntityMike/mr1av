@@ -108,14 +108,7 @@ namespace AdvancedViewer
             tooltip = "= Will Rate";
             tips.SetToolTip(labMonGutsRate, tooltip);
             tips.SetToolTip(tbMonGutsRate, tooltip);
-            tooltip = "LI chart: " + "\n" +     // change this if CalculateLifeIndex() changes
-                      "LI = 0 - 3:    0 weeks" + "\n" +
-                      "LI = 4 - 5:   -1 week" + "\n" +
-                      "LI = 6 - 7:   -2 weeks" + "\n" +
-                      "LI = 8 - 9:   -3 weeks" + "\n" +
-                      "LI = 10 - 11: -4 weeks" + "\n" +
-                      "LI = 12 - 13: -5 weeks" + "\n" +
-                      "LI = 14 - 15: -6 weeks";
+            tooltip = MRUtilities.LifeIndexTooltip();
             tips.SetToolTip(labMonLifeInd, tooltip);
             tips.SetToolTip(tbMonLifeInd, tooltip);
 
