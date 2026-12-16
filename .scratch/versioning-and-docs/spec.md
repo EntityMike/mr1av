@@ -1,6 +1,6 @@
 # Versioning and docs: one source for the version, the update notice, the About box, and the player docs
 
-Status: ready-for-agent
+Status: resolved
 
 ## Problem Statement
 

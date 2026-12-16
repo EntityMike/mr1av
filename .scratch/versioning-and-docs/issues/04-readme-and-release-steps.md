@@ -1,6 +1,6 @@
 # 04: Rewrite the README for players, and write down the release steps
 
-Status: ready-for-agent
+Status: resolved
 
 Blocked by: 01, 02, 03
 
@@ -62,15 +62,31 @@ Add one line pointing to `docs/releasing.md` for making a release, and saying th
 
 ## Acceptance criteria
 
-- [ ] The README has the eleven parts in order, and none of the removed sections.
-- [ ] Everything on the "What it shows" list is in the viewer, and everything the viewer shows is on the list, except the four blank fields.
-- [ ] The old invite, `dfdvXxFHBz`, appears nowhere outside `.scratch/`.
-- [ ] `docs/releasing.md` has the six steps and links to ADR 0002, and its commands in step 3 run as written.
-- [ ] `CLAUDE.md` points to `docs/releasing.md`.
-- [ ] By hand: each link in the README opens the right page.
+- [x] The README has the eleven parts in order, and none of the removed sections.
+- [x] Everything on the "What it shows" list is in the viewer, and everything the viewer shows is on the list, except the four blank fields.
+- [x] The old invite, `dfdvXxFHBz`, appears nowhere outside `.scratch/`.
+- [x] `docs/releasing.md` has the six steps and links to ADR 0002, and its commands in step 3 run as written.
+- [x] `CLAUDE.md` points to `docs/releasing.md`.
+- [x] By hand: each link in the README opens the right page.
 
 ## User stories covered
 
 5, 6, 7, 8, 10
 
 ## Comments
+
+### Decisions (2026-12-15)
+
+- **"What it shows" lists each field plainly,** grouped as in the window, with no examples or explanations, by the repo owner's choice. The Training Calculator's extra columns are marked "Training Calculator only".
+- **Requirements links the game's Steam page,** the same one as the About box, as the old README did.
+- **The Thanks are in the repo owner's words,** with Fenrick's link on their name.
+- **`CLAUDE.md` gets a short "Releasing" section** with the one line. The line keeps the no-`v` rule beside the pointer, as the ticket asks.
+- **`releasing.md` spells out what a tag behind the version does:** it names the wrong version in the notice, and only players already on the tag's version or later never hear of the release.
+
+### Checks (2026-12-15)
+
+- The README's headings are the eleven parts in order, and Author, Game Version, Usage, Version History, Bugs, and Development Information are gone.
+- The "What it shows" list was checked against what `MonsterDataDisplay` and `TrainingCalculator` fill in. Every field is on it except monster name, player name, fame, and stat gains, and every item on it is filled in.
+- `dfdvXxFHBz` appears nowhere outside `.scratch/`, `.git/`, and the build output.
+- Step 3's commands, run as written from the repo root: `dotnet test -c Release` ran 153 tests, all passing, and `dotnet publish -c Release` left `MR1AdvancedViewer.exe` (52.7 MB) in the publish folder, with `MR1AdvancedViewer.pdb` beside it. This was from the working tree, not a release commit.
+- **Each link in the README:** the latest release opens the repo's 1.3.0 release, marked Latest. Steam opens the Monster Rancher 1 & 2 DX store page, MR2AV opens Lexichu's `mr2av_repo`, and the Discord invite opens "Monster Rancher Chat". `CHANGELOG.md` and `LICENSE` are in the repo. legendcup.com was checked by the repo owner, since its bot check blocked the browser.
