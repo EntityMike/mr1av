@@ -271,29 +271,12 @@ namespace AdvancedViewer
             }
         }
 
+        // Modal, so the main window can't be used until it's closed. Its timers keep ticking
+        // behind it, so its values keep updating.
         private void butAbout_Click(object sender, EventArgs e)
         {
-            string displayText = "Author:  Soken (https://github.com/EntityMike/mr1av)" + "\n\n" +
-                                  "Game:    Monster Rancher 1 DX" + "\n\n" +
-                                  "Support: https://discord.gg/dfdvXxFHBz (MR discord)" + "\n\n" +
-                                  "Thanks:  Koei Tecmo for releasing MR1+2 DX!" + "\n" +
-                                  "         Fenrick for help with alpha testing" + "\n" +
-                                  "         (https://LegendCup.com)" + "\n" +
-                                  "         Lexichu for making MR2AV (which inspired this)" + "\n" +
-                                  "         The MR community for being awesome" + "\n" +
-                                  "         My wife and kids: I love you!" + "\n\n" +
-                                  "Disclaimers: This is a fan project. This project is not funded," + "\n" +
-                                  "         supported, or produced by Koei Tecmo Games Co. LTD or" + "\n" +
-                                  "         related companies. All images and sounds related to" + "\n" +
-                                  "         Monster Rancher are property of Tecmo, inc. I, nor" + "\n" +
-                                  "         anyone else related to this project, do not claim to" + "\n" +
-                                  "         own any of these properties, images, graphics, or" + "\n" +
-                                  "         sounds." + "\n\n" +
-                                  "Please buy Monster Rancher 1 + 2 DX on Steam:" + "\n" +
-                                  "https://store.steampowered.com/app/1716120/Monster_Rancher_1__2_DX/" + "\n\n" +
-                                  "Enjoy!";
-
-            MessageBox.Show(displayText, "About/Help", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            using var aboutBox = new AboutBox();
+            aboutBox.ShowDialog(this);
         }
 
         // The timers stop first, so no later tick can attach to the game again.
