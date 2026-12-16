@@ -1,6 +1,6 @@
 # 01: One source for the version and file details, and a changelog tied to it
 
-Status: ready-for-agent
+Status: resolved
 
 Parent: [spec](../spec.md)
 
@@ -33,15 +33,36 @@ Put the version and the exe's file details in the csproj, have the viewer read t
 
 ## Acceptance criteria
 
-- [ ] `dotnet build` shows no warnings, and `dotnet test` passes with the new tests.
-- [ ] `1.3.0` is written in the csproj and the changelog, and nowhere in the viewer's code.
-- [ ] Changing only the csproj's `Version`, or only the changelog's newest heading, fails a test. Don't commit that change.
-- [ ] The changelog has entries for 1.3.0, 1.2.0, 1.1.0, and 1.0.0, and 1.3.0's known issues name all four blank fields.
-- [ ] By hand: the title bar reads "MR1 Advanced Viewer 1.3.0".
-- [ ] By hand, on the published exe: Properties → Details shows the name, copyright, and version 1.3.0 with no commit hash, and Task Manager shows "MR1 Advanced Viewer".
+- [x] `dotnet build` shows no warnings, and `dotnet test` passes with the new tests.
+- [x] `1.3.0` is written in the csproj and the changelog, and nowhere in the viewer's code.
+- [x] Changing only the csproj's `Version`, or only the changelog's newest heading, fails a test. Don't commit that change.
+- [x] The changelog has entries for 1.3.0, 1.2.0, 1.1.0, and 1.0.0, and 1.3.0's known issues name all four blank fields.
+- [x] By hand: the title bar reads "MR1 Advanced Viewer 1.3.0".
+- [x] By hand, on the published exe: Properties → Details shows the name, copyright, and version 1.3.0 with no commit hash, and Task Manager shows "MR1 Advanced Viewer".
 
 ## User stories covered
 
 3, 8, 9
 
 ## Comments
+
+### Decisions (2026-12-15)
+
+- **A missing attribute throws.** `ToolDetails` handles the nullable attributes with `?? throw`, naming the csproj property. The csproj always sets them, so a missing one is a build mistake, and the tests would hit it at once. Falling back to a blank was the other way, and it would hide the mistake.
+- **The title is set in the main window's constructor,** and the Designer file no longer sets `Text`. The Load handler used to add the version to it.
+- **Today's update check now compares a four-part version.** `ToolDetails.Version` is 1.3.0.0, so against a `1.3.0` tag it counts as newer, not equal. That branch does nothing, and the icon starts hidden, so players see no change. Ticket 02's `NewerRelease` cuts both to three parts.
+
+### Checks (2026-12-15)
+
+- `dotnet build` shows 0 warnings, and `dotnet test` runs 145 tests, all passing.
+- `1.3.0` is in the csproj and `CHANGELOG.md`, and in no `.cs` file of the viewer.
+- Setting only the csproj's `Version` to 1.4.0 failed `The_newest_entry_is_the_viewers_version`. So did setting only the changelog's newest heading to `## 1.4.0`. Both were put back and not committed.
+- **The published exe's file details,** read with `FileVersionInfo`: ProductName "MR1 Advanced Viewer", ProductVersion `1.3.0` with no commit hash, FileVersion `1.3.0.0`, FileDescription "MR1 Advanced Viewer", which is what Task Manager shows, and LegalCopyright "© 2022 EntityMike".
+- **The title bar:** the published exe's running window was titled "MR1 Advanced Viewer 1.3.0".
+
+### Hand checks (2026-12-15)
+
+On the published exe (50.6 MB):
+
+- **Properties → Details** shows File description and Product name "MR1 Advanced Viewer", File version 1.3.0.0, Product version 1.3.0 with no commit hash, and Copyright "© 2022 EntityMike". Original filename reads `MR1AdvancedViewer.dll`, as for any .NET app, since the exe takes its details from the app's dll.
+- **Task Manager** lists the process as "MR1 Advanced Viewer", with its window "MR1 Advanced Viewer 1.3.0" under it.

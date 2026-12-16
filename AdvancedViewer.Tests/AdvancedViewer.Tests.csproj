@@ -32,6 +32,8 @@
   <ItemGroup>
     <None Include="Fixtures\*.bin" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Golden\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- So the tests can check the changelog's newest entry against the viewer's version. -->
+    <None Include="..\CHANGELOG.md" Link="CHANGELOG.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

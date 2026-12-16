@@ -26,9 +26,6 @@ namespace AdvancedViewer
 
         public TrainingCalculator? _tCalc;
 
-        // versioning
-        string ViewerVersionID = "1.3.0";
-
         // -------------------------------------------------------------------------------
 
         public MonsterDataDisplay(IGameMemory gameMemory)
@@ -37,6 +34,8 @@ namespace AdvancedViewer
             _gameReader = new GameReader(gameMemory);
 
             InitializeComponent();
+
+            Text = ToolDetails.NameAndVersion;
 
             // this prevents the tbMonLif control from being selected on startup
             this.ActiveControl = labMonStatTotal;
@@ -92,7 +91,7 @@ namespace AdvancedViewer
 
             // Setup the versions
             Version latestGitHubVersion = new Version(releases[0].TagName);
-            Version localVersion = new Version(ViewerVersionID);
+            Version localVersion = ToolDetails.Version;
 
             // Compare the Versions
             // Source: https://stackoverflow.com/questions/7568147/compare-version-numbers-without-using-split-function
@@ -186,9 +185,6 @@ namespace AdvancedViewer
         
         private async void MonsterDataDisplay_Load(object sender, EventArgs e)
         {
-            // add version to the form title
-            this.Text += ViewerVersionID.ToString();
-
             // the timer's first tick is a second away, so look now in case the game is already running
             processScanTimer_Tick(this, EventArgs.Empty);
 

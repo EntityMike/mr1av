@@ -1007,7 +1007,6 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.Name = "MonsterDataDisplay";
-            this.Text = "MR1 Advanced Viewer ";
             this.Load += new System.EventHandler(this.MonsterDataDisplay_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pbWarningIcon)).EndInit();
             this.gbEmbeddedTraining.ResumeLayout(false);

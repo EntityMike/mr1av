@@ -8,6 +8,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>..\art\icon\HollyIcon.ico</ApplicationIcon>
     <AssemblyName>MR1AdvancedViewer</AssemblyName>
+    <!-- The version and the exe's file details, written once here. ToolDetails reads them for
+         the title bar, and Properties → Details and Task Manager show them. A release sets
+         Version and adds its changelog entry; a test fails if the two don't match. -->
+    <Version>1.3.0</Version>
+    <Product>MR1 Advanced Viewer</Product>
+    <AssemblyTitle>MR1 Advanced Viewer</AssemblyTitle>
+    <Description>Shows your monster's hidden stats while you play Monster Rancher 1 DX</Description>
+    <Copyright>© 2022 EntityMike</Copyright>
+    <!-- Keeps the commit hash out of the product version, which .NET adds by default. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- PerMonitorV2 keeps the viewer sharp on every monitor and lays it out again
          when it's dragged to a monitor with different scaling. -->
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
