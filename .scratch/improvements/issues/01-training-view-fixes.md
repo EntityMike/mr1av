@@ -1,6 +1,6 @@
 # 01: One update path for the training views, and tidy the Training Calculator
 
-Status: ready-for-agent
+Status: resolved
 
 Parent: [spec](../spec.md)
 
@@ -29,19 +29,39 @@ Fix the embedded training panel that stops updating, give both training views on
 
 ## Acceptance criteria
 
-- [ ] `dotnet build` shows no warnings, and `dotnet test` passes with the new tests.
-- [ ] The main window has no tick counter, and `TrainingCalculator` has no `Timer`.
-- [ ] The ten tech chance calculations appear only in `TechChances.For`.
-- [ ] Neither window sets a tooltip to "TODO".
-- [ ] By hand, with the game running: hide the embedded training panel, let a week or more pass in the game, and show it again. Its tech chances match the Training Calculator's.
-- [ ] By hand: the tech chance boxes in both views can't be typed in.
-- [ ] By hand: the Training Calculator's title bar reads "Training Calculator", and its title bar and taskbar button show the Holly icon.
-- [ ] By hand: with the Training Calculator minimized, and again with it behind another window, the Training button brings it to the front.
-- [ ] By hand: with the main window minimized, the Training Calculator stays open and its values keep updating.
-- [ ] By hand: both views' column headings read "L1" and "L2 / S".
+- [x] `dotnet build` shows no warnings, and `dotnet test` passes with the new tests.
+- [x] The main window has no tick counter, and `TrainingCalculator` has no `Timer`.
+- [x] The ten tech chance calculations appear only in `TechChances.For`.
+- [x] Neither window sets a tooltip to "TODO".
+- [x] By hand, with the game running: hide the embedded training panel, let a week or more pass in the game, and show it again. Its tech chances match the Training Calculator's.
+- [x] By hand: the tech chance boxes in both views can't be typed in.
+- [x] By hand: the Training Calculator's title bar reads "Training Calculator", and its title bar and taskbar button show the Holly icon.
+- [x] By hand: with the Training Calculator minimized, and again with it behind another window, the Training button brings it to the front.
+- [x] By hand: with the main window minimized, the Training Calculator stays open and its values keep updating.
+- [x] By hand: both views' column headings read "L1" and "L2 / S".
 
 ## User stories covered
 
 1, 2, 3, 4, 5, 6, 7, 9, 10
 
 ## Comments
+
+### Decisions (2026-12-16)
+
+- **The Training Calculator's constructor feeds it an empty `ActiveMonsterData`** through `UpdateActiveMonster`, so it shows `---` until the first update through the same redraw as every later one.
+- **The Training button uses `Activate`** after restoring a minimized window. The click has just put the viewer in the foreground, so Windows lets it raise its other window.
+- **No test tells the special chances from level 2.** `CalculateSpecialPercentage` is level 2 by definition, so they can't differ.
+
+### Checks (2026-12-16)
+
+- `dotnet build` shows 0 warnings, and `dotnet test` runs 163 tests, all passing.
+- The main window has no tick counter, and `TrainingCalculator` has no `Timer`.
+- The level 1, level 2, and special percentage functions are called only in `TechChances.cs`.
+- No `"TODO"` string is left in the viewer's code.
+- **In the running viewer, with the game running:**
+  - Both views' column headings read "L1" and "L2 / S", and both show the same ten tech chances.
+  - All 20 tech chance boxes report read-only and show the gray background. In both views, selecting a box's text and typing left the text there and still selected.
+  - The Training Calculator's title bar reads "Training Calculator" and shows the Holly icon. It has no owner window and is an app window, so it has its own taskbar button. Its big icon, the one the taskbar shows, is the main window's, pixel for pixel.
+  - With the Training Calculator minimized, the Training button restored it and made it the active window. With it behind the game, the Training button brought it in front.
+  - With the main window minimized, the Training Calculator stayed open, and a dummy value written into three of its boxes was replaced within 0.6 s, so it keeps updating.
+- **The hidden embedded training panel, checked without a game week:** the game ignores synthetic input, so a week couldn't be made to pass. Instead, with the panel hidden and the main window minimized, a dummy value written into all ten of its boxes was replaced within 0.6 s. Before this ticket, a panel hidden for more than about a second never updated again. The repo owner accepted this check in place of a game week.

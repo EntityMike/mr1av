@@ -2,19 +2,12 @@
 {
     internal partial class TrainingCalculator : Form
     {
-        // -------------------------------------------------------------------------------
-
-        // monster data: all null, so all "---", until the main window's first update
-        private ActiveMonsterData _monster = new();
-
-        // controls
-        private System.Windows.Forms.Timer updateTimer;
-
-        // -------------------------------------------------------------------------------
-
-        public TrainingCalculator(Point startHere)
+        // The icon comes in from outside, so the viewer embeds only one copy of it.
+        public TrainingCalculator(Point startHere, Icon? icon)
         {
             InitializeComponent();
+
+            Icon = icon;
 
             // this prevents the tbAltaVista1 control from being selected on startup
             this.ActiveControl = labAltaVista;
@@ -23,53 +16,37 @@
             this.StartPosition = FormStartPosition.Manual;
             this.Location = startHere;
 
-            // TODO: maybe integrate tool tips at some point later?
-
-            CalculateTrainingTechPercentages();
-
-            updateTimer = new System.Windows.Forms.Timer();
-            updateTimer.Interval = 1000; // 1s ; limit re-calculations to save CPU
-            updateTimer.Tick += new EventHandler(updateTimer_Tick);
-
-            updateTimer.Start();
+            // An empty monster's fields are all null, so it shows "---" everywhere until
+            // the main window's first update.
+            UpdateActiveMonster(new ActiveMonsterData());
         }
 
-        // Used by MonsterDataDisplay 250ms update tick function
+        // Redraws the window at once.
         public void UpdateActiveMonster(ActiveMonsterData monster)
         {
-            _monster = monster;
-        }
+            TechChances chances = monster.TechChances;
+            tbAltaVista1.Text = chances.AltaVista1;
+            tbAltaVista2.Text = chances.AltaVista2;
+            tbSalem.Text = chances.Salem;
+            tbReno.Text = chances.Reno;
+            tbTonga1.Text = chances.Tonga1;
+            tbTonga2.Text = chances.Tonga2;
+            tbHartville1.Text = chances.Hartville1;
+            tbHartville2.Text = chances.Hartville2;
+            tbBarees1.Text = chances.Barees1;
+            tbBarees2.Text = chances.Barees2;
 
-        // Use this function for the 1 second update tick function
-        private void CalculateTrainingTechPercentages()
-        {
-            tbAltaVista1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Life));
-            tbAltaVista2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Life));
-            tbSalem.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateSpecialPercentage(_monster.Spoil, _monster.Fear, _monster.Power));
-            tbReno.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateSpecialPercentage(_monster.Spoil, _monster.Fear, _monster.Defense));
-            tbTonga1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Skill));
-            tbTonga2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Skill));
-            tbHartville1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Speed));
-            tbHartville2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Speed));
-            tbBarees1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Intelligence));
-            tbBarees2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Intelligence));
+            labHeavy1TechName.Text = MRUtilities.GetHeavy1TechName(monster.MainBreed);
+            labHit1TechName.Text = MRUtilities.GetHit1TechName(monster.MainBreed);
+            labRanged1TechName.Text = MRUtilities.GetRanged1TechName(monster.MainBreed);
+            labWither1TechName.Text = MRUtilities.GetWither1TechName(monster.MainBreed);
 
-            labHeavy1TechName.Text = MRUtilities.GetHeavy1TechName(_monster.MainBreed);
-            labHit1TechName.Text = MRUtilities.GetHit1TechName(_monster.MainBreed);
-            labRanged1TechName.Text = MRUtilities.GetRanged1TechName(_monster.MainBreed);
-            labWither1TechName.Text = MRUtilities.GetWither1TechName(_monster.MainBreed);
-
-            labHeavy2TechName.Text = MRUtilities.GetHeavy2TechName(_monster.MainBreed);
-            labSpecial1TechName.Text = MRUtilities.GetSpecial1TechName(_monster.MainBreed);
-            labSpecial2TechName.Text = MRUtilities.GetSpecial2TechName(_monster.MainBreed);
-            labHit2TechName.Text = MRUtilities.GetHit2TechName(_monster.MainBreed);
-            labRanged2TechName.Text = MRUtilities.GetRanged2TechName(_monster.MainBreed);
-            labWither2TechName.Text = MRUtilities.GetWither2TechName(_monster.MainBreed);
-        }
-
-        private void updateTimer_Tick(object? sender, EventArgs e)
-        {
-            CalculateTrainingTechPercentages();
+            labHeavy2TechName.Text = MRUtilities.GetHeavy2TechName(monster.MainBreed);
+            labSpecial1TechName.Text = MRUtilities.GetSpecial1TechName(monster.MainBreed);
+            labSpecial2TechName.Text = MRUtilities.GetSpecial2TechName(monster.MainBreed);
+            labHit2TechName.Text = MRUtilities.GetHit2TechName(monster.MainBreed);
+            labRanged2TechName.Text = MRUtilities.GetRanged2TechName(monster.MainBreed);
+            labWither2TechName.Text = MRUtilities.GetWither2TechName(monster.MainBreed);
         }
     }
 }

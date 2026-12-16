@@ -101,6 +101,7 @@
             // 
             this.tbAltaVista1.Location = new System.Drawing.Point(120, 27);
             this.tbAltaVista1.Name = "tbAltaVista1";
+            this.tbAltaVista1.ReadOnly = true;
             this.tbAltaVista1.Size = new System.Drawing.Size(56, 23);
             this.tbAltaVista1.TabIndex = 1;
             this.tbAltaVista1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -109,6 +110,7 @@
             // 
             this.tbSalem.Location = new System.Drawing.Point(343, 56);
             this.tbSalem.Name = "tbSalem";
+            this.tbSalem.ReadOnly = true;
             this.tbSalem.Size = new System.Drawing.Size(56, 23);
             this.tbSalem.TabIndex = 3;
             this.tbSalem.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -126,6 +128,7 @@
             // 
             this.tbReno.Location = new System.Drawing.Point(343, 85);
             this.tbReno.Name = "tbReno";
+            this.tbReno.ReadOnly = true;
             this.tbReno.Size = new System.Drawing.Size(56, 23);
             this.tbReno.TabIndex = 5;
             this.tbReno.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -143,6 +146,7 @@
             // 
             this.tbTonga1.Location = new System.Drawing.Point(120, 114);
             this.tbTonga1.Name = "tbTonga1";
+            this.tbTonga1.ReadOnly = true;
             this.tbTonga1.Size = new System.Drawing.Size(56, 23);
             this.tbTonga1.TabIndex = 7;
             this.tbTonga1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -160,6 +164,7 @@
             // 
             this.tbHartville1.Location = new System.Drawing.Point(120, 143);
             this.tbHartville1.Name = "tbHartville1";
+            this.tbHartville1.ReadOnly = true;
             this.tbHartville1.Size = new System.Drawing.Size(56, 23);
             this.tbHartville1.TabIndex = 9;
             this.tbHartville1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -177,6 +182,7 @@
             // 
             this.tbBarees1.Location = new System.Drawing.Point(120, 172);
             this.tbBarees1.Name = "tbBarees1";
+            this.tbBarees1.ReadOnly = true;
             this.tbBarees1.Size = new System.Drawing.Size(56, 23);
             this.tbBarees1.TabIndex = 11;
             this.tbBarees1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -194,6 +200,7 @@
             // 
             this.tbAltaVista2.Location = new System.Drawing.Point(343, 27);
             this.tbAltaVista2.Name = "tbAltaVista2";
+            this.tbAltaVista2.ReadOnly = true;
             this.tbAltaVista2.Size = new System.Drawing.Size(56, 23);
             this.tbAltaVista2.TabIndex = 12;
             this.tbAltaVista2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -202,6 +209,7 @@
             // 
             this.tbTonga2.Location = new System.Drawing.Point(343, 114);
             this.tbTonga2.Name = "tbTonga2";
+            this.tbTonga2.ReadOnly = true;
             this.tbTonga2.Size = new System.Drawing.Size(56, 23);
             this.tbTonga2.TabIndex = 13;
             this.tbTonga2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -210,6 +218,7 @@
             // 
             this.tbHartville2.Location = new System.Drawing.Point(343, 143);
             this.tbHartville2.Name = "tbHartville2";
+            this.tbHartville2.ReadOnly = true;
             this.tbHartville2.Size = new System.Drawing.Size(56, 23);
             this.tbHartville2.TabIndex = 14;
             this.tbHartville2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -218,6 +227,7 @@
             // 
             this.tbBarees2.Location = new System.Drawing.Point(343, 172);
             this.tbBarees2.Name = "tbBarees2";
+            this.tbBarees2.ReadOnly = true;
             this.tbBarees2.Size = new System.Drawing.Size(56, 23);
             this.tbBarees2.TabIndex = 15;
             this.tbBarees2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -230,7 +240,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(49, 13);
             this.label7.TabIndex = 16;
-            this.label7.Text = "Level 1";
+            this.label7.Text = "L1";
             // 
             // label8
             // 
@@ -240,7 +250,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(54, 13);
             this.label8.TabIndex = 17;
-            this.label8.Text = "L 2 / Sp";
+            this.label8.Text = "L2 / S";
             // 
             // pictureBox1
             // 
@@ -654,7 +664,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.Name = "TrainingCalculator";
-            this.Text = "TrainingCalculator";
+            this.Text = "Training Calculator";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);

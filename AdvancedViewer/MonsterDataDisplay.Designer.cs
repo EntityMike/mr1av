@@ -753,6 +753,7 @@
             // 
             this.tbBarees2.Location = new System.Drawing.Point(79, 178);
             this.tbBarees2.Name = "tbBarees2";
+            this.tbBarees2.ReadOnly = true;
             this.tbBarees2.Size = new System.Drawing.Size(56, 23);
             this.tbBarees2.TabIndex = 81;
             this.tbBarees2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -770,6 +771,7 @@
             // 
             this.tbHartville2.Location = new System.Drawing.Point(79, 149);
             this.tbHartville2.Name = "tbHartville2";
+            this.tbHartville2.ReadOnly = true;
             this.tbHartville2.Size = new System.Drawing.Size(56, 23);
             this.tbHartville2.TabIndex = 80;
             this.tbHartville2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -788,6 +790,7 @@
             // 
             this.tbTonga2.Location = new System.Drawing.Point(79, 122);
             this.tbTonga2.Name = "tbTonga2";
+            this.tbTonga2.ReadOnly = true;
             this.tbTonga2.Size = new System.Drawing.Size(56, 23);
             this.tbTonga2.TabIndex = 79;
             this.tbTonga2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -805,6 +808,7 @@
             // 
             this.tbReno.Location = new System.Drawing.Point(79, 93);
             this.tbReno.Name = "tbReno";
+            this.tbReno.ReadOnly = true;
             this.tbReno.Size = new System.Drawing.Size(56, 23);
             this.tbReno.TabIndex = 71;
             this.tbReno.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -813,6 +817,7 @@
             // 
             this.tbAltaVista2.Location = new System.Drawing.Point(79, 35);
             this.tbAltaVista2.Name = "tbAltaVista2";
+            this.tbAltaVista2.ReadOnly = true;
             this.tbAltaVista2.Size = new System.Drawing.Size(56, 23);
             this.tbAltaVista2.TabIndex = 78;
             this.tbAltaVista2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -821,6 +826,7 @@
             // 
             this.tbSalem.Location = new System.Drawing.Point(79, 64);
             this.tbSalem.Name = "tbSalem";
+            this.tbSalem.ReadOnly = true;
             this.tbSalem.Size = new System.Drawing.Size(56, 23);
             this.tbSalem.TabIndex = 69;
             this.tbSalem.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -848,6 +854,7 @@
             // 
             this.tbBarees1.Location = new System.Drawing.Point(17, 178);
             this.tbBarees1.Name = "tbBarees1";
+            this.tbBarees1.ReadOnly = true;
             this.tbBarees1.Size = new System.Drawing.Size(56, 23);
             this.tbBarees1.TabIndex = 77;
             this.tbBarees1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -884,6 +891,7 @@
             // 
             this.tbAltaVista1.Location = new System.Drawing.Point(17, 35);
             this.tbAltaVista1.Name = "tbAltaVista1";
+            this.tbAltaVista1.ReadOnly = true;
             this.tbAltaVista1.Size = new System.Drawing.Size(56, 23);
             this.tbAltaVista1.TabIndex = 67;
             this.tbAltaVista1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -892,6 +900,7 @@
             // 
             this.tbHartville1.Location = new System.Drawing.Point(17, 149);
             this.tbHartville1.Name = "tbHartville1";
+            this.tbHartville1.ReadOnly = true;
             this.tbHartville1.Size = new System.Drawing.Size(56, 23);
             this.tbHartville1.TabIndex = 75;
             this.tbHartville1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -909,6 +918,7 @@
             // 
             this.tbTonga1.Location = new System.Drawing.Point(17, 122);
             this.tbTonga1.Name = "tbTonga1";
+            this.tbTonga1.ReadOnly = true;
             this.tbTonga1.Size = new System.Drawing.Size(56, 23);
             this.tbTonga1.TabIndex = 73;
             this.tbTonga1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;

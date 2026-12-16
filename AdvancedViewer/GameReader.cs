@@ -32,6 +32,9 @@ namespace AdvancedViewer
         public int? GutsRate { get; init; }
         public int? MainBreed { get; init; }
         public int? SubBreed { get; init; }
+
+        // Worked out from the fields above on each call, not read from memory.
+        public TechChances TechChances => TechChances.For(this);
     }
 
     internal record class GameData

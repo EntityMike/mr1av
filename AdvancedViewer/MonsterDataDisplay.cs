@@ -10,10 +10,6 @@ namespace AdvancedViewer
         ToolTip tips;
         List<Control> moveTheseControls = new List<Control>();
 
-        // a counter used to limit CPU of embedded training calculations.
-        // setting this to 3 allows an immediate data update on tick #1.
-        int tickCounter = 3;
-
         // true once BlankAllData has blanked every field, until the next update shows data
         bool dataBlanked = false;
 
@@ -123,26 +119,8 @@ namespace AdvancedViewer
             tips.SetToolTip(labMonLifeInd, tooltip);
             tips.SetToolTip(tbMonLifeInd, tooltip);
 
-            // todo tooltips
-            tooltip = "TODO";
-            tips.SetToolTip(labMonGains, tooltip);
-            tips.SetToolTip(tbMonLifGain, tooltip);
-            tips.SetToolTip(tbMonPowGain, tooltip);
-            tips.SetToolTip(tbMonDefGain, tooltip);
-            tips.SetToolTip(tbMonSkiGain, tooltip);
-            tips.SetToolTip(tbMonSpdGain, tooltip);
-            tips.SetToolTip(tbMonIntGain, tooltip);
-            tips.SetToolTip(labMonName, tooltip);
-            tips.SetToolTip(tbMonName, tooltip);
-            tips.SetToolTip(labPlaName, tooltip);
-            tips.SetToolTip(tbPlaName, tooltip);
-            tips.SetToolTip(labMonFame, tooltip);
-            tips.SetToolTip(tbMonFame, tooltip);
-
             // show the tooltips even while the window isn't the active one, such as while playing
             tips.ShowAlways = true;
-
-            // TODO: add tips for other terms as needed
         }
         
         private async void MonsterDataDisplay_Load(object sender, EventArgs e)
@@ -236,26 +214,23 @@ namespace AdvancedViewer
             tbPlaMoney.Text = MRUtilities.FormatPlayerMoney(game.Money);
             tbGameDate.Text = MRUtilities.FormatGameDate(game.Week, game.Month, game.Year12, game.Year34);
 
+            // The embedded training panel updates even while hidden, so it's current the
+            // moment it's shown again.
+            TechChances chances = monster.TechChances;
+            tbAltaVista1.Text = chances.AltaVista1;
+            tbAltaVista2.Text = chances.AltaVista2;
+            tbSalem.Text = chances.Salem;
+            tbReno.Text = chances.Reno;
+            tbTonga1.Text = chances.Tonga1;
+            tbTonga2.Text = chances.Tonga2;
+            tbHartville1.Text = chances.Hartville1;
+            tbHartville2.Text = chances.Hartville2;
+            tbBarees1.Text = chances.Barees1;
+            tbBarees2.Text = chances.Barees2;
+
             if (_tCalc != null)
             {
                 _tCalc.UpdateActiveMonster(monster);
-            }
-
-            // attempt to lower CPU load to 1Hz for these calculations, like the _tCalc form does
-            tickCounter++;
-            if (gbEmbeddedTraining.Visible && tickCounter == 4)
-            {
-                tbAltaVista1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Life));
-                tbAltaVista2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Life));
-                tbSalem.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateSpecialPercentage(monster.Spoil, monster.Fear, monster.Power));
-                tbReno.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateSpecialPercentage(monster.Spoil, monster.Fear, monster.Defense));
-                tbTonga1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Skill));
-                tbTonga2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Skill));
-                tbHartville1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Speed));
-                tbHartville2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Speed));
-                tbBarees1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(monster.Spoil, monster.Fear, monster.Intelligence));
-                tbBarees2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(monster.Spoil, monster.Fear, monster.Intelligence));
-                tickCounter = 0;
             }
         }
 
@@ -265,9 +240,18 @@ namespace AdvancedViewer
             {
                 // TODO: We CAN make this more complicated if we want, and take into account the display size
                 // to make sure it does not appear off-screen if this window is too far down ... but meh?
-                _tCalc = new TrainingCalculator(new Point(this.Location.X, (this.Location.Y + this.Height)));
+                _tCalc = new TrainingCalculator(new Point(this.Location.X, (this.Location.Y + this.Height)), Icon);
                 _tCalc.FormClosing += trainingCalcFormClose;
                 _tCalc.Show();
+            }
+            else
+            {
+                // It may be minimized or behind another window, such as the game's.
+                if (_tCalc.WindowState == FormWindowState.Minimized)
+                {
+                    _tCalc.WindowState = FormWindowState.Normal;
+                }
+                _tCalc.Activate();
             }
         }
 
