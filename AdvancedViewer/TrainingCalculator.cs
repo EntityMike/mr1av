@@ -17,7 +17,7 @@
             InitializeComponent();
 
             // this prevents the tbAltaVista1 control from being selected on startup
-            this.ActiveControl = label1;
+            this.ActiveControl = labAltaVista;
 
             // Start this window at the bottom of the original viewer
             this.StartPosition = FormStartPosition.Manual;
@@ -54,17 +54,17 @@
             tbBarees1.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel1Percentage(_monster.Spoil, _monster.Fear, _monster.Intelligence));
             tbBarees2.Text = MRUtilities.FormatPercentage(MRUtilities.CalculateLevel2Percentage(_monster.Spoil, _monster.Fear, _monster.Intelligence));
 
-            label18.Text = MRUtilities.GetHeavy1TechName(_monster.MainBreed);
-            label21.Text = MRUtilities.GetHit1TechName(_monster.MainBreed);
-            label22.Text = MRUtilities.GetRanged1TechName(_monster.MainBreed);
-            label23.Text = MRUtilities.GetWither1TechName(_monster.MainBreed);
+            labHeavy1TechName.Text = MRUtilities.GetHeavy1TechName(_monster.MainBreed);
+            labHit1TechName.Text = MRUtilities.GetHit1TechName(_monster.MainBreed);
+            labRanged1TechName.Text = MRUtilities.GetRanged1TechName(_monster.MainBreed);
+            labWither1TechName.Text = MRUtilities.GetWither1TechName(_monster.MainBreed);
 
-            label25.Text = MRUtilities.GetHeavy2TechName(_monster.MainBreed);
-            label26.Text = MRUtilities.GetSpecial1TechName(_monster.MainBreed);
-            label27.Text = MRUtilities.GetSpecial2TechName(_monster.MainBreed);
-            label28.Text = MRUtilities.GetHit2TechName(_monster.MainBreed);
-            label29.Text = MRUtilities.GetRanged2TechName(_monster.MainBreed);
-            label30.Text = MRUtilities.GetWither2TechName(_monster.MainBreed);
+            labHeavy2TechName.Text = MRUtilities.GetHeavy2TechName(_monster.MainBreed);
+            labSpecial1TechName.Text = MRUtilities.GetSpecial1TechName(_monster.MainBreed);
+            labSpecial2TechName.Text = MRUtilities.GetSpecial2TechName(_monster.MainBreed);
+            labHit2TechName.Text = MRUtilities.GetHit2TechName(_monster.MainBreed);
+            labRanged2TechName.Text = MRUtilities.GetRanged2TechName(_monster.MainBreed);
+            labWither2TechName.Text = MRUtilities.GetWither2TechName(_monster.MainBreed);
         }
 
         private void updateTimer_Tick(object? sender, EventArgs e)

@@ -54,14 +54,14 @@
             this.tbMonLifeInd = new System.Windows.Forms.TextBox();
             this.tbMonFatig = new System.Windows.Forms.TextBox();
             this.tbMonStress = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
+            this.labMonSpoil = new System.Windows.Forms.Label();
+            this.labMonFear = new System.Windows.Forms.Label();
+            this.labMonLoyal = new System.Windows.Forms.Label();
+            this.labMonStress = new System.Windows.Forms.Label();
+            this.labMonFatig = new System.Windows.Forms.Label();
+            this.labMonLifeInd = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
+            this.labMonGains = new System.Windows.Forms.Label();
             this.tbMonPot = new System.Windows.Forms.TextBox();
             this.tbMonSrs = new System.Windows.Forms.TextBox();
             this.label15 = new System.Windows.Forms.Label();
@@ -70,21 +70,21 @@
             this.tbMonName = new System.Windows.Forms.TextBox();
             this.tbMonBreed = new System.Windows.Forms.TextBox();
             this.tbBreedName = new System.Windows.Forms.TextBox();
-            this.label17 = new System.Windows.Forms.Label();
+            this.labMonName = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
-            this.label20 = new System.Windows.Forms.Label();
+            this.labMonLifeSpan = new System.Windows.Forms.Label();
             this.label21 = new System.Windows.Forms.Label();
             this.tbMonAge = new System.Windows.Forms.TextBox();
-            this.label22 = new System.Windows.Forms.Label();
+            this.labPlaName = new System.Windows.Forms.Label();
             this.tbPlaName = new System.Windows.Forms.TextBox();
             this.label23 = new System.Windows.Forms.Label();
             this.tbPlaMoney = new System.Windows.Forms.TextBox();
             this.label24 = new System.Windows.Forms.Label();
             this.tbGameDate = new System.Windows.Forms.TextBox();
             this.tbMonGutsRate = new System.Windows.Forms.TextBox();
-            this.label25 = new System.Windows.Forms.Label();
-            this.label26 = new System.Windows.Forms.Label();
+            this.labMonGutsRate = new System.Windows.Forms.Label();
+            this.labMonFame = new System.Windows.Forms.Label();
             this.tbMonFame = new System.Windows.Forms.TextBox();
             this.labMonStatTotal = new System.Windows.Forms.Label();
             this.lnkUpdateNotice = new System.Windows.Forms.LinkLabel();
@@ -368,59 +368,59 @@
             this.tbMonStress.Text = "---";
             this.tbMonStress.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label7
+            // labMonSpoil
             // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(365, 141);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(33, 15);
-            this.label7.TabIndex = 27;
-            this.label7.Text = "Spoil";
+            this.labMonSpoil.AutoSize = true;
+            this.labMonSpoil.Location = new System.Drawing.Point(365, 141);
+            this.labMonSpoil.Name = "labMonSpoil";
+            this.labMonSpoil.Size = new System.Drawing.Size(33, 15);
+            this.labMonSpoil.TabIndex = 27;
+            this.labMonSpoil.Text = "Spoil";
             // 
-            // label8
+            // labMonFear
             // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(423, 141);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(29, 15);
-            this.label8.TabIndex = 28;
-            this.label8.Text = "Fear";
+            this.labMonFear.AutoSize = true;
+            this.labMonFear.Location = new System.Drawing.Point(423, 141);
+            this.labMonFear.Name = "labMonFear";
+            this.labMonFear.Size = new System.Drawing.Size(29, 15);
+            this.labMonFear.TabIndex = 28;
+            this.labMonFear.Text = "Fear";
             // 
-            // label9
+            // labMonLoyal
             // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(471, 141);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(45, 15);
-            this.label9.TabIndex = 29;
-            this.label9.Text = "Loyalty";
+            this.labMonLoyal.AutoSize = true;
+            this.labMonLoyal.Location = new System.Drawing.Point(471, 141);
+            this.labMonLoyal.Name = "labMonLoyal";
+            this.labMonLoyal.Size = new System.Drawing.Size(45, 15);
+            this.labMonLoyal.TabIndex = 29;
+            this.labMonLoyal.Text = "Loyalty";
             // 
-            // label10
+            // labMonStress
             // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(365, 185);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(37, 15);
-            this.label10.TabIndex = 30;
-            this.label10.Text = "Stress";
+            this.labMonStress.AutoSize = true;
+            this.labMonStress.Location = new System.Drawing.Point(365, 185);
+            this.labMonStress.Name = "labMonStress";
+            this.labMonStress.Size = new System.Drawing.Size(37, 15);
+            this.labMonStress.TabIndex = 30;
+            this.labMonStress.Text = "Stress";
             // 
-            // label11
+            // labMonFatig
             // 
-            this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(415, 185);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(46, 15);
-            this.label11.TabIndex = 31;
-            this.label11.Text = "Fatigue";
+            this.labMonFatig.AutoSize = true;
+            this.labMonFatig.Location = new System.Drawing.Point(415, 185);
+            this.labMonFatig.Name = "labMonFatig";
+            this.labMonFatig.Size = new System.Drawing.Size(46, 15);
+            this.labMonFatig.TabIndex = 31;
+            this.labMonFatig.Text = "Fatigue";
             // 
-            // label12
+            // labMonLifeInd
             // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(478, 185);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(58, 15);
-            this.label12.TabIndex = 32;
-            this.label12.Text = "Life Index";
+            this.labMonLifeInd.AutoSize = true;
+            this.labMonLifeInd.Location = new System.Drawing.Point(478, 185);
+            this.labMonLifeInd.Name = "labMonLifeInd";
+            this.labMonLifeInd.Size = new System.Drawing.Size(58, 15);
+            this.labMonLifeInd.TabIndex = 32;
+            this.labMonLifeInd.Text = "Life Index";
             // 
             // label13
             // 
@@ -431,14 +431,14 @@
             this.label13.TabIndex = 33;
             this.label13.Text = "Game State";
             // 
-            // label14
+            // labMonGains
             // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(88, 120);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(36, 15);
-            this.label14.TabIndex = 34;
-            this.label14.Text = "Gains";
+            this.labMonGains.AutoSize = true;
+            this.labMonGains.Location = new System.Drawing.Point(88, 120);
+            this.labMonGains.Name = "labMonGains";
+            this.labMonGains.Size = new System.Drawing.Size(36, 15);
+            this.labMonGains.TabIndex = 34;
+            this.labMonGains.Text = "Gains";
             // 
             // tbMonPot
             // 
@@ -518,14 +518,14 @@
             this.tbBreedName.Text = "---";
             this.tbBreedName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label17
+            // labMonName
             // 
-            this.label17.AutoSize = true;
-            this.label17.Location = new System.Drawing.Point(14, 13);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(86, 15);
-            this.label17.TabIndex = 43;
-            this.label17.Text = "Monster Name";
+            this.labMonName.AutoSize = true;
+            this.labMonName.Location = new System.Drawing.Point(14, 13);
+            this.labMonName.Name = "labMonName";
+            this.labMonName.Size = new System.Drawing.Size(86, 15);
+            this.labMonName.TabIndex = 43;
+            this.labMonName.Text = "Monster Name";
             // 
             // label18
             // 
@@ -545,14 +545,14 @@
             this.label19.TabIndex = 45;
             this.label19.Text = "Breed Name";
             // 
-            // label20
+            // labMonLifeSpan
             // 
-            this.label20.AutoSize = true;
-            this.label20.Location = new System.Drawing.Point(546, 186);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(51, 15);
-            this.label20.TabIndex = 46;
-            this.label20.Text = "Lifespan";
+            this.labMonLifeSpan.AutoSize = true;
+            this.labMonLifeSpan.Location = new System.Drawing.Point(546, 186);
+            this.labMonLifeSpan.Name = "labMonLifeSpan";
+            this.labMonLifeSpan.Size = new System.Drawing.Size(51, 15);
+            this.labMonLifeSpan.TabIndex = 46;
+            this.labMonLifeSpan.Text = "Lifespan";
             // 
             // label21
             // 
@@ -573,14 +573,14 @@
             this.tbMonAge.Text = "---";
             this.tbMonAge.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label22
+            // labPlaName
             // 
-            this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(366, 13);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(74, 15);
-            this.label22.TabIndex = 50;
-            this.label22.Text = "Player Name";
+            this.labPlaName.AutoSize = true;
+            this.labPlaName.Location = new System.Drawing.Point(366, 13);
+            this.labPlaName.Name = "labPlaName";
+            this.labPlaName.Size = new System.Drawing.Size(74, 15);
+            this.labPlaName.TabIndex = 50;
+            this.labPlaName.Text = "Player Name";
             // 
             // tbPlaName
             // 
@@ -640,23 +640,23 @@
             this.tbMonGutsRate.Text = "---";
             this.tbMonGutsRate.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label25
+            // labMonGutsRate
             // 
-            this.label25.AutoSize = true;
-            this.label25.Location = new System.Drawing.Point(218, 57);
-            this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(57, 15);
-            this.label25.TabIndex = 56;
-            this.label25.Text = "Guts Rate";
+            this.labMonGutsRate.AutoSize = true;
+            this.labMonGutsRate.Location = new System.Drawing.Point(218, 57);
+            this.labMonGutsRate.Name = "labMonGutsRate";
+            this.labMonGutsRate.Size = new System.Drawing.Size(57, 15);
+            this.labMonGutsRate.TabIndex = 56;
+            this.labMonGutsRate.Text = "Guts Rate";
             // 
-            // label26
+            // labMonFame
             // 
-            this.label26.AutoSize = true;
-            this.label26.Location = new System.Drawing.Point(283, 57);
-            this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(36, 15);
-            this.label26.TabIndex = 58;
-            this.label26.Text = "Fame";
+            this.labMonFame.AutoSize = true;
+            this.labMonFame.Location = new System.Drawing.Point(283, 57);
+            this.labMonFame.Name = "labMonFame";
+            this.labMonFame.Size = new System.Drawing.Size(36, 15);
+            this.labMonFame.TabIndex = 58;
+            this.labMonFame.Text = "Fame";
             // 
             // tbMonFame
             // 
@@ -942,22 +942,22 @@
             this.Controls.Add(this.butAbout);
             this.Controls.Add(this.lnkUpdateNotice);
             this.Controls.Add(this.labMonStatTotal);
-            this.Controls.Add(this.label26);
+            this.Controls.Add(this.labMonFame);
             this.Controls.Add(this.tbMonFame);
-            this.Controls.Add(this.label25);
+            this.Controls.Add(this.labMonGutsRate);
             this.Controls.Add(this.tbMonGutsRate);
             this.Controls.Add(this.label24);
             this.Controls.Add(this.tbGameDate);
             this.Controls.Add(this.label23);
             this.Controls.Add(this.tbPlaMoney);
-            this.Controls.Add(this.label22);
+            this.Controls.Add(this.labPlaName);
             this.Controls.Add(this.tbPlaName);
             this.Controls.Add(this.label21);
             this.Controls.Add(this.tbMonAge);
-            this.Controls.Add(this.label20);
+            this.Controls.Add(this.labMonLifeSpan);
             this.Controls.Add(this.label19);
             this.Controls.Add(this.label18);
-            this.Controls.Add(this.label17);
+            this.Controls.Add(this.labMonName);
             this.Controls.Add(this.tbBreedName);
             this.Controls.Add(this.tbMonBreed);
             this.Controls.Add(this.tbMonName);
@@ -966,14 +966,14 @@
             this.Controls.Add(this.label15);
             this.Controls.Add(this.tbMonSrs);
             this.Controls.Add(this.tbMonPot);
-            this.Controls.Add(this.label14);
+            this.Controls.Add(this.labMonGains);
             this.Controls.Add(this.label13);
-            this.Controls.Add(this.label12);
-            this.Controls.Add(this.label11);
-            this.Controls.Add(this.label10);
-            this.Controls.Add(this.label9);
-            this.Controls.Add(this.label8);
-            this.Controls.Add(this.label7);
+            this.Controls.Add(this.labMonLifeInd);
+            this.Controls.Add(this.labMonFatig);
+            this.Controls.Add(this.labMonStress);
+            this.Controls.Add(this.labMonLoyal);
+            this.Controls.Add(this.labMonFear);
+            this.Controls.Add(this.labMonSpoil);
             this.Controls.Add(this.tbMonLifeInd);
             this.Controls.Add(this.tbMonFatig);
             this.Controls.Add(this.tbMonStress);
@@ -1040,14 +1040,14 @@
         private TextBox tbMonLifeInd;
         private TextBox tbMonFatig;
         private TextBox tbMonStress;
-        private Label label7;
-        private Label label8;
-        private Label label9;
-        private Label label10;
-        private Label label11;
-        private Label label12;
+        private Label labMonSpoil;
+        private Label labMonFear;
+        private Label labMonLoyal;
+        private Label labMonStress;
+        private Label labMonFatig;
+        private Label labMonLifeInd;
         private Label label13;
-        private Label label14;
+        private Label labMonGains;
         private TextBox tbMonPot;
         private TextBox tbMonSrs;
         private Label label15;
@@ -1056,21 +1056,21 @@
         private TextBox tbMonName;
         private TextBox tbMonBreed;
         private TextBox tbBreedName;
-        private Label label17;
+        private Label labMonName;
         private Label label18;
         private Label label19;
-        private Label label20;
+        private Label labMonLifeSpan;
         private Label label21;
         private TextBox tbMonAge;
-        private Label label22;
+        private Label labPlaName;
         private TextBox tbPlaName;
         private Label label23;
         private TextBox tbPlaMoney;
         private Label label24;
         private TextBox tbGameDate;
         private TextBox tbMonGutsRate;
-        private Label label25;
-        private Label label26;
+        private Label labMonGutsRate;
+        private Label labMonFame;
         private TextBox tbMonFame;
         private Label labMonStatTotal;
         private LinkLabel lnkUpdateNotice;

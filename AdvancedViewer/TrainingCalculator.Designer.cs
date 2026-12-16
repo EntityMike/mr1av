@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
+            this.labAltaVista = new System.Windows.Forms.Label();
             this.tbAltaVista1 = new System.Windows.Forms.TextBox();
             this.tbSalem = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -57,19 +57,19 @@
             this.label15 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
-            this.label18 = new System.Windows.Forms.Label();
+            this.labHeavy1TechName = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.label20 = new System.Windows.Forms.Label();
-            this.label21 = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
-            this.label23 = new System.Windows.Forms.Label();
+            this.labHit1TechName = new System.Windows.Forms.Label();
+            this.labRanged1TechName = new System.Windows.Forms.Label();
+            this.labWither1TechName = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
-            this.label25 = new System.Windows.Forms.Label();
-            this.label26 = new System.Windows.Forms.Label();
-            this.label27 = new System.Windows.Forms.Label();
-            this.label28 = new System.Windows.Forms.Label();
-            this.label29 = new System.Windows.Forms.Label();
-            this.label30 = new System.Windows.Forms.Label();
+            this.labHeavy2TechName = new System.Windows.Forms.Label();
+            this.labSpecial1TechName = new System.Windows.Forms.Label();
+            this.labSpecial2TechName = new System.Windows.Forms.Label();
+            this.labHit2TechName = new System.Windows.Forms.Label();
+            this.labRanged2TechName = new System.Windows.Forms.Label();
+            this.labWither2TechName = new System.Windows.Forms.Label();
             this.label31 = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
             this.label33 = new System.Windows.Forms.Label();
@@ -88,14 +88,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
-            // label1
+            // labAltaVista
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(48, 30);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(56, 15);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Alta Vista";
+            this.labAltaVista.AutoSize = true;
+            this.labAltaVista.Location = new System.Drawing.Point(48, 30);
+            this.labAltaVista.Name = "labAltaVista";
+            this.labAltaVista.Size = new System.Drawing.Size(56, 15);
+            this.labAltaVista.TabIndex = 0;
+            this.labAltaVista.Text = "Alta Vista";
             // 
             // tbAltaVista1
             // 
@@ -344,14 +344,14 @@
             this.label17.TabIndex = 28;
             this.label17.Text = "Tech Name";
             // 
-            // label18
+            // labHeavy1TechName
             // 
-            this.label18.AutoSize = true;
-            this.label18.Location = new System.Drawing.Point(183, 30);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(35, 15);
-            this.label18.TabIndex = 29;
-            this.label18.Text = "N / A";
+            this.labHeavy1TechName.AutoSize = true;
+            this.labHeavy1TechName.Location = new System.Drawing.Point(183, 30);
+            this.labHeavy1TechName.Name = "labHeavy1TechName";
+            this.labHeavy1TechName.Size = new System.Drawing.Size(35, 15);
+            this.labHeavy1TechName.TabIndex = 29;
+            this.labHeavy1TechName.Text = "N / A";
             // 
             // label19
             // 
@@ -371,32 +371,32 @@
             this.label20.TabIndex = 31;
             this.label20.Text = "N / A";
             // 
-            // label21
+            // labHit1TechName
             // 
-            this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(183, 117);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(35, 15);
-            this.label21.TabIndex = 32;
-            this.label21.Text = "N / A";
+            this.labHit1TechName.AutoSize = true;
+            this.labHit1TechName.Location = new System.Drawing.Point(183, 117);
+            this.labHit1TechName.Name = "labHit1TechName";
+            this.labHit1TechName.Size = new System.Drawing.Size(35, 15);
+            this.labHit1TechName.TabIndex = 32;
+            this.labHit1TechName.Text = "N / A";
             // 
-            // label22
+            // labRanged1TechName
             // 
-            this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(183, 146);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(35, 15);
-            this.label22.TabIndex = 33;
-            this.label22.Text = "N / A";
+            this.labRanged1TechName.AutoSize = true;
+            this.labRanged1TechName.Location = new System.Drawing.Point(183, 146);
+            this.labRanged1TechName.Name = "labRanged1TechName";
+            this.labRanged1TechName.Size = new System.Drawing.Size(35, 15);
+            this.labRanged1TechName.TabIndex = 33;
+            this.labRanged1TechName.Text = "N / A";
             // 
-            // label23
+            // labWither1TechName
             // 
-            this.label23.AutoSize = true;
-            this.label23.Location = new System.Drawing.Point(183, 175);
-            this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(35, 15);
-            this.label23.TabIndex = 34;
-            this.label23.Text = "N / A";
+            this.labWither1TechName.AutoSize = true;
+            this.labWither1TechName.Location = new System.Drawing.Point(183, 175);
+            this.labWither1TechName.Name = "labWither1TechName";
+            this.labWither1TechName.Size = new System.Drawing.Size(35, 15);
+            this.labWither1TechName.TabIndex = 34;
+            this.labWither1TechName.Text = "N / A";
             // 
             // label24
             // 
@@ -408,59 +408,59 @@
             this.label24.TabIndex = 35;
             this.label24.Text = "Tech Name";
             // 
-            // label25
+            // labHeavy2TechName
             // 
-            this.label25.AutoSize = true;
-            this.label25.Location = new System.Drawing.Point(403, 30);
-            this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(35, 15);
-            this.label25.TabIndex = 36;
-            this.label25.Text = "N / A";
+            this.labHeavy2TechName.AutoSize = true;
+            this.labHeavy2TechName.Location = new System.Drawing.Point(403, 30);
+            this.labHeavy2TechName.Name = "labHeavy2TechName";
+            this.labHeavy2TechName.Size = new System.Drawing.Size(35, 15);
+            this.labHeavy2TechName.TabIndex = 36;
+            this.labHeavy2TechName.Text = "N / A";
             // 
-            // label26
+            // labSpecial1TechName
             // 
-            this.label26.AutoSize = true;
-            this.label26.Location = new System.Drawing.Point(403, 59);
-            this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(35, 15);
-            this.label26.TabIndex = 37;
-            this.label26.Text = "N / A";
+            this.labSpecial1TechName.AutoSize = true;
+            this.labSpecial1TechName.Location = new System.Drawing.Point(403, 59);
+            this.labSpecial1TechName.Name = "labSpecial1TechName";
+            this.labSpecial1TechName.Size = new System.Drawing.Size(35, 15);
+            this.labSpecial1TechName.TabIndex = 37;
+            this.labSpecial1TechName.Text = "N / A";
             // 
-            // label27
+            // labSpecial2TechName
             // 
-            this.label27.AutoSize = true;
-            this.label27.Location = new System.Drawing.Point(403, 88);
-            this.label27.Name = "label27";
-            this.label27.Size = new System.Drawing.Size(35, 15);
-            this.label27.TabIndex = 38;
-            this.label27.Text = "N / A";
+            this.labSpecial2TechName.AutoSize = true;
+            this.labSpecial2TechName.Location = new System.Drawing.Point(403, 88);
+            this.labSpecial2TechName.Name = "labSpecial2TechName";
+            this.labSpecial2TechName.Size = new System.Drawing.Size(35, 15);
+            this.labSpecial2TechName.TabIndex = 38;
+            this.labSpecial2TechName.Text = "N / A";
             // 
-            // label28
+            // labHit2TechName
             // 
-            this.label28.AutoSize = true;
-            this.label28.Location = new System.Drawing.Point(403, 117);
-            this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(35, 15);
-            this.label28.TabIndex = 39;
-            this.label28.Text = "N / A";
+            this.labHit2TechName.AutoSize = true;
+            this.labHit2TechName.Location = new System.Drawing.Point(403, 117);
+            this.labHit2TechName.Name = "labHit2TechName";
+            this.labHit2TechName.Size = new System.Drawing.Size(35, 15);
+            this.labHit2TechName.TabIndex = 39;
+            this.labHit2TechName.Text = "N / A";
             // 
-            // label29
+            // labRanged2TechName
             // 
-            this.label29.AutoSize = true;
-            this.label29.Location = new System.Drawing.Point(403, 146);
-            this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(35, 15);
-            this.label29.TabIndex = 40;
-            this.label29.Text = "N / A";
+            this.labRanged2TechName.AutoSize = true;
+            this.labRanged2TechName.Location = new System.Drawing.Point(403, 146);
+            this.labRanged2TechName.Name = "labRanged2TechName";
+            this.labRanged2TechName.Size = new System.Drawing.Size(35, 15);
+            this.labRanged2TechName.TabIndex = 40;
+            this.labRanged2TechName.Text = "N / A";
             // 
-            // label30
+            // labWither2TechName
             // 
-            this.label30.AutoSize = true;
-            this.label30.Location = new System.Drawing.Point(403, 175);
-            this.label30.Name = "label30";
-            this.label30.Size = new System.Drawing.Size(35, 15);
-            this.label30.TabIndex = 41;
-            this.label30.Text = "N / A";
+            this.labWither2TechName.AutoSize = true;
+            this.labWither2TechName.Location = new System.Drawing.Point(403, 175);
+            this.labWither2TechName.Name = "labWither2TechName";
+            this.labWither2TechName.Size = new System.Drawing.Size(35, 15);
+            this.labWither2TechName.TabIndex = 41;
+            this.labWither2TechName.Text = "N / A";
             // 
             // label31
             // 
@@ -609,19 +609,19 @@
             this.Controls.Add(this.label33);
             this.Controls.Add(this.label32);
             this.Controls.Add(this.label31);
-            this.Controls.Add(this.label30);
-            this.Controls.Add(this.label29);
-            this.Controls.Add(this.label28);
-            this.Controls.Add(this.label27);
-            this.Controls.Add(this.label26);
-            this.Controls.Add(this.label25);
+            this.Controls.Add(this.labWither2TechName);
+            this.Controls.Add(this.labRanged2TechName);
+            this.Controls.Add(this.labHit2TechName);
+            this.Controls.Add(this.labSpecial2TechName);
+            this.Controls.Add(this.labSpecial1TechName);
+            this.Controls.Add(this.labHeavy2TechName);
             this.Controls.Add(this.label24);
-            this.Controls.Add(this.label23);
-            this.Controls.Add(this.label22);
-            this.Controls.Add(this.label21);
+            this.Controls.Add(this.labWither1TechName);
+            this.Controls.Add(this.labRanged1TechName);
+            this.Controls.Add(this.labHit1TechName);
             this.Controls.Add(this.label20);
             this.Controls.Add(this.label19);
-            this.Controls.Add(this.label18);
+            this.Controls.Add(this.labHeavy1TechName);
             this.Controls.Add(this.label17);
             this.Controls.Add(this.label16);
             this.Controls.Add(this.label15);
@@ -650,7 +650,7 @@
             this.Controls.Add(this.tbSalem);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.tbAltaVista1);
-            this.Controls.Add(this.label1);
+            this.Controls.Add(this.labAltaVista);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.Name = "TrainingCalculator";
@@ -664,7 +664,7 @@
 
     #endregion
 
-        private Label label1;
+        private Label labAltaVista;
         private TextBox tbAltaVista1;
         private TextBox tbSalem;
         private Label label2;
@@ -693,19 +693,19 @@
         private Label label15;
         private Label label16;
         private Label label17;
-        private Label label18;
+        private Label labHeavy1TechName;
         private Label label19;
         private Label label20;
-        private Label label21;
-        private Label label22;
-        private Label label23;
+        private Label labHit1TechName;
+        private Label labRanged1TechName;
+        private Label labWither1TechName;
         private Label label24;
-        private Label label25;
-        private Label label26;
-        private Label label27;
-        private Label label28;
-        private Label label29;
-        private Label label30;
+        private Label labHeavy2TechName;
+        private Label labSpecial1TechName;
+        private Label labSpecial2TechName;
+        private Label labHit2TechName;
+        private Label labRanged2TechName;
+        private Label labWither2TechName;
         private Label label31;
         private Label label32;
         private Label label33;

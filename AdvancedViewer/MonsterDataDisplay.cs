@@ -58,19 +58,19 @@ namespace AdvancedViewer
         private void InitializeMyControlCollection()
         {
             // this list helps us move around these controls a lot easier
-            moveTheseControls.Add(this.label7);
+            moveTheseControls.Add(this.labMonSpoil);
             moveTheseControls.Add(this.tbMonSpoil);
-            moveTheseControls.Add(this.label8);
+            moveTheseControls.Add(this.labMonFear);
             moveTheseControls.Add(this.tbMonFear);
-            moveTheseControls.Add(this.label9);
+            moveTheseControls.Add(this.labMonLoyal);
             moveTheseControls.Add(this.tbMonLoyal);
-            moveTheseControls.Add(this.label10);
+            moveTheseControls.Add(this.labMonStress);
             moveTheseControls.Add(this.tbMonStress);
-            moveTheseControls.Add(this.label11);
+            moveTheseControls.Add(this.labMonFatig);
             moveTheseControls.Add(this.tbMonFatig);
-            moveTheseControls.Add(this.label12);
+            moveTheseControls.Add(this.labMonLifeInd);
             moveTheseControls.Add(this.tbMonLifeInd);
-            moveTheseControls.Add(this.label20);
+            moveTheseControls.Add(this.labMonLifeSpan);
             moveTheseControls.Add(this.tbMonLifeSpan);
         }
 
@@ -110,7 +110,7 @@ namespace AdvancedViewer
 
             // info tooltips
             tooltip = "= Will Rate";
-            tips.SetToolTip(label25, tooltip);
+            tips.SetToolTip(labMonGutsRate, tooltip);
             tips.SetToolTip(tbMonGutsRate, tooltip);
             tooltip = "LI chart: " + "\n" +     // change this if CalculateLifeIndex() changes
                       "LI = 0 - 3:    0 weeks" + "\n" +
@@ -120,23 +120,23 @@ namespace AdvancedViewer
                       "LI = 10 - 11: -4 weeks" + "\n" +
                       "LI = 12 - 13: -5 weeks" + "\n" +
                       "LI = 14 - 15: -6 weeks";
-            tips.SetToolTip(label12, tooltip);
+            tips.SetToolTip(labMonLifeInd, tooltip);
             tips.SetToolTip(tbMonLifeInd, tooltip);
 
             // todo tooltips
             tooltip = "TODO";
-            tips.SetToolTip(label14, tooltip);
+            tips.SetToolTip(labMonGains, tooltip);
             tips.SetToolTip(tbMonLifGain, tooltip);
             tips.SetToolTip(tbMonPowGain, tooltip);
             tips.SetToolTip(tbMonDefGain, tooltip);
             tips.SetToolTip(tbMonSkiGain, tooltip);
             tips.SetToolTip(tbMonSpdGain, tooltip);
             tips.SetToolTip(tbMonIntGain, tooltip);
-            tips.SetToolTip(label17, tooltip);
+            tips.SetToolTip(labMonName, tooltip);
             tips.SetToolTip(tbMonName, tooltip);
-            tips.SetToolTip(label22, tooltip);
+            tips.SetToolTip(labPlaName, tooltip);
             tips.SetToolTip(tbPlaName, tooltip);
-            tips.SetToolTip(label26, tooltip);
+            tips.SetToolTip(labMonFame, tooltip);
             tips.SetToolTip(tbMonFame, tooltip);
 
             // show the tooltips even while the window isn't the active one, such as while playing
