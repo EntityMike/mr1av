@@ -1,5 +1,3 @@
-using Octokit; // for GitHub version checking
-
 namespace AdvancedViewer
 {
     internal partial class MonsterDataDisplay : Form
@@ -9,7 +7,6 @@ namespace AdvancedViewer
         // form controls
         System.Windows.Forms.Timer processScanTimer;
         System.Windows.Forms.Timer updateTimer;
-        System.Windows.Forms.Timer versionWarningBlinkTimer;
         ToolTip tips;
         List<Control> moveTheseControls = new List<Control>();
 
@@ -54,10 +51,6 @@ namespace AdvancedViewer
             updateTimer.Interval = 250; // 250ms ; not as often but fast enough to show "instantly"
             updateTimer.Tick += new EventHandler(updateTimer_Tick);
 
-            versionWarningBlinkTimer = new System.Windows.Forms.Timer();
-            versionWarningBlinkTimer.Interval = 1000; // 1s
-            versionWarningBlinkTimer.Tick += new EventHandler(versionWarningBlinkTimer_Tick);
-
             processScanTimer.Start();
         }
 
@@ -79,35 +72,6 @@ namespace AdvancedViewer
             moveTheseControls.Add(this.tbMonLifeInd);
             moveTheseControls.Add(this.label20);
             moveTheseControls.Add(this.tbMonLifeSpan);
-        }
-
-        // Pillaged from MR2AV (Thanks Lexichu)
-        private async Task CheckGitHubNewerVersion()
-        {
-            // Get all releases from GitHub
-            // Source: https://octokitnet.readthedocs.io/en/latest/getting-started/
-            GitHubClient client = new GitHubClient(new ProductHeaderValue("mr1av"));
-            IReadOnlyList<Release> releases = await client.Repository.Release.GetAll("EntityMike", "mr1av");
-
-            // Setup the versions
-            Version latestGitHubVersion = new Version(releases[0].TagName);
-            Version localVersion = ToolDetails.Version;
-
-            // Compare the Versions
-            // Source: https://stackoverflow.com/questions/7568147/compare-version-numbers-without-using-split-function
-            int versionComparison = localVersion.CompareTo(latestGitHubVersion);
-            
-            if (versionComparison < 0) // verison outdated; new version available
-            {
-                pbWarningIcon.Visible = true;
-                versionWarningBlinkTimer.Start();
-            }
-            else if (versionComparison > 0) // how are you on a newer version? (maybe a dev?)
-            {}
-            else // version is current
-            {
-                pbWarningIcon.Visible = false;
-            }
         }
 
         private void BlankAllData()
@@ -175,9 +139,7 @@ namespace AdvancedViewer
             tips.SetToolTip(label26, tooltip);
             tips.SetToolTip(tbMonFame, tooltip);
 
-            // version tooltip
-            tooltip = "New version available! Click here!";
-            tips.SetToolTip(pbWarningIcon, tooltip);
+            // show the tooltips even while the window isn't the active one, such as while playing
             tips.ShowAlways = true;
 
             // TODO: add tips for other terms as needed
@@ -188,19 +150,28 @@ namespace AdvancedViewer
             // the timer's first tick is a second away, so look now in case the game is already running
             processScanTimer_Tick(this, EventArgs.Empty);
 
-            Task verisonCheck = CheckGitHubNewerVersion();
-
-            // TODO: perform any other boot checks here
-
-            try
+            // Once per start. The window works at once, and the notice shows only when the
+            // answer comes, so a slow or missing answer changes nothing. Task.Run keeps the
+            // request's setup, such as finding a proxy, off the UI thread too. Whatever the check
+            // doesn't expect isn't caught here, so it surfaces in WinForms' error dialog.
+            Version? newer = await Task.Run(() => UpdateCheck.FindNewerReleaseAsync(ToolDetails.Version));
+            if (newer == null || IsDisposed)
             {
-                await verisonCheck;
+                return;
             }
-            catch // catch everything
-            {
-                // since we can't verify the version, ignore the icon
-                pbWarningIcon.Visible = false;
-            }
+
+            // The whole text is the link: a bigger target, with nothing in it that reads as plain
+            // text. It sits in space that's empty whether the embedded training panel is shown or
+            // hidden, so it never moves and the window keeps its size.
+            lnkUpdateNotice.Text = "Version " + newer + " is out: download";
+            lnkUpdateNotice.LinkArea = new LinkArea(0, lnkUpdateNotice.Text.Length);
+            lnkUpdateNotice.Visible = true;
+        }
+
+        // The notice stays after a click, in case the player closes the page before downloading.
+        private void lnkUpdateNotice_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            WebLink.Open(UpdateCheck.LatestReleasePageUrl);
         }
 
         private void processScanTimer_Tick(object? sender, EventArgs e)
@@ -298,29 +269,6 @@ namespace AdvancedViewer
                 _tCalc.FormClosing += trainingCalcFormClose;
                 _tCalc.Show();
             }
-        }
-
-        private void versionWarningBlinkTimer_Tick(object? sender, EventArgs e)
-        {
-            if (pbWarningIcon.BackColor == SystemColors.Control)
-            {
-                pbWarningIcon.BackColor = Color.OrangeRed;
-            }
-            else // == Color.OrangeRed
-            {
-                pbWarningIcon.BackColor = SystemColors.Control;
-            }
-        }
-
-        private void pbWarningIcon_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show(@"You are currently on an outdated build of MR1AV.
-                              Please visit https://github.com/EntityMike/mr1av/releases/",
-                             "MR1AV Version Notice", 
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-            versionWarningBlinkTimer.Stop();
-            pbWarningIcon.BackColor = SystemColors.Control;
         }
 
         private void butAbout_Click(object sender, EventArgs e)

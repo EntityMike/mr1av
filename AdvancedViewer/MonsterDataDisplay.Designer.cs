@@ -87,7 +87,7 @@
             this.label26 = new System.Windows.Forms.Label();
             this.tbMonFame = new System.Windows.Forms.TextBox();
             this.labMonStatTotal = new System.Windows.Forms.Label();
-            this.pbWarningIcon = new System.Windows.Forms.PictureBox();
+            this.lnkUpdateNotice = new System.Windows.Forms.LinkLabel();
             this.butAbout = new System.Windows.Forms.Button();
             this.butTraining = new System.Windows.Forms.Button();
             this.cbEmbedTraining = new System.Windows.Forms.CheckBox();
@@ -113,7 +113,6 @@
             this.tbTonga1 = new System.Windows.Forms.TextBox();
             this.label35 = new System.Windows.Forms.Label();
             this.label34 = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.pbWarningIcon)).BeginInit();
             this.gbEmbeddedTraining.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -678,18 +677,15 @@
             this.labMonStatTotal.TabIndex = 60;
             this.labMonStatTotal.Text = "---";
             // 
-            // pbWarningIcon
-            // 
-            this.pbWarningIcon.Image = global::AdvancedViewer.Properties.Resources.WarningIcon;
-            this.pbWarningIcon.ImageLocation = "";
-            this.pbWarningIcon.Location = new System.Drawing.Point(547, 31);
-            this.pbWarningIcon.Name = "pbWarningIcon";
-            this.pbWarningIcon.Size = new System.Drawing.Size(45, 47);
-            this.pbWarningIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbWarningIcon.TabIndex = 61;
-            this.pbWarningIcon.TabStop = false;
-            this.pbWarningIcon.Visible = false;
-            this.pbWarningIcon.Click += new System.EventHandler(this.pbWarningIcon_Click);
+            // lnkUpdateNotice
+            //
+            this.lnkUpdateNotice.Location = new System.Drawing.Point(356, 266);
+            this.lnkUpdateNotice.Name = "lnkUpdateNotice";
+            this.lnkUpdateNotice.Size = new System.Drawing.Size(236, 23);
+            this.lnkUpdateNotice.TabIndex = 61;
+            this.lnkUpdateNotice.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lnkUpdateNotice.Visible = false;
+            this.lnkUpdateNotice.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkUpdateNotice_LinkClicked);
             // 
             // butAbout
             // 
@@ -944,7 +940,7 @@
             this.Controls.Add(this.cbEmbedTraining);
             this.Controls.Add(this.butTraining);
             this.Controls.Add(this.butAbout);
-            this.Controls.Add(this.pbWarningIcon);
+            this.Controls.Add(this.lnkUpdateNotice);
             this.Controls.Add(this.labMonStatTotal);
             this.Controls.Add(this.label26);
             this.Controls.Add(this.tbMonFame);
@@ -1008,7 +1004,6 @@
             this.MaximizeBox = false;
             this.Name = "MonsterDataDisplay";
             this.Load += new System.EventHandler(this.MonsterDataDisplay_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.pbWarningIcon)).EndInit();
             this.gbEmbeddedTraining.ResumeLayout(false);
             this.gbEmbeddedTraining.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
@@ -1078,7 +1073,7 @@
         private Label label26;
         private TextBox tbMonFame;
         private Label labMonStatTotal;
-        private PictureBox pbWarningIcon;
+        private LinkLabel lnkUpdateNotice;
         private Button butAbout;
         private Button butTraining;
         private CheckBox cbEmbedTraining;

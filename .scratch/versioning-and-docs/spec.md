@@ -55,9 +55,10 @@ Rewrite the README for players, move the version history to a changelog, and wri
 ADR 0002 records why it reads GitHub's latest release, and why tags are plain versions.
 
 - **`UpdateCheck`,** a static class, sends one `HttpClient` GET to `/releases/latest` at startup, with a `User-Agent` header, which GitHub requires, and a 10-second timeout. It runs off the UI thread, so a slow network can't hold up the window.
-- **`System.Text.Json` reads the tag.** It's part of .NET, so it's no new dependency. The Octokit package is removed.
+- **A regex reads the tag.** The Octokit package is removed.
+  - Rejected: **`System.Text.Json`.** It's part of .NET, so it would be no new dependency, but one field doesn't need a JSON reader. It would also need a data class, and a catch for an answer it can't read.
 - **`NewerRelease(tag, running)` decides,** as a pure function: it returns the tag as a three-part version if it's newer than the running one, and null if it isn't, or isn't a version. Both are cut to three parts first, since `Version` counts 1.4.0 as older than 1.4.0.0.
-- **Only the expected failures count as "no newer release":** GitHub can't be reached or answers with an error, the request times out, or the answer isn't readable JSON. Anything else surfaces in WinForms' error dialog.
+- **Only the expected failures count as "no newer release":** GitHub can't be reached or answers with an error, or the request times out. An answer with no tag in it reads as no tag. Anything else surfaces in WinForms' error dialog.
   - Rejected: **catching everything.** A bug in the check would look the same as being up to date, so nobody would find it.
 
 ### The update notice
