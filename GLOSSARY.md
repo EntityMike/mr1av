@@ -24,6 +24,18 @@ _Avoid_: Monster type, species, race
 A move a monster uses in battle. Which techs a monster can learn depends on its main breed.
 _Avoid_: Skill (that's one of the monster's stats), attack, move
 
+**Training**:
+A trip to a location (Alta Vista, Salem, Reno, Tonga, Hartville, or Barees) where a monster can learn a tech. The weekly drills are **Work**, not training.
+_Avoid_: Errantry (the Monster Rancher 2 term)
+
+**Training requirement threshold**:
+The total that a monster's location stat, spoil, fear, and a random number from 0 to 99 must reach for it to learn a tech on a training: 250 for a level 1 tech, 500 for a level 2 or special tech.
+_Avoid_: Minimum, requirement (alone)
+
+**Tech chance**:
+The chance, as a percentage, that the active monster learns a given tech on a training, worked out from its training requirement threshold.
+_Avoid_: Odds, percentage (alone), training percentage
+
 ## The viewer
 
 **Embedded training panel**:
