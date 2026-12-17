@@ -1,6 +1,6 @@
 # 04: Open the Training Calculator where it fits on screen
 
-Status: ready-for-agent
+Status: resolved
 
 Blocked by: 01
 
@@ -24,14 +24,25 @@ This is kept only if the repo owner likes it on review. Keep it to one commit th
 
 ## Acceptance criteria
 
-- [ ] The change is one commit, and it changes nothing about the Training Calculator except where it opens.
-- [ ] `dotnet build` shows no warnings, and `dotnet test` passes with the new tests.
-- [ ] By hand: with the main window near the bottom of the screen, the Training Calculator opens just above it.
-- [ ] By hand: with the main window near the top, it opens just below, as before.
-- [ ] The repo owner has reviewed it and decided to keep it or drop it, recorded in the Comments.
+- [x] The change is one commit, and it changes nothing about the Training Calculator except where it opens.
+- [x] `dotnet build` shows no warnings, and `dotnet test` passes with the new tests.
+- [x] By hand: with the main window near the bottom of the screen, the Training Calculator opens just above it.
+- [x] By hand: with the main window near the top, it opens just below, as before.
+- [x] The repo owner has reviewed it and decided to keep it or drop it, recorded in the Comments.
 
 ## User stories covered
 
 8
 
 ## Comments
+
+### Checks (2026-12-17)
+
+- `dotnet build` shows 0 warnings, and `dotnet test` runs 185 tests, all passing, including the placement function's three cases.
+- The change is one commit, and it changes the Training Calculator only in where it opens. The only other change is the glossary's Training Calculator entry, which now says it opens just below the main window when there's room.
+- **By hand, by the repo owner:** with the main window near the bottom of the screen, the Training Calculator opened just above it. With the main window near the top, it opened just below, as before.
+
+### Decision (2026-12-17)
+
+- **Kept,** at the repo owner's review.
+- **No allowance for screens with different display scalings.** When the Training Calculator opens on a screen whose scaling differs from the primary screen's, Windows rescales it after placing it, so it can land slightly off. The repo owner accepted this, since the window opens fully on one screen in most setups. A code comment notes it.

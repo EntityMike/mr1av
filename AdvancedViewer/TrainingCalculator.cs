@@ -3,7 +3,7 @@
     internal partial class TrainingCalculator : Form
     {
         // The icon comes in from outside, so the viewer embeds only one copy of it.
-        public TrainingCalculator(Point startHere, Icon? icon)
+        public TrainingCalculator(Rectangle mainWindow, Rectangle workingArea, Icon? icon)
         {
             InitializeComponent();
 
@@ -12,13 +12,40 @@
             // this prevents the tbAltaVista1 control from being selected on startup
             this.ActiveControl = labAltaVista;
 
-            // Start this window at the bottom of the original viewer
+            // Size already includes the font scaling InitializeComponent applies. On a screen
+            // whose DPI differs from the primary screen's, Windows rescales the window once
+            // it's shown, so there the placement can be a little off.
             this.StartPosition = FormStartPosition.Manual;
-            this.Location = startHere;
+            this.Location = OpeningLocation(mainWindow, Size, workingArea);
 
             // An empty monster's fields are all null, so it shows "---" everywhere until
             // the main window's first update.
             UpdateActiveMonster(new ActiveMonsterData());
+        }
+
+        // Where the window opens, so that a main window low on the screen doesn't push it off
+        // the bottom: just below the main window if it fits within the working area (the
+        // screen minus the taskbar), otherwise just above it, otherwise as far down as it fits.
+        // Its left edge lines up with the main window's.
+        internal static Point OpeningLocation(Rectangle mainWindow, Size calculatorSize, Rectangle workingArea)
+        {
+            int below = mainWindow.Bottom;
+            int above = mainWindow.Top - calculatorSize.Height;
+
+            int top;
+            if (below + calculatorSize.Height <= workingArea.Bottom)
+            {
+                top = below;
+            }
+            else if (above >= workingArea.Top)
+            {
+                top = above;
+            }
+            else
+            {
+                top = workingArea.Bottom - calculatorSize.Height;
+            }
+            return new Point(mainWindow.Left, top);
         }
 
         // Redraws the window at once.

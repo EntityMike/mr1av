@@ -231,9 +231,7 @@ namespace AdvancedViewer
         {
             if (_tCalc == null)
             {
-                // TODO: We CAN make this more complicated if we want, and take into account the display size
-                // to make sure it does not appear off-screen if this window is too far down ... but meh?
-                _tCalc = new TrainingCalculator(new Point(this.Location.X, (this.Location.Y + this.Height)), Icon);
+                _tCalc = new TrainingCalculator(Bounds, Screen.FromControl(this).WorkingArea, Icon);
                 _tCalc.FormClosing += trainingCalcFormClose;
                 _tCalc.Show();
             }

@@ -47,7 +47,7 @@ The training section inside the main window, which the player shows or hides wit
 _Avoid_: Embedded training (without "panel"), training box
 
 **Training Calculator**:
-The separate window that the Training button opens, just below the main window.
+The separate window that the Training button opens, just below the main window when there's room.
 _Avoid_: Popout, training popup, training window
 
 **Update notice**:
