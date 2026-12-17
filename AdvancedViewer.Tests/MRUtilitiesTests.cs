@@ -152,10 +152,10 @@ namespace AdvancedViewer.Tests
         [DataRow(0x0A)]   // 0x0A to 0x0F read as no month: their hex has a letter
         [DataRow(0x0F)]
         [DataRow(0x13)]
-        public void GameDate_is_question_marks_for_a_month_it_does_not_know(int month)
+        public void GameDate_month_is_question_marks_when_it_is_not_a_month(int month)
         {
-            // The whole date, week included, becomes "???".
-            Assert.AreEqual("???", MRUtilities.FormatGameDate(2, month, 0x10, 0x00));
+            // Only the month becomes "???": the week and year still show.
+            Assert.AreEqual("2w ??? 1000", MRUtilities.FormatGameDate(2, month, 0x10, 0x00));
         }
 
         [TestMethod]
@@ -215,19 +215,19 @@ namespace AdvancedViewer.Tests
         [DataRow(0, 20, "Dino / (Special)")]   // sub breeds 20–22 are the game's special ones
         [DataRow(0, 21, "Dino / (Special)")]
         [DataRow(0, 22, "Dino / (Special)")]
-        [DataRow(20, 0, "Special1 / Dino")]    // only the sub breed gets "(Special)"
-        [DataRow(22, 22, "Special3 / (Special)")]
         public void Breed_is_main_slash_sub(int main, int sub, string expected)
         {
             Assert.AreEqual(expected, MRUtilities.FormatBreed(main, sub));
         }
 
-        // ---------- breed and tech names outside 0–22 ----------
+        // ---------- breed values the game never has ----------
 
-        // A breed value with no entry in the lookups' tables gives a placeholder, never an
-        // exception.
+        // A main breed outside 0–19 (the special breeds 20–22 are only ever sub breeds), or
+        // a sub breed outside 0–22, gives "???", never an exception.
 
         [TestMethod]
+        [DataRow(20, 0, "??? / Dino")]   // a special breed as the main breed
+        [DataRow(22, 22, "??? / (Special)")]
         [DataRow(-1, 0, "??? / Dino")]
         [DataRow(23, 0, "??? / Dino")]
         [DataRow(255, 0, "??? / Dino")]
@@ -235,7 +235,7 @@ namespace AdvancedViewer.Tests
         [DataRow(0, 23, "Dino / ???")]
         [DataRow(0, 255, "Dino / ???")]
         [DataRow(255, 255, "??? / ???")]
-        public void Breed_is_three_question_marks_for_a_side_outside_0_to_22(int main, int sub, string expected)
+        public void Breed_is_three_question_marks_for_a_side_the_game_never_has(int main, int sub, string expected)
         {
             Assert.AreEqual(expected, MRUtilities.FormatBreed(main, sub));
         }
@@ -253,16 +253,16 @@ namespace AdvancedViewer.Tests
         [DataRow(-1)]
         [DataRow(23)]
         [DataRow(255)]
-        public void Breed_name_is_two_question_marks_for_a_sub_breed_outside_0_to_22(int sub)
+        public void Breed_name_is_three_question_marks_for_a_sub_breed_outside_0_to_22(int sub)
         {
-            Assert.AreEqual("??", MRUtilities.FormatBreedName(0, sub));
+            Assert.AreEqual("???", MRUtilities.FormatBreedName(0, sub));
         }
 
         [TestMethod]
         [DataRow(-1)]
         [DataRow(23)]
         [DataRow(255)]
-        public void Tech_names_are_not_applicable_for_a_main_breed_outside_0_to_22(int main)
+        public void Tech_names_are_three_question_marks_for_a_main_breed_outside_0_to_22(int main)
         {
             Func<int?, string>[] techLookups =
             [
@@ -275,7 +275,7 @@ namespace AdvancedViewer.Tests
 
             foreach (Func<int?, string> lookup in techLookups)
             {
-                Assert.AreEqual("N / A", lookup(main));
+                Assert.AreEqual("???", lookup(main));
             }
         }
 

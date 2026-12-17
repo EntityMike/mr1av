@@ -180,9 +180,12 @@
                 return NoValue;
             }
 
-            // A value with no Breed, such as from a bad read, shows "???" rather than a
-            // bare number.
-            string mainName = Enum.IsDefined((Breed)mainValue) ? ((Breed)mainValue).ToString() : "???";
+            // A value the game never has on that side shows "???" rather than a bare
+            // number or an enum name: for the main breed that includes the special breeds,
+            // which the game uses only as sub breeds.
+            string mainName = Enum.IsDefined((Breed)mainValue) && mainValue < (int)Breed.Special1
+                ? ((Breed)mainValue).ToString()
+                : "???";
 
             // Sub breeds 20–22 are each main breed's three special ones. The game has no
             // family name for them, so the field says what they are, in parentheses so it
@@ -211,6 +214,7 @@
             // if month = 9 ==> 9 = 0x09 so month is Sep.
             // if month = 16 ==> 16 = 0x10 so month is Oct.
             // Notice that for month we are skipping decimal 10 - 15 since we see it as hex.
+            // A month it doesn't know shows as "???", and the week and year still show.
             string monthFormatted;
 
             switch (monthValue)
@@ -227,7 +231,7 @@
                 case 0x10: monthFormatted = "Oct "; break;
                 case 0x11: monthFormatted = "Nov "; break;
                 case 0x12: monthFormatted = "Dec "; break;
-                default: return "???";
+                default: monthFormatted = "??? "; break;
             }
 
             // if the user is able to go past the year 9999 (is that possible?), this will break;
@@ -299,7 +303,7 @@
         //   Hit1     Hit2     Heavy1   Heavy2    Wither1
         //   Wither2  Ranged1  Ranged2  Special1  Special2
         // (P) marks a POW tech and (I) an INT one. The special breeds, Breed.Special1 to
-        // Breed.Special3, have placeholder rows: the game uses them only as sub breeds.
+        // Breed.Special3, have no rows, since the game uses them only as sub breeds.
         //
         // The names are spelled as the game's own English text spells them, except where
         // a comment on the row says otherwise.
@@ -389,21 +393,10 @@
                 "Sword (P)",         "Steady Sword (P)", "Saw (P)",          "Spring Saw (P)",   "Feeler (P)",
                 "Feeler Stun (I)",   "Beam (I)",         "Throw (P)",        "Lizard (P)",       "Discus Throw (P)",
             ],
-            [   // Special1
-                "??? SPECIAL1 ???",  "??? SPECIAL1 ???", "??? SPECIAL1 ???", "??? SPECIAL1 ???", "??? SPECIAL1 ???",
-                "??? SPECIAL1 ???",  "??? SPECIAL1 ???", "??? SPECIAL1 ???", "??? SPECIAL1 ???", "??? SPECIAL1 ???",
-            ],
-            [   // Special2
-                "??? SPECIAL2 ???",  "??? SPECIAL2 ???", "??? SPECIAL2 ???", "??? SPECIAL2 ???", "??? SPECIAL2 ???",
-                "??? SPECIAL2 ???",  "??? SPECIAL2 ???", "??? SPECIAL2 ???", "??? SPECIAL2 ???", "??? SPECIAL2 ???",
-            ],
-            [   // Special3
-                "??? SPECIAL3 ???",  "??? SPECIAL3 ???", "??? SPECIAL3 ???", "??? SPECIAL3 ???", "??? SPECIAL3 ???",
-                "??? SPECIAL3 ???",  "??? SPECIAL3 ???", "??? SPECIAL3 ???", "??? SPECIAL3 ???", "??? SPECIAL3 ???",
-            ],
         ];
 
-        // A main breed with no row, such as -1, has no techs to name.
+        // A main breed with no row, such as -1 or a special breed, is one the game never
+        // has, so its techs are unknown.
         private static string TechName(int? main, TechSlot slot)
         {
             if (main is not int mainValue)
@@ -413,7 +406,7 @@
 
             if (mainValue < 0 || mainValue >= TechNames.Length)
             {
-                return "N / A";
+                return "???";
             }
 
             return TechNames[mainValue][(int)slot];
@@ -436,7 +429,7 @@
         //   Suezo   Hare    Gali    Monol   Naga    Plant
         //   Dragon  Magic   Henger  Nya     Ape     Ghost
         //   Doodle  Disk    Special1  Special2  Special3
-        // "??" marks a main and sub breed pair the game doesn't have. The special breeds
+        // "???" marks a main and sub breed pair the game doesn't have. The special breeds
         // (Special1–Special3) have no rows, since the game uses them only as sub breeds.
         //
         // The names are spelled as the game's own English text spells them, with one
@@ -449,130 +442,131 @@
             [   // Dino
                 "Dino",      "Anki",       "Lidee",         "Tyrantino",    "Shel",               "Slash",
                 "Mustard",   "Spot",       "Goldy",         "Black Rex",    "Grape",              "Aloha",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Geisha",        "Gallop",       "Smiley",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Geisha",        "Gallop",       "Smiley",
             ],
             [   // Golem
                 "Verde",     "Golem",      "Ice Man",       "Dean",         "Magna",              "Poseidon",
                 "Titan",     "Maigon",     "Amenho",        "Shadow",       "Marble",             "Echo",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Bikini",        "Mt. Tecmo",    "Bikini (Red)",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Bikini",        "Mt. Tecmo",    "Bikini (Red)",
             ],
             [   // Tiger
                 "Dento",     "Toto",       "Tiger",         "Deton",        "Yakuto",             "Frost",
                 "Mono Eye",  "Rover",      "Ballon",        "Velvet",       "Cabalos",            "Leafy",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Gray Wolf",     "White Hound",  "Gold Wolf",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Gray Wolf",     "White Hound",  "Gold Wolf",
             ],
             [   // Pixie
                 "Dixie",     "Vixen",      "Mint",          "Pixie",        "Radar",              "Nymph",
                 "Vanity",    "Mopsy",      "Angel",         "Prism",        "Allure",             "Serene",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Bunny",         "Platinum",     "Eve",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Bunny",         "Platinum",     "Eve",
             ],
             [   // Worm
                 "Gecko",     "Rock Worm",  "Drill",         "Red Worm",     "Worm",               "Tubby",
                 "Eye Guy",   "Karone",     "Mask Worm",     "Pull Worm",    "Wing Worm",          "Rainbow",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Tank",          "Express Worm", "Express Worm (Red)",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Tank",          "Express Worm", "Express Worm (Red)",
             ],
             [   // Jell
                 "Scales",    "Fencer",     "Icy",           "Pink Jam",     "Jello",              "Jell",
                 "Jupiter",   "Clay",       "Gil",           "Lava",         "Papad",              "Kelp",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Stripe",        "Sam",          "Stripe (Red)",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Stripe",        "Sam",          "Stripe (Red)",
             ],
             [   // Suezo
                 "Melon",     "Rocky",      "Horn",          "Pink Eye",     "Fly Eye",            "Toothy",
                 "Suezo",     "Woody",      "Orion",         "Bloodshot",    "Noro",               "Ray",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Looker",        "Planet",       "Beamer",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Looker",        "Planet",       "Beamer",
             ],
             [   // Hare
                 "Scaler",    "Stoner",     "Pulsar",        "Buster",       "Groucho",            "Blue Fur",
                 "Cross Eye", "Hare",       "Prince",        "Evil Hare",    "Amethyst",           "Good Guy",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Sleeves",       "Santa",        "Sleeves (Black)",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Sleeves",       "Santa",        "Sleeves (Black)",
             ],
             [   // Gali
                 "Lexus",     "Warrior",    "Sapphire",      "Pixel",        "Style",              "Aqua",
                 "Omen",      "Galion",     "Gali",          "Gara",         "Shon Mask",          "Color",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Gamer",         "Kuma",         "Milky Way",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Gamer",         "Kuma",         "Milky Way",
             ],
             // Monol / Special3 isn't in the game's monster table, but the game has an
             // encyclopedia entry and a set of techs for it, so the viewer names it.
             [   // Monol
                 "Jura Wall", "Obelisk",    "Sponge",        "Ropa",         "Sobo",               "Ice Candy",
                 "Sandy",     "Groomy",     "Messiah",       "Monol",        "Asfar",              "New Leaf",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Two Tone",      "Sky",          "Scribble",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Two Tone",      "Sky",          "Scribble",
             ],
             [   // Naga
                 "Stinger",   "Trident",    "Striker",       "Liper",        "Gaia",               "Cutter",
                 "Cyclops",   "Edgy",       "Bazula",        "Boxer",        "Naga",               "Jungler",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Cari",          "Anguish",      "Anguish (Gold)",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Cari",          "Anguish",      "Anguish (Gold)",
             ],
             [   // Plant
                 "Shrub",     "Rock Bush",  "Iris",          "Allergan",     "Usaba",              "Obor",
                 "Hince",     "Spinner",    "Regal",         "Ash",          "Bad Seed",           "Plant",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "Neon",          "Bonsai",       "Neon (White)",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Neon",          "Bonsai",       "Neon (White)",
             ],
             [   // Dragon
-                "??",        "Armadragon", "??",            "??",           "??",                 "??",
-                "??",        "??",         "Gariel",        "Laguna",       "??",                 "??",
-                "Dragon",    "??",         "Robo",          "??",           "??",                 "??",
-                "??",        "??",         "Apocolis",      "Moo",          "Apocolis (White)",
+                "???",       "Armadragon", "???",           "???",          "???",                "???",
+                "???",       "???",        "Gariel",        "Laguna",       "???",                "???",
+                "Dragon",    "???",        "Robo",          "???",          "???",                "???",
+                "???",       "???",        "Apocolis",      "Moo",          "Apocolis (White)",
             ],
             [   // Magic
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "Eye Fan",   "??",         "??",            "??",           "Kaduka",             "Kuro",
-                "??",        "Magic",      "Gangster",      "??",           "??",                 "??",
-                "??",        "??",         "Ardebaren",     "Zombie",       "Jerod",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "Eye Fan",   "???",        "???",           "???",          "Kaduka",             "Kuro",
+                "???",       "Magic",      "Gangster",      "???",          "???",                "???",
+                "???",       "???",        "Ardebaren",     "Zombie",       "Jerod",
             ],
             // Henger / Golem should be "Gaia", but the game's own English text mistranslates
             // it as "Gia". The viewer matches what the game shows.
             [   // Henger
-                "Omega",     "Gia",        "??",            "??",           "??",                 "??",
-                "??",        "??",         "Proto",         "Reformer",     "??",                 "??",
-                "??",        "??",         "Henger",        "??",           "??",                 "??",
-                "??",        "??",         "Magnet",        "Skeleton",     "Magnet (Red)",
+                "Omega",     "Gia",        "???",           "???",          "???",                "???",
+                "???",       "???",        "Proto",         "Reformer",     "???",                "???",
+                "???",       "???",        "Henger",        "???",          "???",                "???",
+                "???",       "???",        "Magnet",        "Skeleton",     "Magnet (Red)",
             ],
             [   // Nya
-                "??",        "??",         "Lovey",         "Mama Nya",     "??",                 "Nya Mix",
-                "??",        "Mimi",       "??",            "??",           "??",                 "??",
-                "??",        "??",         "??",            "Nya",          "??",                 "??",
-                "??",        "??",         "Player",        "Teddy",        "Karaoke",
+                "???",       "???",        "Lovey",         "Mama Nya",     "???",                "Nya Mix",
+                "???",       "Mimi",       "???",           "???",          "???",                "???",
+                "???",       "???",        "???",           "Nya",          "???",                "???",
+                "???",       "???",        "Player",        "Teddy",        "Karaoke",
             ],
             [   // Ape
-                "??",        "Stone Ape",  "??",            "??",           "??",                 "??",
-                "??",        "George",     "Great Ape",     "??",           "??",                 "Pepe",
-                "??",        "??",         "??",            "??",           "Ape",                "??",
-                "??",        "??",         "Shades",        "Cutey",        "Hot Foot",
+                "???",       "Stone Ape",  "???",           "???",          "???",                "???",
+                "???",       "George",     "Great Ape",     "???",          "???",                "Pepe",
+                "???",       "???",        "???",           "???",          "Ape",                "???",
+                "???",       "???",        "Shades",        "Cutey",        "Hot Foot",
             ],
             [   // Ghost
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "??",            "??",           "??",                 "Ghost",
-                "??",        "??",         "Mage",          "Komi",         "Mage (White)",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "???",           "???",          "???",                "Ghost",
+                "???",       "???",        "Mage",          "Komi",         "Mage (White)",
             ],
             [   // Doodle
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "Doodle",    "??",         "Jaques",        "Sketch",       "Disrupt",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "Doodle",    "???",        "Jaques",        "Sketch",       "Disrupt",
             ],
             [   // Disk
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "??",         "??",            "??",           "??",                 "??",
-                "??",        "Disk",       "Gooaall!",      "Radial",       "Diskarma",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "???",        "???",           "???",          "???",                "???",
+                "???",       "Disk",       "Gooaall!",      "Radial",       "Diskarma",
             ],
         ];
 
-        // A main breed with no row shows "???", and a sub breed past the end of its row "??".
+        // A main breed with no row, or a sub breed past the end of its row, shows "???",
+        // the same as a pair the game doesn't have.
         public static string FormatBreedName(int? main, int? sub)
         {
             if (main is not int mainValue || sub is not int subValue)
@@ -589,7 +583,7 @@
 
             if (subValue < 0 || subValue >= row.Length)
             {
-                return "??";
+                return "???";
             }
 
             return row[subValue];
