@@ -1,4 +1,9 @@
-﻿namespace AdvancedViewer
+﻿// What the viewer knows about the game's values and how it shows them: the Breed enum, the
+// text each field shows, what it works out from what was read (loyalty, the life index and its
+// tooltip, and the formula behind a tech chance), and the breed and tech names, kept as tables.
+// Nothing here reads the game or touches a window, so all of it can be tested without either.
+
+namespace AdvancedViewer
 {
     internal static class MRUtilities
     {

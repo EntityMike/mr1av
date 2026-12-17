@@ -1,4 +1,8 @@
-﻿namespace AdvancedViewer
+﻿// The Training Calculator: a window of its own that shows the active monster's tech chance at
+// each training location and level, beside the name of the tech each one teaches. It has no
+// timer of its own: it redraws at once whenever it's handed the active monster's data.
+
+namespace AdvancedViewer
 {
     internal partial class TrainingCalculator : Form
     {

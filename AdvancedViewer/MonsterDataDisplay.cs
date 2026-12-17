@@ -1,3 +1,13 @@
+// The main window. It looks for the running game once a second, and while it's found shows the
+// active monster's stats, hidden stats, and breed, the player's money, and the game's date,
+// updating four times a second. A field whose read failed shows "---". While the game isn't
+// found, the game state box says so, every other field shows "---", and the Training button
+// is turned off.
+//
+// The embedded training panel, which a checkbox shows or hides, gives the active monster's
+// tech chances. The Training button opens the Training Calculator and keeps it updated, the
+// "?" button opens the About box, and the update notice shows when a newer release is out.
+
 namespace AdvancedViewer
 {
     internal partial class MonsterDataDisplay : Form

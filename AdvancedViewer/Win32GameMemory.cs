@@ -1,6 +1,7 @@
-// Reads the running game's memory through the Win32 API. This is the code that was
-// MRProcessWrapper, moved here. The address map is now GameReader's, and a read that
-// fails returns null rather than a shared buffer's old bytes.
+// Reads the running game's memory through the Win32 API: finds the game's process, attaches
+// to it, and reads bytes at an offset from its main module's base address. A read that fails,
+// or gets fewer bytes than it asked for, returns null. It knows nothing of what the bytes
+// mean.
 
 using System.ComponentModel;
 using System.Diagnostics;

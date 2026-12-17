@@ -1,5 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- The viewer: the WinForms app, built as MR1AdvancedViewer.exe. Build, run, and publish it
+       from the repo root; the root CLAUDE.md has the commands. -->
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>

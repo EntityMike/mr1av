@@ -1,6 +1,6 @@
 # 06: Add the missing file headers
 
-Status: ready-for-agent
+Status: resolved
 
 Blocked by: 01, 02, 04
 
@@ -18,9 +18,9 @@ A short header comment at the top of each hand-written source file that has none
 
 ## Acceptance criteria
 
-- [ ] Every `.cs` file in `AdvancedViewer/` and `AdvancedViewer.Tests/`, other than the `*.Designer.cs` files, starts with a header comment.
-- [ ] No header or comment describes what code a file replaced.
-- [ ] The diff changes comments only, and `dotnet build` shows no warnings.
+- [x] Every `.cs` file in `AdvancedViewer/` and `AdvancedViewer.Tests/`, other than the `*.Designer.cs` files, starts with a header comment.
+- [x] No header or comment describes what code a file replaced.
+- [x] The diff changes comments only, and `dotnet build` shows no warnings.
 
 ## User stories covered
 
