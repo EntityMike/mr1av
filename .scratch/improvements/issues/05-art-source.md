@@ -1,6 +1,6 @@
 # 05: Say where the art came from, and that the license doesn't cover it
 
-Status: ready-for-agent
+Status: resolved
 
 Parent: [spec](../spec.md)
 
@@ -19,12 +19,19 @@ The tech images and the Holly icon in `art/` come from Monster Rancher 1 DX's ga
 
 ## Acceptance criteria
 
-- [ ] `art/README.md` covers each point above.
+- [x] `art/README.md` covers each point above.
 - [ ] `LICENSE`'s GPL-3.0 text is unchanged, and the note follows it.
-- [ ] The README's line links to `art/README.md`.
+- [x] The README's line links to `art/README.md`.
 
 ## User stories covered
 
 15
 
 ## Comments
+
+### Decision (2026-12-17)
+
+- **`art/README.md` leaves out that the tech images are embedded for a later feature,** at the repo owner's review. That feature's own docs can say what the images are for once it ships.
+- **No note in `LICENSE`,** at the repo owner's review. It stays the plain GPL-3.0 text. `art/README.md` and the README's "Not affiliated" section say what the license doesn't cover.
+- **`techs/techs.csv` is under the GPL-3.0 license,** since the repo owner wrote it. `art/README.md` says so.
+- **`techs.csv` stays in `art/techs/`,** beside the images it lists.

@@ -82,7 +82,7 @@ Have questions about the viewer, Monster Rancher 1 or 2 DX, or other Monster Ran
 
 MR1 Advanced Viewer is a fan-made tool, not affiliated with or endorsed by Koei Tecmo. Monster Rancher is theirs.
 
-The viewer's code is under this repo's [GPL-3.0 license](LICENSE).
+The viewer's code is under this repo's [GPL-3.0 license](LICENSE). The images in `art/` come from the game, belong to Koei Tecmo, and aren't under the GPL-3.0 license: see [`art/README.md`](art/README.md).
 
 ## Building from source
 
