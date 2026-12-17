@@ -63,9 +63,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape1 {
+        internal static System.Drawing.Bitmap ape_punch_p {
             get {
-                object obj = ResourceManager.GetObject("ape1", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -73,9 +73,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape10 {
+        internal static System.Drawing.Bitmap ape_missile_i {
             get {
-                object obj = ResourceManager.GetObject("ape10", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_missile_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -83,9 +83,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape11 {
+        internal static System.Drawing.Bitmap ape_bigmissile_i {
             get {
-                object obj = ResourceManager.GetObject("ape11", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_bigmissile_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -93,9 +93,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape12 {
+        internal static System.Drawing.Bitmap ape_magicalbanana_i {
             get {
-                object obj = ResourceManager.GetObject("ape12", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_magicalbanana_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -103,9 +103,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape2 {
+        internal static System.Drawing.Bitmap ape_sneeze_p {
             get {
-                object obj = ResourceManager.GetObject("ape2", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_sneeze_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -113,9 +113,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape3 {
+        internal static System.Drawing.Bitmap ape_blast_p {
             get {
-                object obj = ResourceManager.GetObject("ape3", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_blast_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -123,9 +123,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape4 {
+        internal static System.Drawing.Bitmap ape_throw_p {
             get {
-                object obj = ResourceManager.GetObject("ape4", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_throw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -133,9 +133,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape5 {
+        internal static System.Drawing.Bitmap ape_grabthrow_p {
             get {
-                object obj = ResourceManager.GetObject("ape5", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_grabthrow_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -143,9 +143,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape6 {
+        internal static System.Drawing.Bitmap ape_flipassault_p {
             get {
-                object obj = ResourceManager.GetObject("ape6", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_flipassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -153,9 +153,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape7 {
+        internal static System.Drawing.Bitmap ape_boomerang_i {
             get {
-                object obj = ResourceManager.GetObject("ape7", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_boomerang_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -163,9 +163,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape8 {
+        internal static System.Drawing.Bitmap ape_bananabomb_i {
             get {
-                object obj = ResourceManager.GetObject("ape8", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_bananabomb_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -173,9 +173,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape9 {
+        internal static System.Drawing.Bitmap ape_flipthrow_p {
             get {
-                object obj = ResourceManager.GetObject("ape9", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_flipthrow_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -183,9 +183,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino1 {
+        internal static System.Drawing.Bitmap dino_punch_p {
             get {
-                object obj = ResourceManager.GetObject("dino1", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -193,9 +193,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino10 {
+        internal static System.Drawing.Bitmap dino_flame_i {
             get {
-                object obj = ResourceManager.GetObject("dino10", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_flame_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -203,9 +203,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino11 {
+        internal static System.Drawing.Bitmap dino_firebomb_i {
             get {
-                object obj = ResourceManager.GetObject("dino11", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_firebomb_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -213,9 +213,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino12 {
+        internal static System.Drawing.Bitmap dino_flametackle_p {
             get {
-                object obj = ResourceManager.GetObject("dino12", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_flametackle_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -223,9 +223,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino2 {
+        internal static System.Drawing.Bitmap dino_bite_p {
             get {
-                object obj = ResourceManager.GetObject("dino2", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_bite_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -233,9 +233,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino3 {
+        internal static System.Drawing.Bitmap dino_throw_p {
             get {
-                object obj = ResourceManager.GetObject("dino3", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_throw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -243,9 +243,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino4 {
+        internal static System.Drawing.Bitmap dino_kneekick_p {
             get {
-                object obj = ResourceManager.GetObject("dino4", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_kneekick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -253,9 +253,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino5 {
+        internal static System.Drawing.Bitmap dino_tackle_p {
             get {
-                object obj = ResourceManager.GetObject("dino5", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_tackle_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -263,9 +263,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino6 {
+        internal static System.Drawing.Bitmap dino_whip_p {
             get {
-                object obj = ResourceManager.GetObject("dino6", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_whip_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -273,9 +273,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino7 {
+        internal static System.Drawing.Bitmap dino_steadywhip_p {
             get {
-                object obj = ResourceManager.GetObject("dino7", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_steadywhip_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -283,9 +283,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino8 {
+        internal static System.Drawing.Bitmap dino_scuff_i {
             get {
-                object obj = ResourceManager.GetObject("dino8", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_scuff_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -293,9 +293,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino9 {
+        internal static System.Drawing.Bitmap dino_deepscuff_i {
             get {
-                object obj = ResourceManager.GetObject("dino9", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_deepscuff_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -303,9 +303,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk1 {
+        internal static System.Drawing.Bitmap disk_flipassault_p {
             get {
-                object obj = ResourceManager.GetObject("disk1", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_flipassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -313,9 +313,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk10 {
+        internal static System.Drawing.Bitmap disk_lizard_p {
             get {
-                object obj = ResourceManager.GetObject("disk10", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_lizard_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -323,9 +323,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk11 {
+        internal static System.Drawing.Bitmap disk_beam_i {
             get {
-                object obj = ResourceManager.GetObject("disk11", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_beam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -333,9 +333,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk12 {
+        internal static System.Drawing.Bitmap disk_throw_p {
             get {
-                object obj = ResourceManager.GetObject("disk12", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_throw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -343,9 +343,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk2 {
+        internal static System.Drawing.Bitmap disk_springsaw_p {
             get {
-                object obj = ResourceManager.GetObject("disk2", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_springsaw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -353,9 +353,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk3 {
+        internal static System.Drawing.Bitmap disk_discusthrow_p {
             get {
-                object obj = ResourceManager.GetObject("disk3", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_discusthrow_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -363,9 +363,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk4 {
+        internal static System.Drawing.Bitmap disk_twistassault_p {
             get {
-                object obj = ResourceManager.GetObject("disk4", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_twistassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -373,9 +373,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk5 {
+        internal static System.Drawing.Bitmap disk_sword_p {
             get {
-                object obj = ResourceManager.GetObject("disk5", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_sword_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -383,9 +383,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk6 {
+        internal static System.Drawing.Bitmap disk_saw_p {
             get {
-                object obj = ResourceManager.GetObject("disk6", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_saw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -393,9 +393,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk7 {
+        internal static System.Drawing.Bitmap disk_feeler_p {
             get {
-                object obj = ResourceManager.GetObject("disk7", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_feeler_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -403,9 +403,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk8 {
+        internal static System.Drawing.Bitmap disk_steadysword_p {
             get {
-                object obj = ResourceManager.GetObject("disk8", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_steadysword_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -413,9 +413,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap disk9 {
+        internal static System.Drawing.Bitmap disk_feelerstun_i {
             get {
-                object obj = ResourceManager.GetObject("disk9", resourceCulture);
+                object obj = ResourceManager.GetObject("disk_feelerstun_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -423,9 +423,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle1 {
+        internal static System.Drawing.Bitmap doodle_whip_p {
             get {
-                object obj = ResourceManager.GetObject("doodle1", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_whip_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -433,9 +433,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle10 {
+        internal static System.Drawing.Bitmap doodle_bigcannon_i {
             get {
-                object obj = ResourceManager.GetObject("doodle10", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_bigcannon_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -443,9 +443,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle11 {
+        internal static System.Drawing.Bitmap doodle_stiletto_i {
             get {
-                object obj = ResourceManager.GetObject("doodle11", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_stiletto_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -453,9 +453,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle12 {
+        internal static System.Drawing.Bitmap doodle_chickenroll_p {
             get {
-                object obj = ResourceManager.GetObject("doodle12", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_chickenroll_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -463,9 +463,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle2 {
+        internal static System.Drawing.Bitmap doodle_headbutt_p {
             get {
-                object obj = ResourceManager.GetObject("doodle2", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_headbutt_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -473,9 +473,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle3 {
+        internal static System.Drawing.Bitmap doodle_stomp_p {
             get {
-                object obj = ResourceManager.GetObject("doodle3", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_stomp_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -483,9 +483,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle4 {
+        internal static System.Drawing.Bitmap doodle_slamstomp_p {
             get {
-                object obj = ResourceManager.GetObject("doodle4", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_slamstomp_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -493,9 +493,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle5 {
+        internal static System.Drawing.Bitmap doodle_rattle_i {
             get {
-                object obj = ResourceManager.GetObject("doodle5", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_rattle_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -503,9 +503,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle6 {
+        internal static System.Drawing.Bitmap doodle_largerattle_i {
             get {
-                object obj = ResourceManager.GetObject("doodle6", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_largerattle_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -513,9 +513,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle7 {
+        internal static System.Drawing.Bitmap doodle_bigstiletto_i {
             get {
-                object obj = ResourceManager.GetObject("doodle7", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_bigstiletto_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -523,9 +523,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle8 {
+        internal static System.Drawing.Bitmap doodle_chicken_p {
             get {
-                object obj = ResourceManager.GetObject("doodle8", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_chicken_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -533,9 +533,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap doodle9 {
+        internal static System.Drawing.Bitmap doodle_cannon_i {
             get {
-                object obj = ResourceManager.GetObject("doodle9", resourceCulture);
+                object obj = ResourceManager.GetObject("doodle_cannon_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -543,9 +543,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon1 {
+        internal static System.Drawing.Bitmap dragon_headbutt_p {
             get {
-                object obj = ResourceManager.GetObject("dragon1", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_headbutt_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -553,9 +553,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon10 {
+        internal static System.Drawing.Bitmap dragon_dropassault_p {
             get {
-                object obj = ResourceManager.GetObject("dragon10", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_dropassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -563,9 +563,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon11 {
+        internal static System.Drawing.Bitmap dragon_flutter_p {
             get {
-                object obj = ResourceManager.GetObject("dragon11", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_flutter_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -573,9 +573,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon12 {
+        internal static System.Drawing.Bitmap dragon_combination_p {
             get {
-                object obj = ResourceManager.GetObject("dragon12", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_combination_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -583,9 +583,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon2 {
+        internal static System.Drawing.Bitmap dragon_scratch_p {
             get {
-                object obj = ResourceManager.GetObject("dragon2", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_scratch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -593,9 +593,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon3 {
+        internal static System.Drawing.Bitmap dragon_chomp_p {
             get {
-                object obj = ResourceManager.GetObject("dragon3", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_chomp_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -603,9 +603,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon4 {
+        internal static System.Drawing.Bitmap dragon_trample_p {
             get {
-                object obj = ResourceManager.GetObject("dragon4", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_trample_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -613,9 +613,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon5 {
+        internal static System.Drawing.Bitmap dragon_tailassault_p {
             get {
-                object obj = ResourceManager.GetObject("dragon5", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_tailassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -623,9 +623,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon6 {
+        internal static System.Drawing.Bitmap dragon_tailhook_p {
             get {
-                object obj = ResourceManager.GetObject("dragon6", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_tailhook_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -633,9 +633,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon7 {
+        internal static System.Drawing.Bitmap dragon_slam_i {
             get {
-                object obj = ResourceManager.GetObject("dragon7", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_slam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -643,9 +643,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon8 {
+        internal static System.Drawing.Bitmap dragon_wingslash_p {
             get {
-                object obj = ResourceManager.GetObject("dragon8", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_wingslash_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -653,9 +653,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dragon9 {
+        internal static System.Drawing.Bitmap dragon_bodyslam_i {
             get {
-                object obj = ResourceManager.GetObject("dragon9", resourceCulture);
+                object obj = ResourceManager.GetObject("dragon_bodyslam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -663,9 +663,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali1 {
+        internal static System.Drawing.Bitmap gali_scratch_p {
             get {
-                object obj = ResourceManager.GetObject("gali1", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_scratch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -673,9 +673,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali10 {
+        internal static System.Drawing.Bitmap gali_firewall_i {
             get {
-                object obj = ResourceManager.GetObject("gali10", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_firewall_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -683,9 +683,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali11 {
+        internal static System.Drawing.Bitmap gali_godanger_i {
             get {
-                object obj = ResourceManager.GetObject("gali11", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_godanger_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -693,9 +693,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali12 {
+        internal static System.Drawing.Bitmap gali_demonbash_i {
             get {
-                object obj = ResourceManager.GetObject("gali12", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_demonbash_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -703,9 +703,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali2 {
+        internal static System.Drawing.Bitmap gali_flashbomb_i {
             get {
-                object obj = ResourceManager.GetObject("gali2", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_flashbomb_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -713,9 +713,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali3 {
+        internal static System.Drawing.Bitmap gali_blizzard_p {
             get {
-                object obj = ResourceManager.GetObject("gali3", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_blizzard_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -723,9 +723,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali4 {
+        internal static System.Drawing.Bitmap gali_kick_p {
             get {
-                object obj = ResourceManager.GetObject("gali4", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_kick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -733,9 +733,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali5 {
+        internal static System.Drawing.Bitmap gali_flame_i {
             get {
-                object obj = ResourceManager.GetObject("gali5", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_flame_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -743,9 +743,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali6 {
+        internal static System.Drawing.Bitmap gali_holyflash_i {
             get {
-                object obj = ResourceManager.GetObject("gali6", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_holyflash_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -753,9 +753,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali7 {
+        internal static System.Drawing.Bitmap gali_lightning_i {
             get {
-                object obj = ResourceManager.GetObject("gali7", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_lightning_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -763,9 +763,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali8 {
+        internal static System.Drawing.Bitmap gali_demonpunch_i {
             get {
-                object obj = ResourceManager.GetObject("gali8", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_demonpunch_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -773,9 +773,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gali9 {
+        internal static System.Drawing.Bitmap gali_eviltantrum_p {
             get {
-                object obj = ResourceManager.GetObject("gali9", resourceCulture);
+                object obj = ResourceManager.GetObject("gali_eviltantrum_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -783,9 +783,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost1 {
+        internal static System.Drawing.Bitmap ghost_hammer_p {
             get {
-                object obj = ResourceManager.GetObject("ghost1", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_hammer_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -793,9 +793,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost10 {
+        internal static System.Drawing.Bitmap ghost_skullambush_i {
             get {
-                object obj = ResourceManager.GetObject("ghost10", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_skullambush_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -803,9 +803,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost11 {
+        internal static System.Drawing.Bitmap ghost_magiccard_i {
             get {
-                object obj = ResourceManager.GetObject("ghost11", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_magiccard_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -813,9 +813,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost12 {
+        internal static System.Drawing.Bitmap ghost_magiccards_i {
             get {
-                object obj = ResourceManager.GetObject("ghost12", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_magiccards_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -823,9 +823,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost2 {
+        internal static System.Drawing.Bitmap ghost_soulbeam_i {
             get {
-                object obj = ResourceManager.GetObject("ghost2", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_soulbeam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -833,9 +833,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost3 {
+        internal static System.Drawing.Bitmap ghost_skullbeam_i {
             get {
-                object obj = ResourceManager.GetObject("ghost3", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_skullbeam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -843,9 +843,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost4 {
+        internal static System.Drawing.Bitmap ghost_largepunch_p {
             get {
-                object obj = ResourceManager.GetObject("ghost4", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_largepunch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -853,9 +853,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost5 {
+        internal static System.Drawing.Bitmap ghost_tackle_p {
             get {
-                object obj = ResourceManager.GetObject("ghost5", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_tackle_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -863,9 +863,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost6 {
+        internal static System.Drawing.Bitmap ghost_skygift_i {
             get {
-                object obj = ResourceManager.GetObject("ghost6", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_skygift_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -873,9 +873,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost7 {
+        internal static System.Drawing.Bitmap ghost_skygifts_i {
             get {
-                object obj = ResourceManager.GetObject("ghost7", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_skygifts_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -883,9 +883,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost8 {
+        internal static System.Drawing.Bitmap ghost_combination_p {
             get {
-                object obj = ResourceManager.GetObject("ghost8", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_combination_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -893,9 +893,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ghost9 {
+        internal static System.Drawing.Bitmap ghost_ambush_i {
             get {
-                object obj = ResourceManager.GetObject("ghost9", resourceCulture);
+                object obj = ResourceManager.GetObject("ghost_ambush_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -903,9 +903,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem1 {
+        internal static System.Drawing.Bitmap golem_browhit_p {
             get {
-                object obj = ResourceManager.GetObject("golem1", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_browhit_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -913,9 +913,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem10 {
+        internal static System.Drawing.Bitmap golem_cyclone_p {
             get {
-                object obj = ResourceManager.GetObject("golem10", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_cyclone_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -923,9 +923,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem11 {
+        internal static System.Drawing.Bitmap golem_largequake_i {
             get {
-                object obj = ResourceManager.GetObject("golem11", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_largequake_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -933,9 +933,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem12 {
+        internal static System.Drawing.Bitmap golem_spinassault_p {
             get {
-                object obj = ResourceManager.GetObject("golem12", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_spinassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -943,9 +943,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem2 {
+        internal static System.Drawing.Bitmap golem_bellyclaw_p {
             get {
-                object obj = ResourceManager.GetObject("golem2", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_bellyclaw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -953,9 +953,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem3 {
+        internal static System.Drawing.Bitmap golem_chop_p {
             get {
-                object obj = ResourceManager.GetObject("golem3", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_chop_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -963,9 +963,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem4 {
+        internal static System.Drawing.Bitmap golem_doublechop_p {
             get {
-                object obj = ResourceManager.GetObject("golem4", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_doublechop_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -973,9 +973,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem5 {
+        internal static System.Drawing.Bitmap golem_kick_p {
             get {
-                object obj = ResourceManager.GetObject("golem5", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_kick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -983,9 +983,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem6 {
+        internal static System.Drawing.Bitmap golem_clawpunch_p {
             get {
-                object obj = ResourceManager.GetObject("golem6", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_clawpunch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -993,9 +993,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem7 {
+        internal static System.Drawing.Bitmap golem_punch_p {
             get {
-                object obj = ResourceManager.GetObject("golem7", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1003,9 +1003,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem8 {
+        internal static System.Drawing.Bitmap golem_longpunch_p {
             get {
-                object obj = ResourceManager.GetObject("golem8", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_longpunch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1013,9 +1013,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap golem9 {
+        internal static System.Drawing.Bitmap golem_quake_i {
             get {
-                object obj = ResourceManager.GetObject("golem9", resourceCulture);
+                object obj = ResourceManager.GetObject("golem_quake_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1023,9 +1023,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare1 {
+        internal static System.Drawing.Bitmap hare_2punch_p {
             get {
-                object obj = ResourceManager.GetObject("hare1", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_2punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1033,9 +1033,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare10 {
+        internal static System.Drawing.Bitmap hare_machinegun_p {
             get {
-                object obj = ResourceManager.GetObject("hare10", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_machinegun_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1043,9 +1043,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare11 {
+        internal static System.Drawing.Bitmap hare_shriek_i {
             get {
-                object obj = ResourceManager.GetObject("hare11", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_shriek_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1053,9 +1053,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare12 {
+        internal static System.Drawing.Bitmap hare_deepshriek_i {
             get {
-                object obj = ResourceManager.GetObject("hare12", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_deepshriek_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1063,9 +1063,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare2 {
+        internal static System.Drawing.Bitmap hare_headjab_p {
             get {
-                object obj = ResourceManager.GetObject("hare2", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_headjab_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1073,9 +1073,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare3 {
+        internal static System.Drawing.Bitmap hare_collarflip_p {
             get {
-                object obj = ResourceManager.GetObject("hare3", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_collarflip_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1083,9 +1083,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare4 {
+        internal static System.Drawing.Bitmap hare_tackle_p {
             get {
-                object obj = ResourceManager.GetObject("hare4", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_tackle_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1093,9 +1093,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare5 {
+        internal static System.Drawing.Bitmap hare_spinkick_p {
             get {
-                object obj = ResourceManager.GetObject("hare5", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_spinkick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1103,9 +1103,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare6 {
+        internal static System.Drawing.Bitmap hare_bigheadjab_p {
             get {
-                object obj = ResourceManager.GetObject("hare6", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_bigheadjab_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1113,9 +1113,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare7 {
+        internal static System.Drawing.Bitmap hare_tomoethrow_p {
             get {
-                object obj = ResourceManager.GetObject("hare7", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_tomoethrow_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1123,9 +1123,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare8 {
+        internal static System.Drawing.Bitmap hare_poisongas_i {
             get {
-                object obj = ResourceManager.GetObject("hare8", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_poisongas_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1133,9 +1133,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare9 {
+        internal static System.Drawing.Bitmap hare_guruguru_p {
             get {
-                object obj = ResourceManager.GetObject("hare9", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_guruguru_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1143,9 +1143,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger1 {
+        internal static System.Drawing.Bitmap henger_punch_p {
             get {
-                object obj = ResourceManager.GetObject("henger1", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1153,9 +1153,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger10 {
+        internal static System.Drawing.Bitmap henger_drillattack_p {
             get {
-                object obj = ResourceManager.GetObject("henger10", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_drillattack_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1163,9 +1163,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger11 {
+        internal static System.Drawing.Bitmap henger_numchuck_p {
             get {
-                object obj = ResourceManager.GetObject("henger11", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_numchuck_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1173,9 +1173,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger12 {
+        internal static System.Drawing.Bitmap henger_finalsword_i {
             get {
-                object obj = ResourceManager.GetObject("henger12", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_finalsword_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1183,9 +1183,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger2 {
+        internal static System.Drawing.Bitmap henger_saber_i {
             get {
-                object obj = ResourceManager.GetObject("henger2", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_saber_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1193,9 +1193,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger3 {
+        internal static System.Drawing.Bitmap henger_kick_p {
             get {
-                object obj = ResourceManager.GetObject("henger3", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_kick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1203,9 +1203,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger4 {
+        internal static System.Drawing.Bitmap henger_laser_i {
             get {
-                object obj = ResourceManager.GetObject("henger4", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_laser_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1213,9 +1213,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger5 {
+        internal static System.Drawing.Bitmap henger_doublesaber_i {
             get {
-                object obj = ResourceManager.GetObject("henger5", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_doublesaber_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1223,9 +1223,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger6 {
+        internal static System.Drawing.Bitmap henger_doublekick_p {
             get {
-                object obj = ResourceManager.GetObject("henger6", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_doublekick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1233,9 +1233,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger7 {
+        internal static System.Drawing.Bitmap henger_missilejab_p {
             get {
-                object obj = ResourceManager.GetObject("henger7", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_missilejab_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1243,9 +1243,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger8 {
+        internal static System.Drawing.Bitmap henger_rocket_p {
             get {
-                object obj = ResourceManager.GetObject("henger8", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_rocket_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1253,9 +1253,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap henger9 {
+        internal static System.Drawing.Bitmap henger_dualrocket_p {
             get {
-                object obj = ResourceManager.GetObject("henger9", resourceCulture);
+                object obj = ResourceManager.GetObject("henger_dualrocket_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1263,9 +1263,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell1 {
+        internal static System.Drawing.Bitmap jell_stab_p {
             get {
-                object obj = ResourceManager.GetObject("jell1", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_stab_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1273,9 +1273,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell10 {
+        internal static System.Drawing.Bitmap jell_insecticide_i {
             get {
-                object obj = ResourceManager.GetObject("jell10", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_insecticide_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1283,9 +1283,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell11 {
+        internal static System.Drawing.Bitmap jell_spray_i {
             get {
-                object obj = ResourceManager.GetObject("jell11", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_spray_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1293,9 +1293,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell12 {
+        internal static System.Drawing.Bitmap jell_legstomp_p {
             get {
-                object obj = ResourceManager.GetObject("jell12", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_legstomp_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1303,9 +1303,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell2 {
+        internal static System.Drawing.Bitmap jell_slap_p {
             get {
-                object obj = ResourceManager.GetObject("jell2", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_slap_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1313,9 +1313,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell3 {
+        internal static System.Drawing.Bitmap jell_suffocate_i {
             get {
-                object obj = ResourceManager.GetObject("jell3", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_suffocate_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1323,9 +1323,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell4 {
+        internal static System.Drawing.Bitmap jell_whip_p {
             get {
-                object obj = ResourceManager.GetObject("jell4", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_whip_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1333,9 +1333,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell5 {
+        internal static System.Drawing.Bitmap jell_punch_p {
             get {
-                object obj = ResourceManager.GetObject("jell5", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1343,9 +1343,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell6 {
+        internal static System.Drawing.Bitmap jell_cannon_i {
             get {
-                object obj = ResourceManager.GetObject("jell6", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_cannon_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1353,9 +1353,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell7 {
+        internal static System.Drawing.Bitmap jell_beamcannon_i {
             get {
-                object obj = ResourceManager.GetObject("jell7", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_beamcannon_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1363,9 +1363,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell8 {
+        internal static System.Drawing.Bitmap jell_flyswatter_p {
             get {
-                object obj = ResourceManager.GetObject("jell8", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_flyswatter_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1373,9 +1373,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jell9 {
+        internal static System.Drawing.Bitmap jell_spit_i {
             get {
-                object obj = ResourceManager.GetObject("jell9", resourceCulture);
+                object obj = ResourceManager.GetObject("jell_spit_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1383,9 +1383,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic1 {
+        internal static System.Drawing.Bitmap magic_punch_p {
             get {
-                object obj = ResourceManager.GetObject("magic1", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1393,9 +1393,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic10 {
+        internal static System.Drawing.Bitmap magic_psychicblow_i {
             get {
-                object obj = ResourceManager.GetObject("magic10", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_psychicblow_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1403,9 +1403,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic11 {
+        internal static System.Drawing.Bitmap magic_machinegun_i {
             get {
-                object obj = ResourceManager.GetObject("magic11", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_machinegun_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1413,9 +1413,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic12 {
+        internal static System.Drawing.Bitmap magic_telekinesis_i {
             get {
-                object obj = ResourceManager.GetObject("magic12", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_telekinesis_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1423,9 +1423,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic2 {
+        internal static System.Drawing.Bitmap magic_tantrum_i {
             get {
-                object obj = ResourceManager.GetObject("magic2", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_tantrum_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1433,9 +1433,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic3 {
+        internal static System.Drawing.Bitmap magic_turnkick_p {
             get {
-                object obj = ResourceManager.GetObject("magic3", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_turnkick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1443,9 +1443,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic4 {
+        internal static System.Drawing.Bitmap magic_kick_p {
             get {
-                object obj = ResourceManager.GetObject("magic4", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_kick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1453,9 +1453,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic5 {
+        internal static System.Drawing.Bitmap magic_combination_p {
             get {
-                object obj = ResourceManager.GetObject("magic5", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_combination_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1463,9 +1463,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic6 {
+        internal static System.Drawing.Bitmap magic_psychicslam_i {
             get {
-                object obj = ResourceManager.GetObject("magic6", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_psychicslam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1473,9 +1473,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic7 {
+        internal static System.Drawing.Bitmap magic_steadykick_p {
             get {
-                object obj = ResourceManager.GetObject("magic7", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_steadykick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1483,9 +1483,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic8 {
+        internal static System.Drawing.Bitmap magic_flipkick_p {
             get {
-                object obj = ResourceManager.GetObject("magic8", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_flipkick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1493,9 +1493,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap magic9 {
+        internal static System.Drawing.Bitmap magic_diversion_i {
             get {
-                object obj = ResourceManager.GetObject("magic9", resourceCulture);
+                object obj = ResourceManager.GetObject("magic_diversion_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1503,9 +1503,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol1 {
+        internal static System.Drawing.Bitmap monol_tackle_p {
             get {
-                object obj = ResourceManager.GetObject("monol1", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_tackle_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1513,9 +1513,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol10 {
+        internal static System.Drawing.Bitmap monol_beam_i {
             get {
-                object obj = ResourceManager.GetObject("monol10", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_beam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1523,9 +1523,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol11 {
+        internal static System.Drawing.Bitmap monol_warawara_p {
             get {
-                object obj = ResourceManager.GetObject("monol11", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_warawara_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1533,9 +1533,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol12 {
+        internal static System.Drawing.Bitmap monol_triplebeam_i {
             get {
-                object obj = ResourceManager.GetObject("monol12", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_triplebeam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1543,9 +1543,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol2 {
+        internal static System.Drawing.Bitmap monol_soundwave_i {
             get {
-                object obj = ResourceManager.GetObject("monol2", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_soundwave_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1553,9 +1553,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol3 {
+        internal static System.Drawing.Bitmap monol_probeattack_p {
             get {
-                object obj = ResourceManager.GetObject("monol3", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_probeattack_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1563,9 +1563,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol4 {
+        internal static System.Drawing.Bitmap monol_formation_i {
             get {
-                object obj = ResourceManager.GetObject("monol4", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_formation_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1573,9 +1573,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol5 {
+        internal static System.Drawing.Bitmap monol_bodyslam_p {
             get {
-                object obj = ResourceManager.GetObject("monol5", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_bodyslam_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1583,9 +1583,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol6 {
+        internal static System.Drawing.Bitmap monol_sting_p {
             get {
-                object obj = ResourceManager.GetObject("monol6", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_sting_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1593,9 +1593,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol7 {
+        internal static System.Drawing.Bitmap monol_scratch_p {
             get {
-                object obj = ResourceManager.GetObject("monol7", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_scratch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1603,9 +1603,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol8 {
+        internal static System.Drawing.Bitmap monol_tackleex_p {
             get {
-                object obj = ResourceManager.GetObject("monol8", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_tackleex_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1613,9 +1613,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap monol9 {
+        internal static System.Drawing.Bitmap monol_screech_i {
             get {
-                object obj = ResourceManager.GetObject("monol9", resourceCulture);
+                object obj = ResourceManager.GetObject("monol_screech_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1623,9 +1623,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga1 {
+        internal static System.Drawing.Bitmap naga_flick_p {
             get {
-                object obj = ResourceManager.GetObject("naga1", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_flick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1633,9 +1633,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga10 {
+        internal static System.Drawing.Bitmap naga_wickedbomb_i {
             get {
-                object obj = ResourceManager.GetObject("naga10", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_wickedbomb_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1643,9 +1643,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga11 {
+        internal static System.Drawing.Bitmap naga_drillassault_p {
             get {
-                object obj = ResourceManager.GetObject("naga11", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_drillassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1653,9 +1653,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga12 {
+        internal static System.Drawing.Bitmap naga_eyebeam_i {
             get {
-                object obj = ResourceManager.GetObject("naga12", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_eyebeam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1663,9 +1663,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga2 {
+        internal static System.Drawing.Bitmap naga_stub_p {
             get {
-                object obj = ResourceManager.GetObject("naga2", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_stub_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1673,9 +1673,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga3 {
+        internal static System.Drawing.Bitmap naga_bellypunch_p {
             get {
-                object obj = ResourceManager.GetObject("naga3", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_bellypunch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1683,9 +1683,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga4 {
+        internal static System.Drawing.Bitmap naga_pierce_p {
             get {
-                object obj = ResourceManager.GetObject("naga4", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_pierce_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1693,9 +1693,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga5 {
+        internal static System.Drawing.Bitmap naga_tailassault_p {
             get {
-                object obj = ResourceManager.GetObject("naga5", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_tailassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1703,9 +1703,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga6 {
+        internal static System.Drawing.Bitmap naga_drain_i {
             get {
-                object obj = ResourceManager.GetObject("naga6", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_drain_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1713,9 +1713,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga7 {
+        internal static System.Drawing.Bitmap naga_evilbomb_i {
             get {
-                object obj = ResourceManager.GetObject("naga7", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_evilbomb_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1723,9 +1723,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga8 {
+        internal static System.Drawing.Bitmap naga_poisoncut_i {
             get {
-                object obj = ResourceManager.GetObject("naga8", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_poisoncut_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1733,9 +1733,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap naga9 {
+        internal static System.Drawing.Bitmap naga_turnassault_p {
             get {
-                object obj = ResourceManager.GetObject("naga9", resourceCulture);
+                object obj = ResourceManager.GetObject("naga_turnassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1743,9 +1743,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya1 {
+        internal static System.Drawing.Bitmap nya_punch_p {
             get {
-                object obj = ResourceManager.GetObject("nya1", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1753,9 +1753,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya10 {
+        internal static System.Drawing.Bitmap nya_throw_p {
             get {
-                object obj = ResourceManager.GetObject("nya10", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_throw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1763,9 +1763,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya11 {
+        internal static System.Drawing.Bitmap nya_rearassault_p {
             get {
-                object obj = ResourceManager.GetObject("nya11", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_rearassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1773,9 +1773,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya12 {
+        internal static System.Drawing.Bitmap nya_beam_i {
             get {
-                object obj = ResourceManager.GetObject("nya12", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_beam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1783,9 +1783,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya2 {
+        internal static System.Drawing.Bitmap nya_flipkick_p {
             get {
-                object obj = ResourceManager.GetObject("nya2", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_flipkick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1793,9 +1793,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya3 {
+        internal static System.Drawing.Bitmap nya_headbutt_p {
             get {
-                object obj = ResourceManager.GetObject("nya3", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_headbutt_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1803,9 +1803,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya4 {
+        internal static System.Drawing.Bitmap nya_wideup_p {
             get {
-                object obj = ResourceManager.GetObject("nya4", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_wideup_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1813,9 +1813,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya5 {
+        internal static System.Drawing.Bitmap nya_kick_p {
             get {
-                object obj = ResourceManager.GetObject("nya5", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_kick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1823,9 +1823,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya6 {
+        internal static System.Drawing.Bitmap nya_claw_p {
             get {
-                object obj = ResourceManager.GetObject("nya6", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_claw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1833,9 +1833,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya7 {
+        internal static System.Drawing.Bitmap nya_lariat_p {
             get {
-                object obj = ResourceManager.GetObject("nya7", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_lariat_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1843,9 +1843,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya8 {
+        internal static System.Drawing.Bitmap nya_jumpkick_p {
             get {
-                object obj = ResourceManager.GetObject("nya8", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_jumpkick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1853,9 +1853,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya9 {
+        internal static System.Drawing.Bitmap nya_steadyclaw_p {
             get {
-                object obj = ResourceManager.GetObject("nya9", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_steadyclaw_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1863,9 +1863,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie1 {
+        internal static System.Drawing.Bitmap pixie_scratch_p {
             get {
-                object obj = ResourceManager.GetObject("pixie1", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_scratch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1873,9 +1873,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie10 {
+        internal static System.Drawing.Bitmap pixie_shock_i {
             get {
-                object obj = ResourceManager.GetObject("pixie10", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_shock_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1883,9 +1883,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie11 {
+        internal static System.Drawing.Bitmap pixie_fireball_i {
             get {
-                object obj = ResourceManager.GetObject("pixie11", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_fireball_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1893,9 +1893,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie12 {
+        internal static System.Drawing.Bitmap pixie_hprecovery_i {
             get {
-                object obj = ResourceManager.GetObject("pixie12", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_hprecovery_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1903,9 +1903,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie2 {
+        internal static System.Drawing.Bitmap pixie_flame_i {
             get {
-                object obj = ResourceManager.GetObject("pixie2", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_flame_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1913,9 +1913,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie3 {
+        internal static System.Drawing.Bitmap pixie_kiss_i {
             get {
-                object obj = ResourceManager.GetObject("pixie3", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_kiss_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1923,9 +1923,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie4 {
+        internal static System.Drawing.Bitmap pixie_kick_p {
             get {
-                object obj = ResourceManager.GetObject("pixie4", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_kick_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1933,9 +1933,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie5 {
+        internal static System.Drawing.Bitmap pixie_psychickick_i {
             get {
-                object obj = ResourceManager.GetObject("pixie5", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_psychickick_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1943,9 +1943,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie6 {
+        internal static System.Drawing.Bitmap pixie_firewall_i {
             get {
-                object obj = ResourceManager.GetObject("pixie6", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_firewall_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1953,9 +1953,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie7 {
+        internal static System.Drawing.Bitmap pixie_lightning_i {
             get {
-                object obj = ResourceManager.GetObject("pixie7", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_lightning_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1963,9 +1963,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie8 {
+        internal static System.Drawing.Bitmap pixie_tackle_p {
             get {
-                object obj = ResourceManager.GetObject("pixie8", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_tackle_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1973,9 +1973,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap pixie9 {
+        internal static System.Drawing.Bitmap pixie_sonicblast_i {
             get {
-                object obj = ResourceManager.GetObject("pixie9", resourceCulture);
+                object obj = ResourceManager.GetObject("pixie_sonicblast_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1983,9 +1983,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant1 {
+        internal static System.Drawing.Bitmap plant_slap_p {
             get {
-                object obj = ResourceManager.GetObject("plant1", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_slap_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1993,9 +1993,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant10 {
+        internal static System.Drawing.Bitmap plant_facedrill_p {
             get {
-                object obj = ResourceManager.GetObject("plant10", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_facedrill_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2003,9 +2003,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant11 {
+        internal static System.Drawing.Bitmap plant_seedgun_i {
             get {
-                object obj = ResourceManager.GetObject("plant11", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_seedgun_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2013,9 +2013,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant12 {
+        internal static System.Drawing.Bitmap plant_machinegun_i {
             get {
-                object obj = ResourceManager.GetObject("plant12", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_machinegun_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2023,9 +2023,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant2 {
+        internal static System.Drawing.Bitmap plant_hook_p {
             get {
-                object obj = ResourceManager.GetObject("plant2", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_hook_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2033,9 +2033,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant3 {
+        internal static System.Drawing.Bitmap plant_steadyhook_p {
             get {
-                object obj = ResourceManager.GetObject("plant3", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_steadyhook_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2043,9 +2043,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant4 {
+        internal static System.Drawing.Bitmap plant_drain_i {
             get {
-                object obj = ResourceManager.GetObject("plant4", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_drain_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2053,9 +2053,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant5 {
+        internal static System.Drawing.Bitmap plant_jab_p {
             get {
-                object obj = ResourceManager.GetObject("plant5", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_jab_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2063,9 +2063,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant6 {
+        internal static System.Drawing.Bitmap plant_steadyjab_p {
             get {
-                object obj = ResourceManager.GetObject("plant6", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_steadyjab_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2073,9 +2073,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant7 {
+        internal static System.Drawing.Bitmap plant_combination_p {
             get {
-                object obj = ResourceManager.GetObject("plant7", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_combination_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2083,9 +2083,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant8 {
+        internal static System.Drawing.Bitmap plant_toxicnectar_i {
             get {
-                object obj = ResourceManager.GetObject("plant8", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_toxicnectar_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2093,9 +2093,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap plant9 {
+        internal static System.Drawing.Bitmap plant_toxicpollen_i {
             get {
-                object obj = ResourceManager.GetObject("plant9", resourceCulture);
+                object obj = ResourceManager.GetObject("plant_toxicpollen_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2103,9 +2103,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo1 {
+        internal static System.Drawing.Bitmap suezo_tailassault_p {
             get {
-                object obj = ResourceManager.GetObject("suezo1", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_tailassault_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2113,9 +2113,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo10 {
+        internal static System.Drawing.Bitmap suezo_telepathy_i {
             get {
-                object obj = ResourceManager.GetObject("suezo10", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_telepathy_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2123,9 +2123,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo11 {
+        internal static System.Drawing.Bitmap suezo_eyebeam_i {
             get {
-                object obj = ResourceManager.GetObject("suezo11", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_eyebeam_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2133,9 +2133,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo12 {
+        internal static System.Drawing.Bitmap suezo_yodel_i {
             get {
-                object obj = ResourceManager.GetObject("suezo12", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_yodel_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2143,9 +2143,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo2 {
+        internal static System.Drawing.Bitmap suezo_tonguepunch_p {
             get {
-                object obj = ResourceManager.GetObject("suezo2", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_tonguepunch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2153,9 +2153,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo3 {
+        internal static System.Drawing.Bitmap suezo_kiss_i {
             get {
-                object obj = ResourceManager.GetObject("suezo3", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_kiss_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2163,9 +2163,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo4 {
+        internal static System.Drawing.Bitmap suezo_spit_p {
             get {
-                object obj = ResourceManager.GetObject("suezo4", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_spit_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2173,9 +2173,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo5 {
+        internal static System.Drawing.Bitmap suezo_bite_p {
             get {
-                object obj = ResourceManager.GetObject("suezo5", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_bite_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2183,9 +2183,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo6 {
+        internal static System.Drawing.Bitmap suezo_lick_i {
             get {
-                object obj = ResourceManager.GetObject("suezo6", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_lick_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2193,9 +2193,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo7 {
+        internal static System.Drawing.Bitmap suezo_chowdown_p {
             get {
-                object obj = ResourceManager.GetObject("suezo7", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_chowdown_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2203,9 +2203,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo8 {
+        internal static System.Drawing.Bitmap suezo_teleport_p {
             get {
-                object obj = ResourceManager.GetObject("suezo8", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_teleport_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2213,9 +2213,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap suezo9 {
+        internal static System.Drawing.Bitmap suezo_telekinesis_i {
             get {
-                object obj = ResourceManager.GetObject("suezo9", resourceCulture);
+                object obj = ResourceManager.GetObject("suezo_telekinesis_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2223,9 +2223,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger1 {
+        internal static System.Drawing.Bitmap tiger_bite_p {
             get {
-                object obj = ResourceManager.GetObject("tiger1", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_bite_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2233,9 +2233,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger10 {
+        internal static System.Drawing.Bitmap tiger_splash_p {
             get {
-                object obj = ResourceManager.GetObject("tiger10", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_splash_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2243,9 +2243,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger11 {
+        internal static System.Drawing.Bitmap tiger_blizzard_i {
             get {
-                object obj = ResourceManager.GetObject("tiger11", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_blizzard_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2253,9 +2253,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger12 {
+        internal static System.Drawing.Bitmap tiger_roar_i {
             get {
-                object obj = ResourceManager.GetObject("tiger12", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_roar_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2263,9 +2263,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger2 {
+        internal static System.Drawing.Bitmap tiger_shock_i {
             get {
-                object obj = ResourceManager.GetObject("tiger2", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_shock_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2273,9 +2273,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger3 {
+        internal static System.Drawing.Bitmap tiger_scratch_p {
             get {
-                object obj = ResourceManager.GetObject("tiger3", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_scratch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2283,9 +2283,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger4 {
+        internal static System.Drawing.Bitmap tiger_onetwo_p {
             get {
-                object obj = ResourceManager.GetObject("tiger4", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_onetwo_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2293,9 +2293,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger5 {
+        internal static System.Drawing.Bitmap tiger_deepshock_i {
             get {
-                object obj = ResourceManager.GetObject("tiger5", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_deepshock_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2303,9 +2303,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger6 {
+        internal static System.Drawing.Bitmap tiger_tackle_p {
             get {
-                object obj = ResourceManager.GetObject("tiger6", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_tackle_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2313,9 +2313,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger7 {
+        internal static System.Drawing.Bitmap tiger_combination_p {
             get {
-                object obj = ResourceManager.GetObject("tiger7", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_combination_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2323,9 +2323,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger8 {
+        internal static System.Drawing.Bitmap tiger_icebomb_i {
             get {
-                object obj = ResourceManager.GetObject("tiger8", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_icebomb_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2333,9 +2333,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap tiger9 {
+        internal static System.Drawing.Bitmap tiger_stab_p {
             get {
-                object obj = ResourceManager.GetObject("tiger9", resourceCulture);
+                object obj = ResourceManager.GetObject("tiger_stab_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2343,9 +2343,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm1 {
+        internal static System.Drawing.Bitmap worm_bite_p {
             get {
-                object obj = ResourceManager.GetObject("worm1", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_bite_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2353,9 +2353,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm10 {
+        internal static System.Drawing.Bitmap worm_poisonsmoke_i {
             get {
-                object obj = ResourceManager.GetObject("worm10", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_poisonsmoke_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2363,9 +2363,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm11 {
+        internal static System.Drawing.Bitmap worm_poisonspit_i {
             get {
-                object obj = ResourceManager.GetObject("worm11", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_poisonspit_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2373,9 +2373,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm12 {
+        internal static System.Drawing.Bitmap worm_kirimomi_p {
             get {
-                object obj = ResourceManager.GetObject("worm12", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_kirimomi_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2383,9 +2383,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm2 {
+        internal static System.Drawing.Bitmap worm_doublewhip_p {
             get {
-                object obj = ResourceManager.GetObject("worm2", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_doublewhip_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2393,9 +2393,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm3 {
+        internal static System.Drawing.Bitmap worm_pierce2_p {
             get {
-                object obj = ResourceManager.GetObject("worm3", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_pierce2_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2403,9 +2403,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm4 {
+        internal static System.Drawing.Bitmap worm_whip_p {
             get {
-                object obj = ResourceManager.GetObject("worm4", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_whip_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2413,9 +2413,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm5 {
+        internal static System.Drawing.Bitmap worm_piercethrow_p {
             get {
-                object obj = ResourceManager.GetObject("worm5", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_piercethrow_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2423,9 +2423,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm6 {
+        internal static System.Drawing.Bitmap worm_splash_p {
             get {
-                object obj = ResourceManager.GetObject("worm6", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_splash_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2433,9 +2433,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm7 {
+        internal static System.Drawing.Bitmap worm_pierce3_p {
             get {
-                object obj = ResourceManager.GetObject("worm7", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_pierce3_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2443,9 +2443,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm8 {
+        internal static System.Drawing.Bitmap worm_razorbite_p {
             get {
-                object obj = ResourceManager.GetObject("worm8", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_razorbite_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -2453,9 +2453,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap worm9 {
+        internal static System.Drawing.Bitmap worm_backdrop_p {
             get {
-                object obj = ResourceManager.GetObject("worm9", resourceCulture);
+                object obj = ResourceManager.GetObject("worm_backdrop_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
