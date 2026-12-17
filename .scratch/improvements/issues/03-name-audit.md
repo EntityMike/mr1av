@@ -1,6 +1,6 @@
 # 03: Audit the tech and breed names against the game
 
-Status: ready-for-agent
+Status: resolved
 
 Blocked by: 02
 
@@ -34,7 +34,7 @@ Check every tech and breed name the viewer shows against Monster Rancher 1 DX, a
 - [x] If the game's text gives them, the Comments list each main breed's two basic techs with their marks, and the tables don't include them.
 - [x] Nothing extracted or decoded from the game, and no script or password, is committed.
 - [x] `dotnet build` shows no warnings, and `dotnet test` passes.
-- [ ] By hand, if any name changed: a monster with that tech or breed shows the new name in the viewer.
+- [x] By hand, if any name changed: a monster with that tech or breed shows the new name in the viewer.
 
 ## User stories covered
 
@@ -133,4 +133,4 @@ Each main breed's two basic techs, in the game's order and spelling, for a futur
 - **Every tech image's color matches its name and mark:** all 240 were sorted by counting their yellow and green pixels. Yellow ones end in `-p` and are (P) in `techs.csv`, and green ones end in `-i` and are (I), except Jell's Suffocate, as its CSV note says. No image mixes the two.
 - The Breed tests pin "(Special)" for sub breeds 20–22. They failed before `FormatBreed` changed and pass after.
 - `dotnet build` shows 0 warnings, and `dotnet test` runs 182 tests, all passing.
-- Not yet checked by hand: a monster with a changed name showing it in the running viewer.
+- By hand, by the repo owner (2026-12-17): a monster with a changed name shows the new name in the running viewer.
