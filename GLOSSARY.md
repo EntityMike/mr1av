@@ -20,6 +20,10 @@ _Avoid_: Name alone, when the breed is meant
 A monster's kind, made of a **main breed** and a **sub breed**, such as Pixie / Dragon.
 _Avoid_: Monster type, species, race
 
+**Special breed**:
+A sub breed that isn't one of the twenty main breeds. Every main breed has three, each a monster of its own, such as Geisha, Gallop, and Smiley for Dino.
+_Avoid_: Unknown breed, secret breed
+
 **Tech**:
 A move a monster uses in battle. Which techs a monster can learn depends on its main breed.
 _Avoid_: Skill (that's one of the monster's stats), attack, move

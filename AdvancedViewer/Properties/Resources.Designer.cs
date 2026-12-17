@@ -93,9 +93,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ape_magicalbanana_i {
+        internal static System.Drawing.Bitmap ape_magicbanana_i {
             get {
-                object obj = ResourceManager.GetObject("ape_magicalbanana_i", resourceCulture);
+                object obj = ResourceManager.GetObject("ape_magicbanana_i", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -233,9 +233,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap dino_throw_p {
+        internal static System.Drawing.Bitmap dino_bitethrow_p {
             get {
-                object obj = ResourceManager.GetObject("dino_throw_p", resourceCulture);
+                object obj = ResourceManager.GetObject("dino_bitethrow_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1023,9 +1023,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap hare_2punch_p {
+        internal static System.Drawing.Bitmap hare_12punch_p {
             get {
-                object obj = ResourceManager.GetObject("hare_2punch_p", resourceCulture);
+                object obj = ResourceManager.GetObject("hare_12punch_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1753,9 +1753,9 @@ namespace AdvancedViewer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap nya_throw_p {
+        internal static System.Drawing.Bitmap nya_grabthrow_p {
             get {
-                object obj = ResourceManager.GetObject("nya_throw_p", resourceCulture);
+                object obj = ResourceManager.GetObject("nya_grabthrow_p", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

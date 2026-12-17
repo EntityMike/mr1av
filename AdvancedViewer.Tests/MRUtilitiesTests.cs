@@ -212,11 +212,11 @@ namespace AdvancedViewer.Tests
         [DataRow(0, 0, "Dino / Dino")]
         [DataRow(3, 12, "Pixie / Dragon")]
         [DataRow(19, 19, "Disk / Disk")]
-        [DataRow(0, 20, "Dino / ???")]   // sub breeds 20–22 are the game's special ones
-        [DataRow(0, 21, "Dino / ???")]
-        [DataRow(0, 22, "Dino / ???")]
-        [DataRow(20, 0, "Unk1 / Dino")]  // only the sub breed gets "???"
-        [DataRow(22, 22, "Unk3 / ???")]
+        [DataRow(0, 20, "Dino / (Special)")]   // sub breeds 20–22 are the game's special ones
+        [DataRow(0, 21, "Dino / (Special)")]
+        [DataRow(0, 22, "Dino / (Special)")]
+        [DataRow(20, 0, "Special1 / Dino")]    // only the sub breed gets "(Special)"
+        [DataRow(22, 22, "Special3 / (Special)")]
         public void Breed_is_main_slash_sub(int main, int sub, string expected)
         {
             Assert.AreEqual(expected, MRUtilities.FormatBreed(main, sub));
@@ -226,6 +226,19 @@ namespace AdvancedViewer.Tests
 
         // A breed value with no entry in the lookups' tables gives a placeholder, never an
         // exception.
+
+        [TestMethod]
+        [DataRow(-1, 0, "??? / Dino")]
+        [DataRow(23, 0, "??? / Dino")]
+        [DataRow(255, 0, "??? / Dino")]
+        [DataRow(0, -1, "Dino / ???")]
+        [DataRow(0, 23, "Dino / ???")]
+        [DataRow(0, 255, "Dino / ???")]
+        [DataRow(255, 255, "??? / ???")]
+        public void Breed_is_three_question_marks_for_a_side_outside_0_to_22(int main, int sub, string expected)
+        {
+            Assert.AreEqual(expected, MRUtilities.FormatBreed(main, sub));
+        }
 
         [TestMethod]
         [DataRow(-1)]

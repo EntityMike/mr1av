@@ -127,8 +127,8 @@
   <data name="ape_bigmissile_i" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\art\techs\ape\ape-bigmissile-i.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ape_magicalbanana_i" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\..\art\techs\ape\ape-magicalbanana-i.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ape_magicbanana_i" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\art\techs\ape\ape-magicbanana-i.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ape_sneeze_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\art\techs\ape\ape-sneeze-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -169,8 +169,8 @@
   <data name="dino_bite_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\art\techs\dino\dino-bite-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="dino_throw_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\..\art\techs\dino\dino-throw-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="dino_bitethrow_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\art\techs\dino\dino-bitethrow-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="dino_kneekick_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\art\techs\dino\dino-kneekick-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -406,8 +406,8 @@
   <data name="golem_quake_i" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\art\techs\golem\golem-quake-i.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="hare_2punch_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\..\art\techs\hare\hare-2punch-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="hare_12punch_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\art\techs\hare\hare-12punch-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="hare_machinegun_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\art\techs\hare\hare-machinegun-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -625,8 +625,8 @@
   <data name="nya_punch_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\art\techs\nya\nya-punch-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="nya_throw_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\..\art\techs\nya\nya-throw-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="nya_grabthrow_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\art\techs\nya\nya-grabthrow-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="nya_rearassault_p" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\art\techs\nya\nya-rearassault-p.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
