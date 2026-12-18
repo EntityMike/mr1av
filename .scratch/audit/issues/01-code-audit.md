@@ -1,6 +1,6 @@
 # 01: Audit the code before 2.0.0
 
-Status: ready-for-agent
+Status: resolved
 
 Parent: [spec](../spec.md)
 
@@ -73,13 +73,13 @@ Don't review the closed tickets in `.scratch/`: they record what was decided at 
 
 ## Acceptance criteria
 
-- [ ] Every hand-written file in the main project and every `*.Designer.cs` file has been read. The tests and the docs have been checked against the list above.
-- [ ] Every address and size the viewer reads has been checked against the repo owner's notes, and every disagreement has been settled in the game by the repo owner.
-- [ ] The findings are in this ticket's Comments, ranked, and each one names what goes wrong.
-- [ ] The repo owner has decided on each finding.
-- [ ] Every "fix now" finding is fixed in a commit of its own, with a test or a recorded check.
-- [ ] `docs/releasing.md` has the step for the layout pictures, and the layout tests' header no longer promises a by-hand check.
-- [ ] `dotnet build` shows no warnings, and `dotnet test` passes.
+- [x] Every hand-written file in the main project and every `*.Designer.cs` file has been read. The tests and the docs have been checked against the list above.
+- [x] Every address and size the viewer reads has been checked against the repo owner's notes, and every disagreement has been settled in the game by the repo owner.
+- [x] The findings are in this ticket's Comments, ranked, and each one names what goes wrong.
+- [x] The repo owner has decided on each finding.
+- [x] Every "fix now" finding is fixed in a commit of its own, with a test or a recorded check.
+- [x] `docs/releasing.md` has the step for the layout pictures, and the layout tests' header no longer promises a by-hand check.
+- [x] `dotnet build` shows no warnings, and `dotnet test` passes.
 
 ## User stories covered
 
@@ -166,3 +166,15 @@ None. Nothing found crashes, shows a wrong value, or stops the viewer working on
 - **Another language or number format:** `InvariantGlobalization` is set and tested, and nothing parses localized text.
 - **Standards:** one self-contained exe, .NET 10, no new dependency, a header on every hand-written file, and plain-version tags.
 - **Tests:** no test was found that doesn't test what its name says.
+
+### The repo owner's decisions, and the fixes (2026-12-17)
+
+- **1, fixed, though not as first suggested.** Narrowing Monster Breed didn't work. At 125%, Windows Forms grows a box by the font's average character width, from 7 to 8 px (about 1.13×), while the text grows about 1.27×, so Monster Breed needs nearly all its 120 px for "Dragon / (Special)". Instead, Monster Name and Player Name each gave 10 px (100 → 90), Breed Name grew from 107 to 129 px, Monster Breed moved 10 px left, and the captions stayed centered. Nothing else moved, and the window's size is unchanged. The repo owner approved it from before and after pictures at all three scalings.
+- **1, a note for the names spec.** The name screen allows 12 characters, and the widest 12 (all Ms or all Ws) need 132, 168, and 204 px of text at 100%, 125%, and 150%. The name boxes have 86, 98, and 123 px now, and had about 96, 109, and 137 before. A box for any 12-character name needs about 150 px at 100%, and the top row has no room for two of them. So the names spec has to rework the top row whatever this fix did.
+- **2, fixed.** Moving only the left Type column ran it into the L2 boxes. So everything from that column rightward moved 6 px right, and the Training Calculator got 6 px wider (609 → 615 px).
+- **3, fixed.** Two layout tests, at each scaling, fill the main window with the widest breed and breed name, and the Training Calculator with the widest tech name for each slot. Each is the widest as drawn in that box's font, worked out from the lookups. The test was written first and failed on findings 1 and 2, the same problems the throwaway check found, and it went in last, after their fixes.
+- **4, fixed in the README only,** under Gotchas, as "Game State stays "Not Detected"", which also points to the Antivirus section.
+- **5, fixed.** The ADR says "copies after 1.3.0". The README's update notice paragraph names no example version. The three comments are corrected.
+- **6–11, left,** as recommended.
+
+`dotnet build` shows no warnings, and all 206 tests pass.
