@@ -6,7 +6,7 @@ This is hard to change later, because every copy already downloaded keeps checki
 
 ## Considered Options
 
-- **Stripping a leading `v`.** Rejected: it would only help copies from 1.4.0 on. Versions 1.0.0 to 1.3.0 can't read a `v` tag at all, so tags have to stay plain anyway.
+- **Stripping a leading `v`.** Rejected: it would only help copies after 1.3.0. Versions 1.0.0 to 1.3.0 can't read a `v` tag at all, so tags have to stay plain anyway.
 - **Keeping Octokit,** which 1.0.0 to 1.3.0 used. Rejected: it's a whole GitHub library for one request that .NET's own `HttpClient` and a regex for the tag can handle.
 
 ## Consequences

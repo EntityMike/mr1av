@@ -1,7 +1,7 @@
-// Tests for MRUtilities. Most are characterization tests: they pin what its functions
-// returned before any change, so a later change (such as rewriting the lookups as tables)
-// can show it changed nothing. The last two sections specify newer behavior: the plain
-// value and percentage helpers, and "---" for a read that failed.
+// Tests for MRUtilities. Most pin what a player sees for each value, so a change that
+// shouldn't change it (such as rewriting the lookups as tables) can show it didn't, and one
+// that should, such as a name fix, changes its expected value in the same commit. The last
+// two sections cover the plain value and percentage helpers, and "---" for a read that failed.
 //
 // Expected values are worked by hand from the notes in MRUtilities and the game's rules,
 // not computed the way the code does. LookupsGoldenFileTests pins the breed-name and tech-name

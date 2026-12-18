@@ -69,7 +69,7 @@ If the game is running but Game State stays **Not Detected**, the game may be ru
 
 ## The update notice
 
-When the viewer starts, it asks GitHub once for the latest release. That's the only time it uses the network, and it only reads the latest release's version number from the answer. If a newer version is out, a link above Game State says so, such as "Version 1.4.0 is out: download", and opens the download page. If GitHub can't be reached, nothing happens and the viewer works as normal.
+When the viewer starts, it asks GitHub once for the latest release. That's the only time it uses the network, and it only reads the latest release's version number from the answer. If a newer version is out, a link above Game State names the new version and opens its download page. If GitHub can't be reached, nothing happens and the viewer works as normal.
 
 ## Questions and support
 

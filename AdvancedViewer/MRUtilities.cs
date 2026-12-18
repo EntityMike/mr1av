@@ -239,8 +239,8 @@ namespace AdvancedViewer
                 default: monthFormatted = "??? "; break;
             }
 
-            // if the user is able to go past the year 9999 (is that possible?), this will break;
-            // until then, we expect each of these to be 2 hex digits for display purposes
+            // Each byte shows as its two hex digits. A byte above 0x99 has a letter, such as
+            // "A0", which no real year has.
             string yearFormatted = year12Value.ToString("X2") + year34Value.ToString("X2");
 
             return weekFormatted + monthFormatted + yearFormatted;

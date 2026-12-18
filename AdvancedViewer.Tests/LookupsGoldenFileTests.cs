@@ -1,6 +1,7 @@
 // A golden-file test for MRUtilities' lookups: every breed name (each main and sub breed
 // value, 0–22) and every tech name (each main breed value, 0–22), written one per line and
-// compared with Golden/Lookups.txt, which was generated once from the code as it was.
+// compared with Golden/Lookups.txt. A change to a name updates the golden file in the same
+// commit, so every name change shows in that commit's diff.
 //
 // Each output is quoted, so a blank name shows as "" and no line ends in a space that an
 // editor might strip.
