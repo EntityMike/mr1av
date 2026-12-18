@@ -39,6 +39,13 @@
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
+  <!-- A Release build records its source and debug-file paths as /_/ rather than the folder
+       it was built in, so the published exe doesn't carry the builder's folder layout. Debug
+       builds keep the real paths, which the debugger uses to find the source. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
   <ItemGroup>
     <!-- The tests reach the viewer's internal types. -->
     <InternalsVisibleTo Include="AdvancedViewer.Tests" />
