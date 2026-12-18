@@ -212,7 +212,7 @@ namespace AdvancedViewer
 
             string weekFormatted = weekValue.ToString() + "w ";
 
-            // Notes from Soken:
+            // Notes from EntityMike:
             // All input parameters come in as Decimal values. However, for some weird reason
             // month and year are supposed to be displayed as their Hex equivalent. So:
             // if year12 = 16 and year34 = 00  ==> 16 = 0x10 and 00 = 0x00 so the year is 1000.

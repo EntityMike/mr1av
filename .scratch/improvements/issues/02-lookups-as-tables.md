@@ -16,7 +16,7 @@ Replace `MRUtilities`' nested `switch` statements with plain C# tables, changing
   - Tech names: one row of ten per main breed, in a fixed slot order (Hit1, Hit2, Heavy1, Heavy2, Wither1, Wither2, Ranged1, Ranged2, Special1, and Special2).
   - The life index bands: each band's range, the weeks-lost text, and the color, with today's "???" in blue above the last band.
   - No data file and no new classes.
-- **The public functions keep their names and signatures,** so their callers and the golden-file test don't change. Keep the explanatory notes in the code (Fenrick's and Soken's, and the "Gia" one), moved beside the table each one explains.
+- **The public functions keep their names and signatures,** so their callers and the golden-file test don't change. Keep the explanatory notes in the code (Fenrick's and EntityMike's, and the "Gia" one), moved beside the table each one explains.
 - **The life index tooltip** is built from the bands table by a function in `MRUtilities`, and the main window uses it. Its text stays exactly as today's, and the comment asking to keep the tooltip in step with the calculation goes.
 - **Tests:** the out-of-range tests above, and one that pins the tooltip's text to today's.
 

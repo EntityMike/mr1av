@@ -87,7 +87,7 @@ Add an MSTest test project, with tests for the reader and characterization tests
   - the date and money, `0x32C508`–`0x32C52B`
 - **The slices come from a public copy of the snapshot,** since they're committed to a public repo:
   - Every monster name in it is replaced with a fake one. The player name stays.
-  - Where a field's neighbouring byte is `00`, a read of the wrong size would give the same value, so the copy changes that field or its neighbour to another valid game value that tells the two apart.
+  - Where a field's neighboring byte is `00`, a read of the wrong size would give the same value, so the copy changes that field or its neighbor to another valid game value that tells the two apart.
 - **The expected values come from a hex dump of the public copy,** not from the viewer, so the tests check the reader against something independent. Main breed 14 and sub breed 8 (Henger/Gali) confirm it.
 - **The `MRUtilities` tests pin today's behavior,** including oddities such as the month read as hex. Anything that looks wrong is noted in the ticket as a side finding, not fixed here.
 - **The breed and tech lookups get a golden-file test:** every output written to text and compared with a committed file that today's code generates once.

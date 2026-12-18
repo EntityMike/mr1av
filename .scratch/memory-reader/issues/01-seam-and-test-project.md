@@ -26,7 +26,7 @@ Split `MRProcessWrapper` into a byte-level seam and a reader above it, and add t
   - `0x32C328`–`0x32C37F`, the profile record through lifespan
   - `0x32C46A`–`0x32C46B`, potential
   - `0x32C508`–`0x32C52B`, the date and money
-  - **The public copy:** every monster name in the snapshot is replaced with a fake one, since the fixtures are public. The player name stays. Where a field's neighbouring byte is `00`, so a read of the wrong size would give the same value, change the field or its neighbour to another valid game value that makes the two readings differ.
+  - **The public copy:** every monster name in the snapshot is replaced with a fake one, since the fixtures are public. The player name stays. Where a field's neighboring byte is `00`, so a read of the wrong size would give the same value, change the field or its neighbor to another valid game value that makes the two readings differ.
   - Snapshots live with the memory-snapshot tool, outside this repo; ask the repo owner which one to cut from. Don't commit a whole snapshot.
 - **`FakeGameMemory : IGameMemory`** loads the slices and fails any read outside them.
 - **Tests for `GameReader`:** each field decodes at the right offset and size. Take the expected values from a hex dump of the public copy, not from the viewer, and record them in this ticket's Comments.
