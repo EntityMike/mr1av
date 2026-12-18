@@ -493,14 +493,14 @@
             this.tbMonName.Location = new System.Drawing.Point(9, 31);
             this.tbMonName.Name = "tbMonName";
             this.tbMonName.ReadOnly = true;
-            this.tbMonName.Size = new System.Drawing.Size(100, 23);
+            this.tbMonName.Size = new System.Drawing.Size(90, 23);
             this.tbMonName.TabIndex = 40;
             this.tbMonName.Text = "---";
             this.tbMonName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // tbMonBreed
             // 
-            this.tbMonBreed.Location = new System.Drawing.Point(115, 31);
+            this.tbMonBreed.Location = new System.Drawing.Point(105, 31);
             this.tbMonBreed.Name = "tbMonBreed";
             this.tbMonBreed.ReadOnly = true;
             this.tbMonBreed.Size = new System.Drawing.Size(120, 23);
@@ -510,10 +510,10 @@
             // 
             // tbBreedName
             // 
-            this.tbBreedName.Location = new System.Drawing.Point(241, 31);
+            this.tbBreedName.Location = new System.Drawing.Point(231, 31);
             this.tbBreedName.Name = "tbBreedName";
             this.tbBreedName.ReadOnly = true;
-            this.tbBreedName.Size = new System.Drawing.Size(107, 23);
+            this.tbBreedName.Size = new System.Drawing.Size(129, 23);
             this.tbBreedName.TabIndex = 42;
             this.tbBreedName.Text = "---";
             this.tbBreedName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -521,7 +521,7 @@
             // labMonName
             // 
             this.labMonName.AutoSize = true;
-            this.labMonName.Location = new System.Drawing.Point(14, 13);
+            this.labMonName.Location = new System.Drawing.Point(11, 13);
             this.labMonName.Name = "labMonName";
             this.labMonName.Size = new System.Drawing.Size(86, 15);
             this.labMonName.TabIndex = 43;
@@ -530,7 +530,7 @@
             // label18
             // 
             this.label18.AutoSize = true;
-            this.label18.Location = new System.Drawing.Point(130, 13);
+            this.label18.Location = new System.Drawing.Point(123, 13);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(84, 15);
             this.label18.TabIndex = 44;
@@ -539,7 +539,7 @@
             // label19
             // 
             this.label19.AutoSize = true;
-            this.label19.Location = new System.Drawing.Point(253, 13);
+            this.label19.Location = new System.Drawing.Point(260, 13);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(72, 15);
             this.label19.TabIndex = 45;
@@ -576,7 +576,7 @@
             // labPlaName
             // 
             this.labPlaName.AutoSize = true;
-            this.labPlaName.Location = new System.Drawing.Point(366, 13);
+            this.labPlaName.Location = new System.Drawing.Point(374, 13);
             this.labPlaName.Name = "labPlaName";
             this.labPlaName.Size = new System.Drawing.Size(74, 15);
             this.labPlaName.TabIndex = 50;
@@ -584,10 +584,10 @@
             // 
             // tbPlaName
             // 
-            this.tbPlaName.Location = new System.Drawing.Point(356, 31);
+            this.tbPlaName.Location = new System.Drawing.Point(366, 31);
             this.tbPlaName.Name = "tbPlaName";
             this.tbPlaName.ReadOnly = true;
-            this.tbPlaName.Size = new System.Drawing.Size(100, 23);
+            this.tbPlaName.Size = new System.Drawing.Size(90, 23);
             this.tbPlaName.TabIndex = 49;
             this.tbPlaName.Text = "---";
             this.tbPlaName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
