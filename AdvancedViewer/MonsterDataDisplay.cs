@@ -129,7 +129,7 @@ namespace AdvancedViewer
         private async void MonsterDataDisplay_Load(object sender, EventArgs e)
         {
             // the timer's first tick is a second away, so look now in case the game is already running
-            processScanTimer_Tick(this, EventArgs.Empty);
+            LookForGame();
 
             // Once per start. The window works at once, and the notice shows only when the
             // answer comes, so a slow or missing answer changes nothing. Task.Run keeps the
@@ -141,6 +141,12 @@ namespace AdvancedViewer
                 return;
             }
 
+            ShowUpdateNotice(newer);
+        }
+
+        // Kept apart from the check, so the notice can show without the network.
+        internal void ShowUpdateNotice(Version newer)
+        {
             // The whole text is the link: a bigger target, with nothing in it that reads as plain
             // text. It sits in space that's empty whether the embedded training panel is shown or
             // hidden, so it never moves and the window keeps its size.
@@ -156,6 +162,17 @@ namespace AdvancedViewer
         }
 
         private void processScanTimer_Tick(object? sender, EventArgs e)
+        {
+            LookForGame();
+        }
+
+        private void updateTimer_Tick(object? sender, EventArgs e)
+        {
+            ReadGame();
+        }
+
+        // One scan for the game, kept apart from its timer so it can run without a message loop.
+        internal void LookForGame()
         {
             if (!_gameMemory.FindGame())
             {
@@ -179,7 +196,8 @@ namespace AdvancedViewer
             }
         }
 
-        private void updateTimer_Tick(object? sender, EventArgs e)
+        // One read of the game, shown in every field. Kept apart from its timer, as LookForGame is.
+        internal void ReadGame()
         {
             // ------ Update all data variables ------
 

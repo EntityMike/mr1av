@@ -1,6 +1,6 @@
 # Improvements: training fixes, lookups as tables, a name audit, the art's source, file headers, and window layout tests
 
-Status: ready-for-agent
+Status: resolved
 
 ## Problem Statement
 

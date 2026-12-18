@@ -23,6 +23,10 @@ dotnet publish -c Release
 # It lands at AdvancedViewer/bin/Release/net10.0-windows/win-x64/publish/MR1AdvancedViewer.exe
 ```
 
+## After a UI change
+
+`dotnet test` saves a picture of every window state at 100%, 125%, and 150% font scaling to `AdvancedViewer.Tests/bin/Debug/net10.0-windows/WindowLayouts/`. Look at the ones the change touches.
+
 ## Releasing
 
 `docs/releasing.md` has the steps. The release's tag must be the plain version from the csproj, such as `1.4.0`, with no `v`, or the update notice is wrong.
