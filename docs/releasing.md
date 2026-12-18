@@ -15,6 +15,8 @@ The steps every release repeats, done by the repo owner. A release's one-time st
    The .exe is `AdvancedViewer/bin/Release/net10.0-windows/win-x64/publish/MR1AdvancedViewer.exe`. Run it and check that its title bar reads "MR1 Advanced Viewer" and the new version.
 
    A test fails if the changelog's newest entry isn't the version from step 1, so a bump without its entry, or an entry without its bump, is caught here.
+
+   Look at the 150% pictures that `dotnet test` saved to `AdvancedViewer.Tests/bin/Release/net10.0-windows/WindowLayouts/`. The layout tests already fail on text cut off, controls overlapping, or a control outside its window. Look for what passes those checks but a player would still notice, such as text jammed against an edge or rows out of line. An agent can do the looking.
 4. **Push `main`,** so GitHub has the bump commit to tag.
 5. **Create the release on GitHub** (the repo's Releases page → Draft a new release), with a new tag that matches the version as a plain number, such as `1.4.0`, with no `v`, and `main` as its target. Leave it unmarked as a pre-release.
 6. **Attach `MR1AdvancedViewer.exe` only.** No zip and no `.pdb`, though one sits beside the .exe: the viewer is the one file.

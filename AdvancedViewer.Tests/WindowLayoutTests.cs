@@ -12,8 +12,9 @@
 // handler, which starts the update check, never runs: Windows Forms raises Load only when a
 // window is first made visible. DrawToBitmap draws a window that has a handle but isn't visible.
 //
-// Font scaling only approximates Windows' display scaling, so the by-hand check before a
-// release stays. The title bar also draws in the plain style of a window that's never been shown.
+// Font scaling only approximates Windows' display scaling: it doesn't scale the title bar or
+// the icons, for example. The title bar also draws in the plain style of a window that's never
+// been shown.
 
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
