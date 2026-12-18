@@ -84,3 +84,85 @@ Don't review the closed tickets in `.scratch/`: they record what was decided at 
 ## User stories covered
 
 1–9
+
+## Comments
+
+### The audit (2026-12-17)
+
+Every hand-written file in the main project was read, then every `*.Designer.cs` file, the tests, and the docs, against the ticket's list. Before any fix, `dotnet build` showed no warnings and all 200 tests passed.
+
+Besides reading, a throwaway test (not committed) built the windows the way the layout tests do, at 100%, 125%, and 150%, and ran the layout tests' checks on:
+
+- the main window for every main and sub breed pair, 0–19 by 0–22
+- the Training Calculator for every main breed
+- extreme values: every stat at 999, money at 99,999,999, stress and fatigue at 255, and every field at its most negative or largest value, as another game version or a screen with no active monster might give
+- the update notice with the embedded training panel hidden
+
+**Checked against the repo owner's notes on the game's memory:** every address and size the viewer reads agrees with them, so there's no round of checks in the game. The notes confirm seriousness on four monsters. They list the stats block, age, lifespan, potential, money, and the date as already in the viewer, with no separate confirmation of their own, but each fits the layout the notes describe. Guts rate and both breeds are read as one byte from a two-byte slot, which gives the same value for anything under 256.
+
+Findings are numbered once across the three groups, most important first within each.
+
+#### Must fix before 2.0.0
+
+None. Nothing found crashes, shows a wrong value, or stops the viewer working on a PC unlike the repo owner's in a way a player is likely to meet.
+
+#### Worth fixing
+
+**1. Worm / Special3's breed name is cut off.**
+- **Where:** the Breed Name box, `tbBreedName` in `MonsterDataDisplay.Designer.cs` (107 px wide at 100%), showing `BreedNames`' "Express Worm (Red)".
+- **What goes wrong:** it shows "Express Worm (Re" at 100%, 125%, and 150%. It's the only one of the 231 pairs that doesn't fit.
+- **For whom, how likely:** every player with that monster, every time it's shown. It's the most visible thing the audit found, but only one breed has it. The name was the same before the name audit, so it isn't new in 2.0.0.
+- **Suggested fix:** make the box wide enough for the name. Only 8 px separate it from Player Name, so either:
+  - narrow Monster Breed (120 px, wider than its longest text needs) and move Breed Name left
+  - or move Player Name and Player Money right
+
+  Finding 3's test would then cover it.
+
+**2. One of Hare's tech names runs into its Type at 125%.**
+- **Where:** the Training Calculator's Barees row, `labWither1TechName` at x 183 beside `label37` ("Wither1") at x 289, in `TrainingCalculator.Designer.cs`.
+- **What goes wrong:** "Tomoe Throw (P)" ends where "Wither1" starts, with no space between them. It stays readable, and it's fine at 100% and 150%.
+- **For whom, how likely:** players with a Hare main breed at 125% display scaling.
+- **Suggested fix:** move the left Type column (`label32`–`label37`) a few pixels right, if the window has room, or widen the gap between the columns.
+
+**3. The layout tests only ever show one monster.**
+- **Where:** `WindowLayoutTests.cs` fills every window from the fixture, Henger / Gali.
+- **What goes wrong:** a name from any other breed is never checked. Findings 1 and 2 got through that way, and a later name fix could cut off another.
+- **For whom, how likely:** contributors, whenever a name or a box changes. It's likely to come up again with the names spec, whose names are longer.
+- **Suggested fix:** a layout test that puts every breed and breed name into the main window, and every main breed's tech names into the Training Calculator, at each scaling, using one window per scaling rather than one per breed. It needs a way to set chosen bytes in `FakeGameMemory`, such as the main and sub breed. A test window for every pair took about 50 s, which is too slow for every `dotnet test`.
+
+**4. A game run as administrator shows "Not Detected" for good, with nothing saying why.**
+- **Where:** `Win32GameMemory.FindGame`: `MainModule` throws access denied, and the catch treats that the same as no game.
+- **What goes wrong:** the game is plainly running and the viewer never finds it. The player has no way to tell why.
+- **For whom, how likely:** low. It needs the player to run Steam or the game as administrator, which nothing asks them to do. When it happens, the viewer can't be used at all.
+- **Suggested fix:** a line in the README's Gotchas: if Game State stays Not Detected while the game is running, the game may be running as administrator, so run the viewer as administrator too, or neither. No code change.
+
+**5. Stale docs and comments,** each of which misleads someone reading it cold:
+- **ADR 0002** says stripping a `v` "would only help copies from 1.4.0 on". There won't be a 1.4.0: it's copies from 2.0.0 on.
+- **The README's update notice example,** "Version 1.4.0 is out: download", would show a version older than 2.0.0 to a player who has 2.0.0. An example such as 2.1.0 reads right.
+- **`MRUtilitiesTests.cs`' header** says most tests pin what the functions returned before any change. The breed tests now pin "(Special)", a deliberate change from the name audit.
+- **`LookupsGoldenFileTests.cs`' header** says the golden file "was generated once from the code as it was". The name audit's fixes have changed it since.
+- **`MRUtilities.FormatGameDate`'s comment** says a year past 9999 "will break". A year byte above 0x99 shows a letter, such as "A0", rather than breaking anything.
+- **Suggested fix:** one-line edits.
+
+#### Fine to leave
+
+**6. Antivirus that blocks full access to the game shows "Not Detected".** `OpenProcess(PROCESS_ALL_ACCESS)` failing returns quietly. The full access is kept on purpose for later features (memory-reader spec), and the README's Antivirus section already covers the viewer being blocked.
+
+**7. Values with no active monster, or from another game version, can overflow their boxes.** With every field at its most negative value, such as a stat of -32768, the six stat boxes, Lifespan, Money, Age, and Game Date cut off their text at 125% and up. Nothing crashes: every function gave text for every value tried, and every breed and tech lookup gives "???" outside its table. Real values all fit: stats at 999, money at 99,999,999, and every breed name but finding 1's.
+
+**8. Dead code:** the commented-out `MON_SERIOUSNESS_ADDR_OFFSET = 0x0032C468` in `GameReader.cs`, which the repo owner's notes list as a fame candidate. Nothing goes wrong today. The one risk is someone uncommenting it as seriousness.
+
+**9. The About box makes a bold `Font` each time it opens** and doesn't dispose it. The finalizer frees it, so nothing builds up.
+
+**10. `HasExited` sits outside `FindGame`'s catch.** It could throw only if Windows refused a query handle to a process the viewer already has full access to. It hasn't been seen.
+
+**11. `1.4.0` as an example** in `docs/releasing.md`, `CLAUDE.md`, code comments, and `UpdateCheckTests`. Each is a made-up version that still reads right, unlike finding 5's.
+
+**Checked and found fine:**
+- **Win32 signatures:** `OpenProcess`, `CloseHandle`, and `ReadProcessMemory` have the right sizes for a 64-bit exe, `BOOL` marshals correctly, and a partial read gives null.
+- **Long sessions:** the handle is closed once on release and on close. `HasExited` and the scan's `Process` objects don't keep handles. There are two timers, a closed Training Calculator is disposed, and there's one `HttpClient` per start.
+- **Crashes:** no network, a timeout, or an error status are caught. Anything else in the update check reaches WinForms' dialog, on purpose. No default browser is caught in `WebLink`. The game exiting mid-scan is caught.
+- **Several monitors and display scaling:** the Training Calculator opens on the main window's screen within its working area, and the layout tests' named exceptions are still the only problems.
+- **Another language or number format:** `InvariantGlobalization` is set and tested, and nothing parses localized text.
+- **Standards:** one self-contained exe, .NET 10, no new dependency, a header on every hand-written file, and plain-version tags.
+- **Tests:** no test was found that doesn't test what its name says.
