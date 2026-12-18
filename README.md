@@ -63,6 +63,10 @@ The first time you run the viewer, Windows may show a blue box saying "Windows p
 
 The viewer reads another program's memory, the game's, and some antivirus software finds that suspicious. The viewer only reads: it never changes the game's memory. If your antivirus blocks or deletes the viewer, you can add an exception for `MR1AdvancedViewer.exe` in its settings.
 
+### Game State stays "Not Detected"
+
+If the game is running but Game State stays **Not Detected**, the game may be running as administrator. Windows doesn't let a program read one running as administrator unless it runs as administrator too. Start the game normally, or run the viewer as administrator too (right-click it → **Run as administrator**). Antivirus can also cause this: see [Antivirus](#antivirus).
+
 ## The update notice
 
 When the viewer starts, it asks GitHub once for the latest release. That's the only time it uses the network, and it only reads the latest release's version number from the answer. If a newer version is out, a link above Game State says so, such as "Version 1.4.0 is out: download", and opens the download page. If GitHub can't be reached, nothing happens and the viewer works as normal.
