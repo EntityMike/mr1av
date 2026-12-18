@@ -125,6 +125,72 @@ namespace AdvancedViewer.Tests
             PictureAndCheck(calculator, "training-calculator", percent);
         }
 
+        // The fixture is one monster, so these two put the widest text each box can get into
+        // it, measured in its own font at that scaling. A name the lookups change or add is
+        // checked here without a fixture for its breed.
+        [TestMethod]
+        [DataRow(100)]
+        [DataRow(125)]
+        [DataRow(150)]
+        public void Main_window_with_the_widest_breed_and_breed_name(int percent)
+        {
+            using MonsterDataDisplay mainWindow = FilledMainWindow(percent);
+            Control breed = mainWindow.Controls.Find("tbMonBreed", true).Single();
+            Control breedName = mainWindow.Controls.Find("tbBreedName", true).Single();
+
+            breed.Text = Widest(EveryBreedPair().Select(p => MRUtilities.FormatBreed(p.Main, p.Sub)), breed.Font);
+            breedName.Text = Widest(EveryBreedPair().Select(p => MRUtilities.FormatBreedName(p.Main, p.Sub)), breedName.Font);
+
+            PictureAndCheck(mainWindow, "main-window-widest-breed", percent);
+        }
+
+        [TestMethod]
+        [DataRow(100)]
+        [DataRow(125)]
+        [DataRow(150)]
+        public void Training_Calculator_with_the_widest_tech_names(int percent)
+        {
+            using var mainWindow = new MonsterDataDisplay(new FakeGameMemory());
+            using var calculator = new TrainingCalculator(Rectangle.Empty, Rectangle.Empty, mainWindow.Icon);
+            ScaleFonts(calculator, percent);
+            calculator.UpdateActiveMonster(new GameReader(new FakeGameMemory()).ReadActiveMonster());
+
+            // Each tech name label shows one slot's name for whichever main breed is active.
+            (string Label, Func<int?, string> Lookup)[] slots =
+            [
+                ("labHit1TechName", MRUtilities.GetHit1TechName),
+                ("labHit2TechName", MRUtilities.GetHit2TechName),
+                ("labHeavy1TechName", MRUtilities.GetHeavy1TechName),
+                ("labHeavy2TechName", MRUtilities.GetHeavy2TechName),
+                ("labWither1TechName", MRUtilities.GetWither1TechName),
+                ("labWither2TechName", MRUtilities.GetWither2TechName),
+                ("labRanged1TechName", MRUtilities.GetRanged1TechName),
+                ("labRanged2TechName", MRUtilities.GetRanged2TechName),
+                ("labSpecial1TechName", MRUtilities.GetSpecial1TechName),
+                ("labSpecial2TechName", MRUtilities.GetSpecial2TechName),
+            ];
+            foreach ((string labelName, Func<int?, string> lookup) in slots)
+            {
+                Control label = calculator.Controls.Find(labelName, true).Single();
+                label.Text = Widest(MainBreeds().Select(main => lookup(main)), label.Font);
+            }
+
+            PictureAndCheck(calculator, "training-calculator-widest-tech-names", percent);
+        }
+
+        // The game's main breeds are 0–19, and its sub breeds 0–22, the last three its special ones.
+        private static IEnumerable<int> MainBreeds() => Enumerable.Range(0, 20);
+
+        private static IEnumerable<(int Main, int Sub)> EveryBreedPair() =>
+            MainBreeds().SelectMany(main => Enumerable.Range(0, 23).Select(sub => (main, sub)));
+
+        // Widest as drawn, not longest in characters: the font is proportional, so a short name
+        // of wide letters can need more room than a longer one of narrow letters.
+        private static string Widest(IEnumerable<string> texts, Font font)
+        {
+            return texts.MaxBy(text => TextRenderer.MeasureText(text, font).Width)!;
+        }
+
         // The main window as it is once it's found the game and read it once, scaled first as
         // the viewer is when it starts. Its timers never tick, since a Windows Forms timer ticks
         // only through a message loop, and nothing here runs one.
