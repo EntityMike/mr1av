@@ -108,7 +108,7 @@
             // 
             // tbSalem
             // 
-            this.tbSalem.Location = new System.Drawing.Point(351, 56);
+            this.tbSalem.Location = new System.Drawing.Point(357, 56);
             this.tbSalem.Name = "tbSalem";
             this.tbSalem.ReadOnly = true;
             this.tbSalem.Size = new System.Drawing.Size(56, 23);
@@ -126,7 +126,7 @@
             // 
             // tbReno
             // 
-            this.tbReno.Location = new System.Drawing.Point(351, 85);
+            this.tbReno.Location = new System.Drawing.Point(357, 85);
             this.tbReno.Name = "tbReno";
             this.tbReno.ReadOnly = true;
             this.tbReno.Size = new System.Drawing.Size(56, 23);
@@ -198,7 +198,7 @@
             // 
             // tbAltaVista2
             // 
-            this.tbAltaVista2.Location = new System.Drawing.Point(351, 27);
+            this.tbAltaVista2.Location = new System.Drawing.Point(357, 27);
             this.tbAltaVista2.Name = "tbAltaVista2";
             this.tbAltaVista2.ReadOnly = true;
             this.tbAltaVista2.Size = new System.Drawing.Size(56, 23);
@@ -207,7 +207,7 @@
             // 
             // tbTonga2
             // 
-            this.tbTonga2.Location = new System.Drawing.Point(351, 114);
+            this.tbTonga2.Location = new System.Drawing.Point(357, 114);
             this.tbTonga2.Name = "tbTonga2";
             this.tbTonga2.ReadOnly = true;
             this.tbTonga2.Size = new System.Drawing.Size(56, 23);
@@ -216,7 +216,7 @@
             // 
             // tbHartville2
             // 
-            this.tbHartville2.Location = new System.Drawing.Point(351, 143);
+            this.tbHartville2.Location = new System.Drawing.Point(357, 143);
             this.tbHartville2.Name = "tbHartville2";
             this.tbHartville2.ReadOnly = true;
             this.tbHartville2.Size = new System.Drawing.Size(56, 23);
@@ -225,7 +225,7 @@
             // 
             // tbBarees2
             // 
-            this.tbBarees2.Location = new System.Drawing.Point(351, 172);
+            this.tbBarees2.Location = new System.Drawing.Point(357, 172);
             this.tbBarees2.Name = "tbBarees2";
             this.tbBarees2.ReadOnly = true;
             this.tbBarees2.Size = new System.Drawing.Size(56, 23);
@@ -246,7 +246,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label8.Location = new System.Drawing.Point(351, 9);
+            this.label8.Location = new System.Drawing.Point(357, 9);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(54, 13);
             this.label8.TabIndex = 17;
@@ -412,7 +412,7 @@
             // 
             this.label24.AutoSize = true;
             this.label24.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label24.Location = new System.Drawing.Point(411, 9);
+            this.label24.Location = new System.Drawing.Point(417, 9);
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(72, 13);
             this.label24.TabIndex = 35;
@@ -421,7 +421,7 @@
             // labHeavy2TechName
             // 
             this.labHeavy2TechName.AutoSize = true;
-            this.labHeavy2TechName.Location = new System.Drawing.Point(411, 30);
+            this.labHeavy2TechName.Location = new System.Drawing.Point(417, 30);
             this.labHeavy2TechName.Name = "labHeavy2TechName";
             this.labHeavy2TechName.Size = new System.Drawing.Size(35, 15);
             this.labHeavy2TechName.TabIndex = 36;
@@ -430,7 +430,7 @@
             // labSpecial1TechName
             // 
             this.labSpecial1TechName.AutoSize = true;
-            this.labSpecial1TechName.Location = new System.Drawing.Point(411, 59);
+            this.labSpecial1TechName.Location = new System.Drawing.Point(417, 59);
             this.labSpecial1TechName.Name = "labSpecial1TechName";
             this.labSpecial1TechName.Size = new System.Drawing.Size(35, 15);
             this.labSpecial1TechName.TabIndex = 37;
@@ -439,7 +439,7 @@
             // labSpecial2TechName
             // 
             this.labSpecial2TechName.AutoSize = true;
-            this.labSpecial2TechName.Location = new System.Drawing.Point(411, 88);
+            this.labSpecial2TechName.Location = new System.Drawing.Point(417, 88);
             this.labSpecial2TechName.Name = "labSpecial2TechName";
             this.labSpecial2TechName.Size = new System.Drawing.Size(35, 15);
             this.labSpecial2TechName.TabIndex = 38;
@@ -448,7 +448,7 @@
             // labHit2TechName
             // 
             this.labHit2TechName.AutoSize = true;
-            this.labHit2TechName.Location = new System.Drawing.Point(411, 117);
+            this.labHit2TechName.Location = new System.Drawing.Point(417, 117);
             this.labHit2TechName.Name = "labHit2TechName";
             this.labHit2TechName.Size = new System.Drawing.Size(35, 15);
             this.labHit2TechName.TabIndex = 39;
@@ -457,7 +457,7 @@
             // labRanged2TechName
             // 
             this.labRanged2TechName.AutoSize = true;
-            this.labRanged2TechName.Location = new System.Drawing.Point(411, 146);
+            this.labRanged2TechName.Location = new System.Drawing.Point(417, 146);
             this.labRanged2TechName.Name = "labRanged2TechName";
             this.labRanged2TechName.Size = new System.Drawing.Size(35, 15);
             this.labRanged2TechName.TabIndex = 40;
@@ -466,7 +466,7 @@
             // labWither2TechName
             // 
             this.labWither2TechName.AutoSize = true;
-            this.labWither2TechName.Location = new System.Drawing.Point(411, 175);
+            this.labWither2TechName.Location = new System.Drawing.Point(417, 175);
             this.labWither2TechName.Name = "labWither2TechName";
             this.labWither2TechName.Size = new System.Drawing.Size(35, 15);
             this.labWither2TechName.TabIndex = 41;
@@ -476,7 +476,7 @@
             // 
             this.label31.AutoSize = true;
             this.label31.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label31.Location = new System.Drawing.Point(289, 9);
+            this.label31.Location = new System.Drawing.Point(295, 9);
             this.label31.Name = "label31";
             this.label31.Size = new System.Drawing.Size(35, 13);
             this.label31.TabIndex = 42;
@@ -485,7 +485,7 @@
             // label32
             // 
             this.label32.AutoSize = true;
-            this.label32.Location = new System.Drawing.Point(289, 30);
+            this.label32.Location = new System.Drawing.Point(295, 30);
             this.label32.Name = "label32";
             this.label32.Size = new System.Drawing.Size(46, 15);
             this.label32.TabIndex = 43;
@@ -494,7 +494,7 @@
             // label33
             // 
             this.label33.AutoSize = true;
-            this.label33.Location = new System.Drawing.Point(289, 59);
+            this.label33.Location = new System.Drawing.Point(295, 59);
             this.label33.Name = "label33";
             this.label33.Size = new System.Drawing.Size(35, 15);
             this.label33.TabIndex = 44;
@@ -503,7 +503,7 @@
             // label34
             // 
             this.label34.AutoSize = true;
-            this.label34.Location = new System.Drawing.Point(289, 88);
+            this.label34.Location = new System.Drawing.Point(295, 88);
             this.label34.Name = "label34";
             this.label34.Size = new System.Drawing.Size(35, 15);
             this.label34.TabIndex = 45;
@@ -512,7 +512,7 @@
             // label35
             // 
             this.label35.AutoSize = true;
-            this.label35.Location = new System.Drawing.Point(289, 117);
+            this.label35.Location = new System.Drawing.Point(295, 117);
             this.label35.Name = "label35";
             this.label35.Size = new System.Drawing.Size(29, 15);
             this.label35.TabIndex = 46;
@@ -521,7 +521,7 @@
             // label36
             // 
             this.label36.AutoSize = true;
-            this.label36.Location = new System.Drawing.Point(289, 146);
+            this.label36.Location = new System.Drawing.Point(295, 146);
             this.label36.Name = "label36";
             this.label36.Size = new System.Drawing.Size(53, 15);
             this.label36.TabIndex = 47;
@@ -530,7 +530,7 @@
             // label37
             // 
             this.label37.AutoSize = true;
-            this.label37.Location = new System.Drawing.Point(289, 175);
+            this.label37.Location = new System.Drawing.Point(295, 175);
             this.label37.Name = "label37";
             this.label37.Size = new System.Drawing.Size(48, 15);
             this.label37.TabIndex = 48;
@@ -540,7 +540,7 @@
             // 
             this.label38.AutoSize = true;
             this.label38.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label38.Location = new System.Drawing.Point(545, 9);
+            this.label38.Location = new System.Drawing.Point(551, 9);
             this.label38.Name = "label38";
             this.label38.Size = new System.Drawing.Size(35, 13);
             this.label38.TabIndex = 49;
@@ -549,7 +549,7 @@
             // label39
             // 
             this.label39.AutoSize = true;
-            this.label39.Location = new System.Drawing.Point(545, 30);
+            this.label39.Location = new System.Drawing.Point(551, 30);
             this.label39.Name = "label39";
             this.label39.Size = new System.Drawing.Size(46, 15);
             this.label39.TabIndex = 50;
@@ -558,7 +558,7 @@
             // label40
             // 
             this.label40.AutoSize = true;
-            this.label40.Location = new System.Drawing.Point(545, 59);
+            this.label40.Location = new System.Drawing.Point(551, 59);
             this.label40.Name = "label40";
             this.label40.Size = new System.Drawing.Size(50, 15);
             this.label40.TabIndex = 51;
@@ -567,7 +567,7 @@
             // label41
             // 
             this.label41.AutoSize = true;
-            this.label41.Location = new System.Drawing.Point(545, 88);
+            this.label41.Location = new System.Drawing.Point(551, 88);
             this.label41.Name = "label41";
             this.label41.Size = new System.Drawing.Size(50, 15);
             this.label41.TabIndex = 52;
@@ -576,7 +576,7 @@
             // label42
             // 
             this.label42.AutoSize = true;
-            this.label42.Location = new System.Drawing.Point(545, 117);
+            this.label42.Location = new System.Drawing.Point(551, 117);
             this.label42.Name = "label42";
             this.label42.Size = new System.Drawing.Size(29, 15);
             this.label42.TabIndex = 53;
@@ -585,7 +585,7 @@
             // label43
             // 
             this.label43.AutoSize = true;
-            this.label43.Location = new System.Drawing.Point(545, 146);
+            this.label43.Location = new System.Drawing.Point(551, 146);
             this.label43.Name = "label43";
             this.label43.Size = new System.Drawing.Size(53, 15);
             this.label43.TabIndex = 54;
@@ -594,7 +594,7 @@
             // label44
             // 
             this.label44.AutoSize = true;
-            this.label44.Location = new System.Drawing.Point(545, 175);
+            this.label44.Location = new System.Drawing.Point(551, 175);
             this.label44.Name = "label44";
             this.label44.Size = new System.Drawing.Size(48, 15);
             this.label44.TabIndex = 55;
@@ -604,7 +604,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(609, 209);
+            this.ClientSize = new System.Drawing.Size(615, 209);
             this.Controls.Add(this.label44);
             this.Controls.Add(this.label43);
             this.Controls.Add(this.label42);
